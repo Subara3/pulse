@@ -1438,6 +1438,19 @@
     "added": "2026-11-27"
   },
   {
+    "page": "skate",
+    "title": "SKATE",
+    "desc": "氷のリンクの上をスケーターが何人も滑り、大きな弧や8の字や渦巻きを描いて、刃の跡が細い線になって氷に重なり、ときどき通る整氷車がその跡を帯の形に消していく。押すとそこにスケーターが現れてその場で小さく回り、まわりのスケーターが水色になって指のまわりを回り出し、なぞると押したスケーターが指についてきて水色の刃の跡を残す。",
+    "desc_en": "Skaters glide across an ice rink in wide arcs, figure-eights and spirals, their blade marks piling up as thin lines on the ice until a resurfacer passes and wipes them away in a band. Press and a skater appears there and spins in place while nearby skaters turn cyan and circle your finger; drag and that skater follows, cutting cyan marks along your path.",
+    "icon": "fa-person-skating",
+    "group": "curve",
+    "category": "描くもの",
+    "category_en": "CURVE",
+    "meta": "弧と8の字を刻むスケートの跡",
+    "meta_en": "Blade marks of arcs and figure-eights",
+    "added": "2026-11-29"
+  },
+  {
     "page": "about",
     "title": "ABOUT",
     "desc": "PULSEについて。ECHOとNULLの紹介。",
