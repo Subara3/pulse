@@ -1451,6 +1451,19 @@
     "added": "2026-11-29"
   },
   {
+    "page": "lantern",
+    "title": "LANTERN",
+    "desc": "夜の川を何十もの灯籠が流れていき、岩のうしろでよどんでくるくる回り、灯りのまわりの水面だけがさざ波で光る。押すとそこに水色の灯籠が浮かんで輪が広がり、まわりの灯籠が押しのけられ、なぞると水が指の向きに流れて灯籠がついてくる。",
+    "desc_en": "Dozens of paper lanterns drift down a night river, linger and spin in the slack water behind the rocks, and only the ripples near their light catch a glow. Press and a cyan lantern appears with a ring spreading out that pushes the others aside; drag and the water flows the way your finger moves, carrying the lanterns with it.",
+    "icon": "fa-fire-flame-simple",
+    "group": "flow",
+    "category": "流れるもの",
+    "category_en": "FLOW",
+    "meta": "岩のうしろで回る夜の川の灯籠",
+    "meta_en": "Lanterns spinning in the eddies of a night river",
+    "added": "2026-11-30"
+  },
+  {
     "page": "about",
     "title": "ABOUT",
     "desc": "PULSEについて。ECHOとNULLの紹介。",
