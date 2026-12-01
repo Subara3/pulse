@@ -1464,6 +1464,19 @@
     "added": "2026-11-30"
   },
   {
+    "page": "balloons",
+    "title": "BALLOONS",
+    "desc": "地面の杭に糸で結ばれた何十もの風船が浮かんで、風が吹くたびに束ごと傾いてとなりとぶつかり、ときどき糸がほどけた1つが空へ昇って、杭のところで新しい風船がふくらむ。押すといちばん近い風船が指のほうへ引かれて水色に光り、まわりの風船は押しのけられ、なぞると風船が指についてくる。",
+    "desc_en": "Dozens of balloons tied by strings to stakes in the ground float overhead, whole bunches tipping and bumping in each gust, and now and then one comes loose and drifts off into the sky while a new one inflates at the stake. Press and the nearest balloon is pulled toward your finger and glows cyan while the others are pushed aside; drag and the balloons follow.",
+    "icon": "fa-cloud",
+    "group": "force",
+    "category": "引き合うもの",
+    "category_en": "FORCE",
+    "meta": "風に傾く糸つきの風船の束",
+    "meta_en": "Bunches of tethered balloons leaning in the wind",
+    "added": "2026-12-01"
+  },
+  {
     "page": "about",
     "title": "ABOUT",
     "desc": "PULSEについて。ECHOとNULLの紹介。",
