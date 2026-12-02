@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-01T20:23:25.991738Z",
+  "generatedAt": "2026-12-02T20:25:17.070500Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=missing-only. 1/108 pages need rendering.\nok balloons\n\nDone. success=1, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=missing-only. 1/109 pages need rendering.\nok snowfall\n\nDone. success=1, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
       "name": "check_and_fix_preview_flash",
       "ok": true,
       "result": {
-        "checked": 109,
+        "checked": 110,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -3147,6 +3147,40 @@
             }
           },
           {
+            "file": "snowfall.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                43.9228,
+                45.9818,
+                47.7053,
+                49.0522,
+                51.1551,
+                53.0812,
+                53.1374,
+                53.044,
+                53.1619,
+                53.1547
+              ],
+              "end": [
+                49.2675,
+                47.9032,
+                46.6352,
+                45.0761,
+                43.6512,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 53.1619,
+              "end_max": 49.2675,
+              "start_med": 51.1551,
+              "end_med": 43.6512
+            }
+          },
+          {
             "file": "soapfilm.mp4",
             "initial": {
               "ok": true,
@@ -3731,7 +3765,7 @@
       "name": "check_preview_dark_static",
       "ok": true,
       "result": {
-        "checked": 109,
+        "checked": 110,
         "flagged_count": 62,
         "flagged_pages": [
           "anneal",
@@ -4903,6 +4937,18 @@
             "motion": 2.5
           },
           {
+            "file": "snowfall.mp4",
+            "ok": true,
+            "too_dark": false,
+            "too_static": false,
+            "luma": [
+              43.21,
+              43.39,
+              43.35
+            ],
+            "motion": 12.075
+          },
+          {
             "file": "soapfilm.mp4",
             "ok": true,
             "too_dark": false,
@@ -5113,7 +5159,7 @@
       "name": "auto_fix_preview_loop",
       "ok": true,
       "result": {
-        "checked": 109,
+        "checked": 110,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -6490,6 +6536,21 @@
               "duration": 5.4,
               "y0": 42.0,
               "y1": 42.0833,
+              "y2": 42.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
+            "file": "snowfall.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 49.0522,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
