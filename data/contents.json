@@ -1477,6 +1477,19 @@
     "added": "2026-12-01"
   },
   {
+    "page": "snowfall",
+    "title": "SNOWFALL",
+    "desc": "もみの木の枝に雪が降り積もって丸く盛り上がり、重くなった枝はしなって雪を塊で落とし、塊は下の枝に積もり直すか地面の雪になる。押すとまわりの枝が揺れて雪が水色に光りながら落ち、なぞると降る雪が指の向きに流され、触れた枝から雪が払い落とされる。",
+    "desc_en": "Snow settles on the branches of fir trees and builds up into rounded caps; when a branch gets too heavy it bends and drops its snow in clumps, which land on the branches below or pile up on the ground. Press and the nearby branches shake, dropping their snow as it glows cyan; drag and the falling snow is swept along with your finger, and the branches you brush are shaken clean.",
+    "icon": "fa-snowflake",
+    "group": "grow",
+    "category": "育つもの",
+    "category_en": "GROW",
+    "meta": "枝に積もっては落ちる雪",
+    "meta_en": "Snow piling up on branches and sliding off",
+    "added": "2026-12-02"
+  },
+  {
     "page": "about",
     "title": "ABOUT",
     "desc": "PULSEについて。ECHOとNULLの紹介。",
