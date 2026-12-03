@@ -1490,6 +1490,19 @@
     "added": "2026-12-02"
   },
   {
+    "page": "canopy",
+    "title": "CANOPY",
+    "desc": "木の下から見上げると、画面の縁から伸びた幹が2本ずつに何度も分かれて細い枝になって空を覆い、風で揺れながらゆっくり育っては薄れて、別の場所からまた伸びてくる。押すとまわりの枝が指をよけて広がり水色に光り、なぞると枝の分かれ目が指についてきて、離すと揺れながら元に戻る。",
+    "desc_en": "Looking up from under the trees, trunks reach in from the screen edges and split in two again and again into fine twigs that cover the sky, swaying in the wind as trees slowly grow, fade, and return somewhere else. Press and the branches around your finger bend away and glow cyan; drag and the opening follows you, and the branches swing back when you let go.",
+    "icon": "fa-tree",
+    "group": "fractal",
+    "category": "繰り返すもの",
+    "category_en": "FRACTAL",
+    "meta": "見上げた枝が分かれ続ける",
+    "meta_en": "Branches splitting overhead",
+    "added": "2026-12-03"
+  },
+  {
     "page": "about",
     "title": "ABOUT",
     "desc": "PULSEについて。ECHOとNULLの紹介。",
