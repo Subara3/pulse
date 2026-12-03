@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-02T20:25:17.070500Z",
+  "generatedAt": "2026-12-03T20:14:44.601339Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=missing-only. 1/109 pages need rendering.\nok snowfall\n\nDone. success=1, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=missing-only. 1/110 pages need rendering.\nok canopy\n\nDone. success=1, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
       "name": "check_and_fix_preview_flash",
       "ok": true,
       "result": {
-        "checked": 110,
+        "checked": 111,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -321,6 +321,40 @@
               "end_max": 46.3472,
               "start_med": 51.2961,
               "end_med": 22.399
+            }
+          },
+          {
+            "file": "canopy.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                45.2702,
+                48.7036,
+                51.5218,
+                54.915,
+                58.5277,
+                61.6971,
+                61.7345,
+                61.7491,
+                61.7614,
+                61.6961
+              ],
+              "end": [
+                54.7183,
+                52.0692,
+                49.8108,
+                47.2582,
+                44.8323,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 61.7614,
+              "end_max": 54.7183,
+              "start_med": 58.5277,
+              "end_med": 44.8323
             }
           },
           {
@@ -3765,7 +3799,7 @@
       "name": "check_preview_dark_static",
       "ok": true,
       "result": {
-        "checked": 110,
+        "checked": 111,
         "flagged_count": 62,
         "flagged_pages": [
           "anneal",
@@ -3939,6 +3973,18 @@
               44.43
             ],
             "motion": 27.083
+          },
+          {
+            "file": "canopy.mp4",
+            "ok": true,
+            "too_dark": false,
+            "too_static": false,
+            "luma": [
+              53.18,
+              53.13,
+              53.16
+            ],
+            "motion": 11.392
           },
           {
             "file": "caustics.mp4",
@@ -5159,7 +5205,7 @@
       "name": "auto_fix_preview_loop",
       "ok": true,
       "result": {
-        "checked": 110,
+        "checked": 111,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -5292,6 +5338,21 @@
               "y0": 16.0,
               "y1": 44.0058,
               "y2": 16.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
+            "file": "canopy.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 54.915,
+              "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
               "start_spike": false,
