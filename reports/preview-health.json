@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-03T20:14:44.601339Z",
+  "generatedAt": "2026-12-04T20:18:18.161367Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=missing-only. 1/110 pages need rendering.\nok canopy\n\nDone. success=1, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=missing-only. 1/111 pages need rendering.\nok mosaic\n\nDone. success=1, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
       "name": "check_and_fix_preview_flash",
       "ok": true,
       "result": {
-        "checked": 111,
+        "checked": 112,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -2229,6 +2229,40 @@
             }
           },
           {
+            "file": "mosaic.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                53.276,
+                64.6307,
+                75.9562,
+                87.6625,
+                98.8175,
+                110.567,
+                110.474,
+                110.754,
+                110.723,
+                110.911
+              ],
+              "end": [
+                86.0119,
+                77.0054,
+                68.6286,
+                59.7126,
+                51.1055,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 110.911,
+              "end_max": 86.0119,
+              "start_med": 98.8175,
+              "end_med": 51.1055
+            }
+          },
+          {
             "file": "mudcrack.mp4",
             "initial": {
               "ok": true,
@@ -3799,7 +3833,7 @@
       "name": "check_preview_dark_static",
       "ok": true,
       "result": {
-        "checked": 111,
+        "checked": 112,
         "flagged_count": 62,
         "flagged_pages": [
           "anneal",
@@ -4647,6 +4681,18 @@
             "motion": 8.795
           },
           {
+            "file": "mosaic.mp4",
+            "ok": true,
+            "too_dark": false,
+            "too_static": false,
+            "luma": [
+              110.51,
+              110.8,
+              110.49
+            ],
+            "motion": 40.913
+          },
+          {
             "file": "mudcrack.mp4",
             "ok": true,
             "too_dark": false,
@@ -5205,7 +5251,7 @@
       "name": "auto_fix_preview_loop",
       "ok": true,
       "result": {
-        "checked": 111,
+        "checked": 112,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -6177,6 +6223,21 @@
               "duration": 5.4,
               "y0": 42.0,
               "y1": 53.4684,
+              "y2": 42.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
+            "file": "mosaic.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 87.6625,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
