@@ -1503,6 +1503,19 @@
     "added": "2026-12-03"
   },
   {
+    "page": "mosaic",
+    "title": "MOSAIC",
+    "desc": "小さな四角い石が、いくつかの曲線に沿って何列にも並んで床を埋め、曲線がゆっくり動くと石の列も一緒に曲がり、ところどころで丸い列の模様が並べ直される。押すとまわりの石が水色に光って指を囲む輪の列に並び直し、なぞると指の跡に沿って石の列ができる。",
+    "desc_en": "Small square stones fill the floor in rows that follow a few curves, and as the curves slowly shift the rows bend with them while round patches of rows are laid again here and there. Press and the stones around your finger glow cyan and rearrange into rings around it; drag and a row of stones forms along your path.",
+    "icon": "fa-border-all",
+    "group": "tile",
+    "category": "敷き詰めるもの",
+    "category_en": "TILING",
+    "meta": "曲線に沿って並ぶ石の列",
+    "meta_en": "Rows of stones following curves",
+    "added": "2026-12-04"
+  },
+  {
     "page": "about",
     "title": "ABOUT",
     "desc": "PULSEについて。ECHOとNULLの紹介。",
