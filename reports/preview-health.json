@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-04T20:18:18.161367Z",
+  "generatedAt": "2026-12-05T20:16:43.013312Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=missing-only. 1/111 pages need rendering.\nok mosaic\n\nDone. success=1, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=missing-only. 1/112 pages need rendering.\nok tack\n\nDone. success=1, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
       "name": "check_and_fix_preview_flash",
       "ok": true,
       "result": {
-        "checked": 112,
+        "checked": 113,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -3555,6 +3555,40 @@
             }
           },
           {
+            "file": "tack.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                42.0579,
+                42.1484,
+                42.2999,
+                41.6122,
+                41.6891,
+                41.6737,
+                41.7257,
+                41.7254,
+                41.7355,
+                41.7081
+              ],
+              "end": [
+                41.6581,
+                42.3576,
+                42.2809,
+                42.2101,
+                42.0932,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 42.2999,
+              "end_max": 42.3576,
+              "start_med": 41.7257,
+              "end_med": 42.0
+            }
+          },
+          {
             "file": "tendril.mp4",
             "initial": {
               "ok": true,
@@ -3833,8 +3867,8 @@
       "name": "check_preview_dark_static",
       "ok": true,
       "result": {
-        "checked": 112,
-        "flagged_count": 62,
+        "checked": 113,
+        "flagged_count": 63,
         "flagged_pages": [
           "anneal",
           "antcolony",
@@ -3895,6 +3929,7 @@
           "superformula",
           "survey",
           "swarmalator",
+          "tack",
           "waterfall",
           "waterwheel",
           "waves"
@@ -5149,6 +5184,18 @@
             "motion": 10.169
           },
           {
+            "file": "tack.mp4",
+            "ok": false,
+            "too_dark": true,
+            "too_static": true,
+            "luma": [
+              29.83,
+              29.98,
+              30.0
+            ],
+            "motion": 1.47
+          },
+          {
             "file": "tendril.mp4",
             "ok": true,
             "too_dark": false,
@@ -5251,7 +5298,7 @@
       "name": "auto_fix_preview_loop",
       "ok": true,
       "result": {
-        "checked": 112,
+        "checked": 113,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -6809,6 +6856,21 @@
               "y0": 16.0,
               "y1": 40.6536,
               "y2": 16.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
+            "file": "tack.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 41.6122,
+              "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
               "start_spike": false,
