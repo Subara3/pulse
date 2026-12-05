@@ -1516,6 +1516,19 @@
     "added": "2026-12-04"
   },
   {
+    "page": "tack",
+    "title": "TACK",
+    "desc": "風の吹く海を小さな帆船が何隻も走り、風上にある目印へは向きを左右に切り替えながらジグザグに進んで、通った跡にV字の航跡が重なる。押すとそこに水色のブイが浮かんで近くの船が向かい、なぞるとブイが指についてきて、船が向きを切り替えながら追いかける。",
+    "desc_en": "Small sailboats cross a windy sea, zigzagging back and forth to reach marks that lie upwind, their V-shaped wakes overlapping behind them. Press to drop a cyan buoy that nearby boats head for; drag and the buoy follows your finger while the boats tack after it.",
+    "icon": "fa-sailboat",
+    "group": "mind",
+    "category": "探すもの",
+    "category_en": "SEARCH",
+    "meta": "風上へジグザグに進む帆船",
+    "meta_en": "Sailboats zigzagging upwind",
+    "added": "2026-12-05"
+  },
+  {
     "page": "about",
     "title": "ABOUT",
     "desc": "PULSEについて。ECHOとNULLの紹介。",
