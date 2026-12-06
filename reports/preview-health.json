@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-05T20:16:43.013312Z",
+  "generatedAt": "2026-12-06T20:15:08.833344Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=missing-only. 1/112 pages need rendering.\nok tack\n\nDone. success=1, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=missing-only. 1/113 pages need rendering.\nok riffle\n\nDone. success=1, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
       "name": "check_and_fix_preview_flash",
       "ok": true,
       "result": {
-        "checked": 113,
+        "checked": 114,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -2807,6 +2807,40 @@
             }
           },
           {
+            "file": "riffle.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                46.8063,
+                51.3117,
+                55.7652,
+                59.4553,
+                63.5679,
+                67.881,
+                67.9864,
+                67.8317,
+                68.2927,
+                67.9022
+              ],
+              "end": [
+                61.7415,
+                57.8429,
+                53.9572,
+                50.1472,
+                45.9409,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 68.2927,
+              "end_max": 61.7415,
+              "start_med": 63.5679,
+              "end_med": 45.9409
+            }
+          },
+          {
             "file": "romanesco.mp4",
             "initial": {
               "ok": true,
@@ -3867,7 +3901,7 @@
       "name": "check_preview_dark_static",
       "ok": true,
       "result": {
-        "checked": 113,
+        "checked": 114,
         "flagged_count": 63,
         "flagged_pages": [
           "anneal",
@@ -4920,6 +4954,18 @@
             "motion": 14.911
           },
           {
+            "file": "riffle.mp4",
+            "ok": true,
+            "too_dark": false,
+            "too_static": false,
+            "luma": [
+              60.38,
+              67.16,
+              62.36
+            ],
+            "motion": 25.175
+          },
+          {
             "file": "romanesco.mp4",
             "ok": true,
             "too_dark": false,
@@ -5298,7 +5344,7 @@
       "name": "auto_fix_preview_loop",
       "ok": true,
       "result": {
-        "checked": 113,
+        "checked": 114,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -6525,6 +6571,21 @@
               "duration": 5.4,
               "y0": 42.0,
               "y1": 46.3273,
+              "y2": 42.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
+            "file": "riffle.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 59.4553,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
