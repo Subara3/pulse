@@ -1529,6 +1529,19 @@
     "added": "2026-12-05"
   },
   {
+    "page": "riffle",
+    "title": "RIFFLE",
+    "desc": "暗い色から白まで順に重ねたカードの束が、上下2つに分けられて1枚ずつ交互に差し込まれ、くり返すたびに濃淡が細い縞に崩れて、何回目かでぴったり元の並びに戻る。押すとそこのカードが水色になって束が指のところで開き、なぞるとカードが指のほうへ引き出される。",
+    "desc_en": "A deck stacked in order from dark to white is split in two and interleaved one card at a time, its shading breaking into finer stripes with each shuffle until, after a few rounds, it returns exactly to its original order. Press and the cards there turn cyan as the deck opens at your finger; drag and the cards slide out toward it.",
+    "icon": "fa-layer-group",
+    "group": "number",
+    "category": "数えるもの",
+    "category_en": "NUMBER",
+    "meta": "交互に差すと元に戻るカードの束",
+    "meta_en": "A deck that returns to order by riffling",
+    "added": "2026-12-06"
+  },
+  {
     "page": "about",
     "title": "ABOUT",
     "desc": "PULSEについて。ECHOとNULLの紹介。",
