@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-06T20:15:08.833344Z",
+  "generatedAt": "2026-12-07T20:26:29.926828Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=missing-only. 1/113 pages need rendering.\nok riffle\n\nDone. success=1, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=missing-only. 1/114 pages need rendering.\nok stadium\n\nDone. success=1, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
       "name": "check_and_fix_preview_flash",
       "ok": true,
       "result": {
-        "checked": 114,
+        "checked": 115,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -3385,6 +3385,40 @@
             }
           },
           {
+            "file": "stadium.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                42.5753,
+                43.4488,
+                44.4514,
+                44.9755,
+                45.9264,
+                46.5736,
+                46.56,
+                46.5319,
+                46.5148,
+                46.5524
+              ],
+              "end": [
+                44.319,
+                43.9073,
+                43.6727,
+                43.1296,
+                42.6898,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 46.5736,
+              "end_max": 44.319,
+              "start_med": 45.9264,
+              "end_med": 42.6898
+            }
+          },
+          {
             "file": "stir.mp4",
             "initial": {
               "ok": true,
@@ -3901,7 +3935,7 @@
       "name": "check_preview_dark_static",
       "ok": true,
       "result": {
-        "checked": 114,
+        "checked": 115,
         "flagged_count": 63,
         "flagged_pages": [
           "anneal",
@@ -5158,6 +5192,18 @@
             "motion": 2.793
           },
           {
+            "file": "stadium.mp4",
+            "ok": true,
+            "too_dark": false,
+            "too_static": false,
+            "luma": [
+              35.52,
+              37.33,
+              35.43
+            ],
+            "motion": 11.965
+          },
+          {
             "file": "stir.mp4",
             "ok": true,
             "too_dark": false,
@@ -5344,7 +5390,7 @@
       "name": "auto_fix_preview_loop",
       "ok": true,
       "result": {
-        "checked": 114,
+        "checked": 115,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -6827,6 +6873,21 @@
               "y0": 16.0,
               "y1": 20.7535,
               "y2": 16.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
+            "file": "stadium.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 44.9755,
+              "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
               "start_spike": false,
