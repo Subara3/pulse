@@ -1542,6 +1542,19 @@
     "added": "2026-12-06"
   },
   {
+    "page": "stadium",
+    "title": "STADIUM",
+    "desc": "上から見た楕円の客席で、観客が順に立ち上がっては座り、その波が客席をぐるりと回っていく。押すとそこの観客が水色になって立ち上がり、そこから両側へ波が走り出して、なぞると指の下の観客が次々に立つ。",
+    "desc_en": "In an oval stadium seen from above, spectators stand up and sit down one after another, and the wave travels all the way around the stands. Press and the people there stand up in cyan, sending waves running off in both directions; drag and the spectators under your finger rise one after another.",
+    "icon": "fa-people-group",
+    "group": "swarm",
+    "category": "群れるもの",
+    "category_en": "SWARM",
+    "meta": "客席を回る観客の波",
+    "meta_en": "A crowd wave circling the stands",
+    "added": "2026-12-07"
+  },
+  {
     "page": "about",
     "title": "ABOUT",
     "desc": "PULSEについて。ECHOとNULLの紹介。",
