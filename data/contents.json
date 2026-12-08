@@ -1555,6 +1555,19 @@
     "added": "2026-12-07"
   },
   {
+    "page": "topple",
+    "title": "TOPPLE",
+    "desc": "格子に並んだドミノが、となりに倒されては次を倒して、倒れた列が曲がりくねった筋になって広がり、しばらくするとまた1枚ずつ起き上がる。押すとまわりのドミノが水色になって起き上がり、指から外へ向かって一斉に倒れ、なぞると指の動いた向きにドミノが倒れていく。",
+    "desc_en": "Dominoes stand on a grid, each one knocked over by its neighbour and knocking over the next, so the fallen rows spread in long curving streaks, then stand back up one by one. Press to set the dominoes around your finger upright in cyan and topple them outward all at once; drag to make them fall in the direction your finger moves.",
+    "icon": "fa-grip-vertical",
+    "group": "lattice",
+    "category": "格子のもの",
+    "category_en": "LATTICE",
+    "meta": "倒れては起き上がるドミノの筋",
+    "meta_en": "Domino runs that fall and stand again",
+    "added": "2026-12-08"
+  },
+  {
     "page": "about",
     "title": "ABOUT",
     "desc": "PULSEについて。ECHOとNULLの紹介。",
