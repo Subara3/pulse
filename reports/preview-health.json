@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-07T20:26:29.926828Z",
+  "generatedAt": "2026-12-08T20:19:08.777425Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=missing-only. 1/114 pages need rendering.\nok stadium\n\nDone. success=1, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=missing-only. 1/115 pages need rendering.\nok topple\n\nDone. success=1, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
       "name": "check_and_fix_preview_flash",
       "ok": true,
       "result": {
-        "checked": 115,
+        "checked": 116,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -3725,6 +3725,40 @@
             }
           },
           {
+            "file": "topple.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                45.9856,
+                49.9486,
+                53.9016,
+                58.1487,
+                61.7382,
+                65.67,
+                65.6407,
+                65.804,
+                65.9349,
+                66.0907
+              ],
+              "end": [
+                54.8279,
+                52.7161,
+                49.9526,
+                47.6138,
+                44.9089,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 66.0907,
+              "end_max": 54.8279,
+              "start_med": 61.7382,
+              "end_med": 44.9089
+            }
+          },
+          {
             "file": "treering.mp4",
             "initial": {
               "ok": true,
@@ -3935,7 +3969,7 @@
       "name": "check_preview_dark_static",
       "ok": true,
       "result": {
-        "checked": 115,
+        "checked": 116,
         "flagged_count": 63,
         "flagged_pages": [
           "anneal",
@@ -5312,6 +5346,18 @@
             "motion": 9.285
           },
           {
+            "file": "topple.mp4",
+            "ok": true,
+            "too_dark": false,
+            "too_static": false,
+            "luma": [
+              58.3,
+              62.64,
+              56.88
+            ],
+            "motion": 22.847
+          },
+          {
             "file": "treering.mp4",
             "ok": true,
             "too_dark": false,
@@ -5390,7 +5436,7 @@
       "name": "auto_fix_preview_loop",
       "ok": true,
       "result": {
-        "checked": 115,
+        "checked": 116,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -7022,6 +7068,21 @@
               "duration": 5.4,
               "y0": 42.0,
               "y1": 48.8566,
+              "y2": 42.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
+            "file": "topple.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 58.1487,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
