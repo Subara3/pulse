@@ -5,7 +5,7 @@ recordPageView('fractal');
 
 $pageName = 'fractal';
 $pageTitle = 'FRACTAL - PULSE';
-$pageDesc = '黒い図形の縁にある細かな枝模様に向かって、画面がゆっくり拡大し続ける。押すと指の下に丸い窓が開き、その点から決まる別の図形が映る。なぞると全体が指についてずれる（マンデルブロ集合とジュリア集合）。';
+$pageDesc = '黒い図形の縁にある細かな枝模様に向かって、画面がゆっくり拡大し続ける。押すといちばん近い縁へ拡大の行き先が移り、指の下の丸い窓にその点から決まる別の図形が映る。なぞると図形が指についてずれる（マンデルブロ集合とジュリア集合）。';
 $pageCanonical = 'https://pulse.subara3.com/fractal.php';
 $extraStyle = '';
 
@@ -80,14 +80,16 @@ require_once __DIR__ . '/includes/floating-nav.php';
   function makeKey(v) {
     var mw = W * MG, mh = H * MG;
     var cw = W + mw * 2, ch = H + mh * 2;
-    var pw = Math.ceil(cw * KS), ph = Math.ceil(ch * KS);
+    /* 大きな画面でも 1 枚の計算が重くなりすぎないよう、画素数に上限をつける */
+    var ks = Math.min(KS, Math.sqrt(380000 / (cw * ch)));
+    var pw = Math.ceil(cw * ks), ph = Math.ceil(ch * ks);
     var depth = Math.max(0, Math.log2(J.u0 / v.u));
     var cv = document.createElement('canvas');
     cv.width = pw; cv.height = ph;
     return {
       x0: v.x0 - mw * v.u, y0: v.y0 + mh * v.u, u: v.u, cw: cw, ch: ch,
-      pw: pw, ph: ph, pu: v.u / KS, row: 0, done: false,
-      maxIt: Math.min(4000, Math.round(180 + depth * 55)),
+      pw: pw, ph: ph, pu: cw * v.u / pw, row: 0, done: false,
+      maxIt: Math.min(3000, Math.round(160 + depth * 45)),
       band: 5 + depth * 0.25,
       nu: new Float32Array(pw * ph), de: new Float32Array(pw * ph),
       img: new ImageData(pw, ph), cv: cv, cx: cv.getContext('2d')
@@ -210,21 +212,19 @@ require_once __DIR__ . '/includes/floating-nav.php';
 
   /* ---------------------------------------------------------- 操作 */
   function pointAt(x, y) {
-    /* 触れた近くで、いちばん縁に近い外側の点を拾う（真っ黒や空っぽへ潜らないように） */
+    /* 触れた点から近い縁を拾う。縁から遠い空白を押しても、いちばん近い縁へ寄る（空白へ潜らないように） */
     var v = viewAt(J.u), K = cur;
-    var bx = x, by = y, best = -1;
+    var bx = x, by = y, bestS = 1e30;
     if (K && K.done) {
-      var R = 34;
-      for (var dy = -R; dy <= R; dy += 2) {
-        for (var dx = -R; dx <= R; dx += 2) {
-          if (dx * dx + dy * dy > R * R) continue;
-          var wx = v.x0 + (x + dx) * v.u, wy = v.y0 - (y + dy) * v.u;
+      var step = Math.max(4, Math.round(Math.min(W, H) / 110));
+      for (var sy = 0; sy <= H; sy += step) {
+        for (var sx = 0; sx <= W; sx += step) {
+          var wx = v.x0 + sx * v.u, wy = v.y0 - sy * v.u;
           var i = Math.floor((wx - K.x0) / K.pu), j = Math.floor((K.y0 - wy) / K.pu);
           if (i < 0 || j < 0 || i >= K.pw || j >= K.ph) continue;
-          var nu = K.nu[j * K.pw + i];
-          if (nu < 0) continue;
-          var sc = -K.de[j * K.pw + i] - Math.hypot(dx, dy) * 0.04;
-          if (best < 0 || sc > bestS) { var bestS = sc; best = 1; bx = x + dx; by = y + dy; }
+          if (K.nu[j * K.pw + i] < 0) continue;
+          var sc = K.de[j * K.pw + i] + Math.hypot(sx - x, sy - y) * 0.35;
+          if (sc < bestS) { bestS = sc; bx = sx; by = sy; }
         }
       }
     }
@@ -241,6 +241,8 @@ require_once __DIR__ . '/includes/floating-nav.php';
     if (marks.length > 1) marks.shift();
     SFX.play('ripple', 300);
     lens.on = true; lens.x = e.clientX; lens.y = e.clientY;
+    /* 窓に映す図形は、拾った縁の点から決める（縁の点ほど形がつながって見える） */
+    julia(J.ax, J.ay);
     canvas.setPointerCapture(e.pointerId);
   });
   /* 押している間は、指の下を虫眼鏡のように大きく見せる（指についてくる） */
@@ -249,7 +251,11 @@ require_once __DIR__ . '/includes/floating-nav.php';
     if (!lens.on) return;
     /* なぞると、図形が指についてずれる */
     var mdx = e.clientX - lens.x, mdy = e.clientY - lens.y;
-    if (mdx || mdy) { J.ax -= mdx * J.u; J.ay += mdy * J.u; panned = true; }
+    if (mdx || mdy) {
+      /* 拾った縁の点ごと指についてくるよう、錨の画面上の位置をずらす */
+      var k = Math.max(0.05, Math.pow(J.u / J.ub, 0.5));
+      J.sx += mdx / k; J.sy += mdy / k; panned = true;
+    }
     lens.x = e.clientX; lens.y = e.clientY;
     SFX.play('move', 220);
   });
@@ -277,14 +283,14 @@ require_once __DIR__ . '/includes/floating-nav.php';
   restart(true);
   var lastT = performance.now();
   function frame(now) {
-    var dt = Math.min(0.05, (now - lastT) / 1000);
+    var dt = Math.max(0, Math.min(0.05, (now - lastT) / 1000));
     lastT = now;
 
     if (nextJ) {
-      if (!nextKey.done) { var kj = J; J = nextJ; computeRows(nextKey, 5); J = kj; }
+      if (!nextKey.done) { var kj = J; J = nextJ; computeRows(nextKey, 9); J = kj; }
       else jfade += dt / 3.5;
     } else if (!pend.done && !panned) {
-      computeRows(pend, 5);
+      computeRows(pend, 9);
     }
 
     /* 拡大: 先の鍵画像の計算が遅れていたら、それに合わせて緩める */
@@ -292,7 +298,8 @@ require_once __DIR__ . '/includes/floating-nav.php';
     var spd = rate * (1 + boost * 1.6);
     var prog = Math.log(cur.u / J.u) / Math.log(F);
     var rp = pend.done ? 1 : pend.row / pend.ph;
-    var mult = Math.max(0, Math.min(1, 1 - (prog - rp) * 3));
+    /* 計算が遅れても止めずに、ゆっくりでも寄り続ける（止まって見えないように） */
+    var mult = Math.max(0.3, Math.min(1, 1 - (prog - rp) * 2));
     if (nextJ) mult = 0.35;
     J.u = Math.max(pend.u, J.u * Math.exp(-spd * mult * dt));
     if (!nextJ && !panned && pend.done && J.u <= pend.u * 1.0000001) {
@@ -305,7 +312,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     var v = viewAt(J.u);
     P.fill(ctx, W, H);
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
+    ctx.imageSmoothingQuality = 'low';
     if (fadeOld) {
       drawKey(cur, v, 1);
       fadeT -= dt / 0.6;
@@ -316,9 +323,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
 
     lens.s += ((lens.on ? 1 : 0) - lens.s) * Math.min(1, dt * (lens.on ? 14 : 1.1));
     if (lens.s > 0.01) {
-      /* 指の下に丸い窓を開き、その点を c にしたジュリア集合を描く。なぞると c が変わり、形が続けて変わる */
-      if (lens.on || !lens.c) lens.c = [v.x0 + lens.x * v.u, v.y0 - lens.y * v.u];
-      julia(lens.c[0], lens.c[1]);
+      /* 指の下に丸い窓を開き、押したときに拾った縁の点を c にしたジュリア集合を描く */
       var LR = Math.min(W, H) * 0.25, a = Math.min(1, lens.s * 1.3);
       ctx.save();
       ctx.beginPath(); ctx.arc(lens.x, lens.y, LR, 0, Math.PI * 2); ctx.clip();

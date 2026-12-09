@@ -30,16 +30,16 @@
   {
     "page": "fractal",
     "title": "FRACTAL",
-    "desc": "黒い図形の縁にある細かな枝模様に向かって、画面がゆっくり拡大し続ける。押すと指の下に丸い窓が開き、その点から決まる別の図形が映る。なぞると全体が指についてずれる（マンデルブロ集合とジュリア集合）。",
-    "desc_en": "The screen keeps slowly zooming into the fine branching detail along the edge of a dark shape. Touch a point and the zoom shifts toward it (the Mandelbrot set).",
+    "desc": "黒い図形の縁にある細かな枝模様に向かって、画面がゆっくり拡大し続ける。押すといちばん近い縁へ拡大の行き先が移り、指の下の丸い窓にその点から決まる別の図形が映る。なぞると図形が指についてずれる（マンデルブロ集合とジュリア集合）。",
+    "desc_en": "The screen keeps slowly zooming into the fine branching detail along the edge of a dark shape. Press and the zoom heads for the nearest edge, while a round window under your finger shows a second shape set by that point. Drag and the shape slides along with your finger (the Mandelbrot and Julia sets).",
     "icon": "fa-snowflake",
     "category": "繰り返すもの",
     "category_en": "FRACTAL",
-    "meta": "触ったところへ寄っていく",
-    "meta_en": "Touch to steer the zoom",
+    "meta": "押すと近くの縁へ潜る",
+    "meta_en": "Press to dive toward the nearest edge",
     "added": "2026-01-29",
     "group": "fractal",
-    "updated": "2026-10-10"
+    "updated": "2026-12-09"
   },
   {
     "page": "life",
