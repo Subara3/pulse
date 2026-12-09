@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-08T20:19:08.777425Z",
+  "generatedAt": "2026-12-09T20:16:16.113616Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=missing-only. 1/115 pages need rendering.\nok topple\n\nDone. success=1, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=missing-only. 0/115 pages need rendering.\nNo target pages to render.\n",
       "stderrTail": ""
     },
     {
