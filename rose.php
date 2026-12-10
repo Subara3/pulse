@@ -5,7 +5,7 @@ recordPageView('rose');
 
 $pageName = 'rose';
 $pageTitle = 'ROSE - PULSE';
-$pageDesc = '花びらの形の曲線の上を一定の角度ずつ進んだ点を、細い線で順に結んで図形を描く。しばらくすると次の図形に入れ替わる。押すと指のまわりの線が外へ押しのけられ、なぞると指の通った跡に沿って線が曲がる。離すと元に戻る。';
+$pageDesc = '花びらの形の曲線の上を一定の角度ずつ進んだ点を細い線で順に結び、画面いっぱいに網目の図形を描く。進む角度がごくわずかに揺れ続けるので、網目は外側からゆっくり組み変わり、しばらくすると次の図形に入れ替わる。押すと指のまわりの線が外へ押しのけられて水色に光り、なぞると指の通った跡に沿って線が曲がって、離すと元に戻る。';
 $pageCanonical = 'https://pulse.subara3.com/rose.php';
 $extraStyle = '';
 
@@ -25,7 +25,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
 (function () {
   'use strict';
   var canvas = document.getElementById('canvas');
-  var W = 0, H = 0, cx = 0, cy = 0, R = 1;
+  var W = 0, H = 0, cx = 0, cy = 0, R = 1, RX = 1, RY = 1, RW = 140;
 
   /* r = sin(nθ) の上で、角度 d 度ずつ跳んだ 361 個の点を順に結ぶ */
   var PAIRS = [[2, 39], [6, 71], [3, 47], [7, 19], [4, 31], [5, 97], [2, 29], [6, 59], [8, 13], [5, 121], [3, 83], [4, 67]];
@@ -34,7 +34,12 @@ require_once __DIR__ . '/includes/floating-nav.php';
   var XS = new Float32Array(361), YS = new Float32Array(361), XP = new Float32Array(361), YP = new Float32Array(361);
 
   function resize(w, h) {
-    W = w; H = h; cx = W / 2; cy = H / 2; R = Math.min(W, H) * 0.43;
+    W = w; H = h; cx = W / 2; cy = H / 2;
+    /* 横長でも縦長でも画面いっぱいに描く。縦横の伸ばし方の差は 1.55 倍まで */
+    var m = Math.min(W, H) * 0.47, M = Math.max(W, H) * 0.47;
+    var big = Math.min(M, m * 1.55);
+    if (W >= H) { RX = big; RY = m; } else { RX = m; RY = big; }
+    R = (RX + RY) / 2; RW = Math.max(110, Math.min(W, H) * 0.22);
     P.fill(ctx0(), W, H);
   }
   var _ctx = null;
@@ -48,13 +53,13 @@ require_once __DIR__ . '/includes/floating-nav.php';
   function points(nn, dg, xs, ys) {
     var rad = Math.PI / 180, dd = dg * rad;
     for (var k = 0; k <= 360; k++) {
-      var th = k * dd, r = Math.sin(nn * th) * R;
-      xs[k] = cx + Math.cos(th + rot) * r;
-      ys[k] = cy + Math.sin(th + rot) * r;
+      var th = k * dd, r = Math.sin(nn * th);
+      xs[k] = cx + Math.cos(th + rot) * r * RX;
+      ys[k] = cy + Math.sin(th + rot) * r * RY;
     }
   }
   /* 指のまわりでは線が外へ押しのけられる。線は細かく刻んでから曲げる */
-  var wells = [], RW = 140;
+  var wells = [];
   function warp(x, y, out) {
     var ox = x, oy = y, wsum = 0;
     for (var i = 0; i < wells.length; i++) {
@@ -99,8 +104,8 @@ require_once __DIR__ . '/includes/floating-nav.php';
     ctx.beginPath();
     var M = 720;
     for (var k = 0; k <= M; k++) {
-      var th = k / M * Math.PI * 2, r = Math.sin(nn * th) * R;
-      var x = cx + Math.cos(th + rot) * r, y = cy + Math.sin(th + rot) * r;
+      var th = k / M * Math.PI * 2, r = Math.sin(nn * th);
+      var x = cx + Math.cos(th + rot) * r * RX, y = cy + Math.sin(th + rot) * r * RY;
       if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.stroke();
@@ -152,7 +157,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
   var lastT = performance.now();
   function frame(now) {
-    var dt = Math.min(0.05, (now - lastT) / 1000);
+    var dt = Math.max(0, Math.min(0.05, (now - lastT) / 1000));
     lastT = now;
     T += dt;
     /* 形と形のあいだは、前の形を薄めながら次の形を濃くして入れ替える */
@@ -162,9 +167,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
       if (hold > 24 - pace * 16) next();
     }
     var e = ease(tr);
-    var wob = 0;
+    /* 跳ぶ角度をごくわずかに揺らし続ける。外側の線ほど大きく動き、網目がゆっくり組み変わる */
+    var wob = 0.11 * Math.sin(T * 0.21) + 0.05 * Math.sin(T * 0.47 + 1.3);
     if (!down) nudge *= Math.pow(0.4, dt);
-    rot += dt * 0.002;
+    rot += dt * 0.025;
     glow = Math.max(0, glow - dt * 0.6);
     /* 押しているあいだはすぐ深く押しのけ、離すとゆっくり戻る */
     for (var wi = wells.length - 1; wi >= 0; wi--) {

@@ -729,13 +729,13 @@
   {
     "page": "rose",
     "title": "ROSE",
-    "desc": "花びらの形の曲線の上を一定の角度ずつ進んだ点を、細い線で順に結んで図形を描く。しばらくすると次の図形に入れ替わる。押すと指のまわりの線が外へ押しのけられ、なぞると指の通った跡に沿って線が曲がる。離すと元に戻る。",
-    "desc_en": "Points stepping around a petal-shaped curve by a fixed angle are joined in order with thin lines, forming a star-like figure. After a while it fades into the next figure. A tap moves on right away; dragging sideways shifts the angle slightly and rearranges the lines.",
+    "desc": "花びらの形の曲線の上を一定の角度ずつ進んだ点を細い線で順に結び、画面いっぱいに網目の図形を描く。進む角度がごくわずかに揺れ続けるので、網目は外側からゆっくり組み変わり、しばらくすると次の図形に入れ替わる。押すと指のまわりの線が外へ押しのけられて水色に光り、なぞると指の通った跡に沿って線が曲がって、離すと元に戻る。",
+    "desc_en": "Points stepping around a petal-shaped curve by a fixed angle are joined in order with thin lines, filling the screen with a mesh. The step angle sways very slightly, so the mesh slowly rearranges from the outside in, and after a while it fades into the next figure. Pressing pushes the nearby lines aside and lights them cyan; dragging bends the lines along your path, and they settle back when you let go.",
     "icon": "fa-sun",
     "category": "描くもの",
     "category_en": "CURVE",
-    "meta": "なぞると角度がずれる",
-    "meta_en": "Tap for the next figure, drag to shift the angle",
+    "meta": "網目がゆっくり組み変わる",
+    "meta_en": "A mesh that slowly rearranges",
     "added": "2026-06-04",
     "group": "curve",
     "updated": "2026-10-10"
