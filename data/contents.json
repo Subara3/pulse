@@ -517,20 +517,6 @@
     "updated": "2026-10-10"
   },
   {
-    "page": "moire",
-    "title": "MOIRÉ",
-    "desc": "細い同心円を2組重ねると、太い縞が浮かんで見える。片方の中心がゆっくり動くにつれて、縞の向きと本数が変わる。押すと動く方の中心が指の位置へ移り、指のまわりでは2組の円が水色に浮かんで重なり方が見える。",
-    "desc_en": "Two sets of fine concentric circles overlap and broad bands appear between them; as one centre drifts, the bands turn and change in number. Drag to pull the moving centre along with your finger.",
-    "icon": "fa-grip-lines",
-    "category": "光るもの",
-    "category_en": "LIGHT",
-    "meta": "ドラッグで中心を動かす",
-    "meta_en": "Drag the moving centre",
-    "added": "2026-04-06",
-    "group": "light",
-    "updated": "2026-10-10"
-  },
-  {
     "page": "efield",
     "title": "EFIELD",
     "desc": "白い点から出た線が弧を描いて輪につながり、線の上を小さな粒が流れていく。押したところに水色の点が出て、まわりの線のつながり方が変わる。なぞった跡は薄く光り、線がそこを避けて曲がる。",
@@ -1566,6 +1552,19 @@
     "meta": "倒れては起き上がるドミノの筋",
     "meta_en": "Domino runs that fall and stand again",
     "added": "2026-12-08"
+  },
+  {
+    "page": "beacon",
+    "title": "BEACON",
+    "desc": "夜の海に霧が流れ、灯台の光の帯がゆっくり回って、通ったところの霧と小舟を照らしていく。押すと光の帯が指のほうへ向いてそこの霧が水色に光り、なぞると霧が指の動いた向きに流されて、光の帯が指についてくる。",
+    "desc_en": "Fog drifts over the night sea while a lighthouse beam turns slowly, lighting the fog and the small boats it passes. Press and the beam swings toward your finger and the fog there glows cyan; drag and the fog is pushed along while the beam follows.",
+    "icon": "fa-lightbulb",
+    "group": "light",
+    "category": "光るもの",
+    "category_en": "LIGHT",
+    "meta": "霧の海を照らして回る灯台の光",
+    "meta_en": "A lighthouse beam turning through fog",
+    "added": "2026-12-11"
   },
   {
     "page": "about",

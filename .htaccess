@@ -253,6 +253,8 @@ Redirect 301 /grin.php /gravlens.php
 Redirect 301 /visible.php /fibonacci.php
 Redirect 301 /plume.php /fluidveil.php
 Redirect 301 /roulette.php /spirograph.php
+# 2026-12-11 BEACON を足すときに光るもの 11 本目を避けて廃止（縞が重なるだけで応えが弱い。縞なら slit）
+Redirect 301 /moire.php /slit.php
 # ---- ここまで ----
 
 # Default charset
