@@ -68,6 +68,9 @@ ALLOW_COLOR_FILE = os.path.join(ROOT, 'scripts', 'palette_allowlist.json')
 # CLAUDE.md「題材の決め方」を機械的に守らせる。直近 7 件の重なりは、この日以降に added したエントリが対象
 RULES_SINCE = '2026-10-11'
 DESC_LEN_SINCE = '2026-11-14'  # 説明文の文の数を数え始める日
+POINTER_ID_SINCE = '2026-12-12'  # pointerId の検査を始める日（CodeRabbit が #15〜#19 で5日続けて指摘）。それより前の未対応ページは #43 に一覧
+# pointerId を「比べている」か。setPointerCapture(e.pointerId) だけでは、別の指の move / up を見分けていない
+POINTER_CMP = re.compile(r'pointerId\s*(?:!==|===|!=|==)|(?:!==|===|!=|==)\s*[\w.]*pointerId|\.(?:has|get|delete|set)\(\s*\w+\.pointerId|\[\s*\w+\.pointerId\s*\]')
 BANNED_DESC = ('創発', '可視化', '体験', '深淵', '紡ぐ', '織りなす', '——', '神秘', '魔法', 'の世界')
 MAX_PER_GROUP = 10
 
@@ -173,6 +176,14 @@ def main() -> int:
                 n = len([x for x in re.split(pat, (c.get(key) or '').strip()) if x.strip()])
                 if n > 2:
                     errors.append(f'contents.json: {p} の {key} が {n} 文ある（CLAUDE.md「説明文の書き方」は 1〜2 文）')
+        # 複数の指（CLAUDE.md「触ると応える」）。pointerdown を使うのに pointerId を見ていないページを落とす
+        # 文字列で見るだけなので、比べ方が正しいかまでは確かめない。ページを指定したときは、そのページだけ
+        if c['added'] >= POINTER_ID_SINCE and (not args.pages or p in args.pages):
+            src = os.path.join(ROOT, f'{p}.php')
+            if os.path.exists(src):
+                body = open(src, encoding='utf-8').read()
+                if 'pointerdown' in body and not POINTER_CMP.search(body):
+                    errors.append(f'{p}.php: pointerdown があるのに pointerId を比べていない（CLAUDE.md「触ると応える」）')
         if c['added'] < RULES_SINCE:
             continue
         recent = [d['group'] for d in dated[max(0, i - 7):i]]
