@@ -398,7 +398,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
     }
     return best;
   }
+  var pid = null;   /* 操作を始めた指。ほかの指の押す・動かす・離すは無視する */
   canvas.addEventListener('pointerdown', function (e) {
+    if (pid !== null) return;
+    pid = e.pointerId;
     down = true; fx = ax = e.clientX; fy = ay = e.clientY;
     var s = nearest(fx, fy, 45 * S);
     if (!s) {
@@ -422,12 +425,15 @@ require_once __DIR__ . '/includes/floating-nav.php';
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', function (e) {
+    if (e.pointerId !== pid) return;
     if (!down) return;
     var nx = e.clientX, ny = e.clientY;
     if (Math.hypot(nx - fx, ny - fy) > 4) SFX.play('move', 130);
     fx = nx; fy = ny;
   });
-  function up() {
+  function up(e) {
+    if (e.pointerId !== pid) return;
+    pid = null;
     if (!down) return;
     down = false;
     if (held) {

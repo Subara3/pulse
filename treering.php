@@ -395,7 +395,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
 
   /* ---------------------------------------------------------- 操作 */
   function toWorld(x, y) { return { x: (x - CX) / sc, y: (y - CY) / sc }; }
+  var pid = null;   /* 操作を始めた指。ほかの指の押す・動かす・離すは無視する */
   canvas.addEventListener('pointerdown', function (e) {
+    if (pid !== null) return;
+    pid = e.pointerId;
     down = true; px = lastX = e.clientX; py = lastY = e.clientY; dragAcc = 0;
     var w = toWorld(px, py), th = Math.atan2(w.y, w.x), Rb = rAt(cur, th);
     var r0 = Math.max(Rb * 0.12, Math.min(Rb * 0.95, Math.hypot(w.x, w.y)));
@@ -404,6 +407,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', function (e) {
+    if (e.pointerId !== pid) return;
     if (!down) return;
     var x = e.clientX, y = e.clientY, dx = x - lastX, dy = y - lastY, d = Math.hypot(dx, dy);
     px = x; py = y;
@@ -420,7 +424,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
     lastX = x; lastY = y;
     SFX.play('move', 140);
   });
-  function up() { down = false; }
+  function up(e) {
+    if (e.pointerId !== pid) return;
+    pid = null; down = false;
+  }
   canvas.addEventListener('pointerup', up);
   canvas.addEventListener('pointercancel', up);
 
