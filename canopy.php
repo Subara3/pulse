@@ -211,7 +211,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
   /* ---------------------------------------------------------- 操作 */
   var last = null;
   function pos(e) { return { x: e.clientX, y: e.clientY }; }
+  var pid = null;   /* 操作を始めた指。ほかの指の押す・動かす・離すは無視する */
   canvas.addEventListener('pointerdown', function (e) {
+    if (pid !== null) return;
+    pid = e.pointerId;
     var p = pos(e);
     hold = { x: p.x, y: p.y, s: 0.55, target: 1, trail: false };
     pushes.push(hold);
@@ -221,6 +224,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', function (e) {
+    if (e.pointerId !== pid) return;
     if (!hold) return;
     var p = pos(e);
     hold.x = p.x; hold.y = p.y;
@@ -235,7 +239,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
       SFX.play('move', 140);
     }
   });
-  function up() { if (hold) { hold.target = 0; hold.trail = true; hold = null; } }
+  function up(e) {
+    if (e.pointerId !== pid) return;
+    pid = null; if (hold) { hold.target = 0; hold.trail = true; hold = null; }
+  }
   canvas.addEventListener('pointerup', up);
   canvas.addEventListener('pointercancel', up);
 
