@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-10T20:12:58.786038Z",
+  "generatedAt": "2026-12-11T20:15:10.115392Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=missing-only. 0/115 pages need rendering.\nNo target pages to render.\n",
+      "stdoutTail": "mode=missing-only. 1/115 pages need rendering.\nok beacon\n\nDone. success=1, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
@@ -185,6 +185,40 @@
               "end_max": 45.1697,
               "start_med": 45.6151,
               "end_med": 42.8804
+            }
+          },
+          {
+            "file": "beacon.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                43.8057,
+                45.8247,
+                47.4594,
+                49.476,
+                51.1392,
+                53.0448,
+                53.0505,
+                52.9789,
+                52.9042,
+                52.9234
+              ],
+              "end": [
+                50.0364,
+                48.5027,
+                46.9571,
+                45.4066,
+                43.802,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 53.0505,
+              "end_max": 50.0364,
+              "start_med": 51.1392,
+              "end_med": 43.802
             }
           },
           {
@@ -2161,40 +2195,6 @@
             }
           },
           {
-            "file": "moire.mp4",
-            "initial": {
-              "ok": true,
-              "start": [
-                16.0,
-                25.8012,
-                35.8115,
-                45.0652,
-                54.8758,
-                65.0909,
-                74.7479,
-                74.7939,
-                74.7939,
-                74.8082,
-                74.7797
-              ],
-              "end": [
-                52.3776,
-                45.1747,
-                38.2445,
-                30.8175,
-                23.6616,
-                16.0,
-                16.0,
-                16.0,
-                16.0
-              ],
-              "start_max": 74.8082,
-              "end_max": 52.3776,
-              "start_med": 65.0909,
-              "end_med": 23.6616
-            }
-          },
-          {
             "file": "moonpath.mp4",
             "initial": {
               "ok": true,
@@ -4098,6 +4098,18 @@
             "motion": 17.202
           },
           {
+            "file": "beacon.mp4",
+            "ok": true,
+            "too_dark": false,
+            "too_static": false,
+            "luma": [
+              42.93,
+              51.83,
+              46.81
+            ],
+            "motion": 22.24
+          },
+          {
             "file": "beads.mp4",
             "ok": true,
             "too_dark": false,
@@ -4792,18 +4804,6 @@
               32.12
             ],
             "motion": 6.395
-          },
-          {
-            "file": "moire.mp4",
-            "ok": true,
-            "too_dark": false,
-            "too_static": false,
-            "luma": [
-              68.46,
-              67.33,
-              66.41
-            ],
-            "motion": 39.427
           },
           {
             "file": "moonpath.mp4",
@@ -5508,6 +5508,21 @@
               "duration": 5.4,
               "y0": 42.0,
               "y1": 45.2527,
+              "y2": 42.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
+            "file": "beacon.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 49.476,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
@@ -6379,21 +6394,6 @@
               "y0": 42.0,
               "y1": 43.2843,
               "y2": 42.0,
-              "y3": null,
-              "seam_diff": 0.0,
-              "start_spike": false,
-              "end_spike": false,
-              "hard_seam": false
-            }
-          },
-          {
-            "file": "moire.mp4",
-            "initial": {
-              "ok": true,
-              "duration": 5.4,
-              "y0": 16.0,
-              "y1": 54.8758,
-              "y2": 16.0,
               "y3": null,
               "seam_diff": 0.0,
               "start_spike": false,
