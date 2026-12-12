@@ -160,7 +160,7 @@ Redirect 301 /henon.php /clifford.php
 Redirect 301 /linkage.php /cloth.php
 Redirect 301 /flowfield.php /fluidveil.php
 Redirect 301 /turing.php /life.php
-Redirect 301 /modular.php /string.php
+Redirect 301 /modular.php /rose.php
 Redirect 301 /elastic.php /nbody.php
 Redirect 301 /traffic.php /flock.php
 Redirect 301 /phase.php /lorenz.php
@@ -255,6 +255,8 @@ Redirect 301 /plume.php /fluidveil.php
 Redirect 301 /roulette.php /spirograph.php
 # 2026-12-11 BEACON を足すときに光るもの 11 本目を避けて廃止（縞が重なるだけで応えが弱い。縞なら slit）
 Redirect 301 /moire.php /slit.php
+# 2026-12-12 RAKE を足すときに描くもの 11 本目を避けて廃止（円上の点を結ぶ網目が rose と被る）
+Redirect 301 /string.php /rose.php
 # ---- ここまで ----
 
 # Default charset
