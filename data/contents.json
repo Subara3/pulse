@@ -168,20 +168,6 @@
     "updated": "2026-10-10"
   },
   {
-    "page": "string",
-    "title": "STRING ART",
-    "desc": "円に並べた釘のあいだに糸を張っていて、糸が重なって濃くなったところに曲線が見える。糸の掛け方がときどき切り替わり、曲線の形も変わる。押すと指のまわりの糸が押しのけられ、離すと震えながら元に戻る。なぞると、指の通った跡の糸が押しのけられる。",
-    "desc_en": "Threads are strung between nails set around a circle, and curves appear where the threads overlap most densely. The way the threads are hooked shifts slowly, so the curves change shape. Swipe across them to pluck the threads you cross.",
-    "icon": "fa-spider-web",
-    "category": "描くもの",
-    "category_en": "CURVE",
-    "meta": "なぞると糸が震える",
-    "meta_en": "Swipe to pluck the threads",
-    "added": "2026-02-14",
-    "group": "curve",
-    "updated": "2026-10-10"
-  },
-  {
     "page": "dla",
     "title": "DLA",
     "desc": "小さな粒がでたらめに動き回り、円の縁や先に止まった粒にふれるとそこで止まる。止まった粒が積もって、中心へ向かう枝が伸びていく。押すとそこに粒が集まって小さな枝がすぐに育ち、なぞると指の跡に沿って枝の列ができる。",
@@ -1565,6 +1551,19 @@
     "meta": "霧の海を照らして回る灯台の光",
     "meta_en": "A lighthouse beam turning through fog",
     "added": "2026-12-11"
+  },
+  {
+    "page": "rake",
+    "title": "RAKE",
+    "desc": "白い砂に平行な筋が引かれ、石のまわりでは筋が何重もの輪になってよけていて、熊手がゆっくり往復しながら、通ったあとの筋をまっすぐや波の形に引き直していく。押すとそこに石が置かれて水色の輪ができ、まわりの筋がよけて曲がり、なぞると石が指についてきて筋もいっしょに曲がる。",
+    "desc_en": "Parallel lines are raked into white sand and wrap around each stone in rings, while a rake sweeps slowly back and forth, redrawing the lines straight or wavy as it passes. Press to set a stone there with cyan rings and the nearby lines bend away; drag and the stone follows your finger, the lines bending with it.",
+    "icon": "fa-water",
+    "group": "curve",
+    "category": "描くもの",
+    "category_en": "CURVE",
+    "meta": "石をよけて流れる砂の筋",
+    "meta_en": "Raked sand lines flowing around stones",
+    "added": "2026-12-12"
   },
   {
     "page": "about",
