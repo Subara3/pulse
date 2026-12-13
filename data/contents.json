@@ -1566,6 +1566,19 @@
     "added": "2026-12-12"
   },
   {
+    "page": "frond",
+    "title": "FROND",
+    "desc": "渦巻きに巻いたシダの芽が何本も伸び、葉の1枚1枚もまた小さく巻いたまま、根元から先へ少しずつほどけて開き、開ききると薄れて同じ場所からまた巻いた芽が出る。押すとまわりの葉が水色になって巻き戻り、なぞると指の跡に沿って葉が巻いて、しばらくするとまたほどける。",
+    "desc_en": "Fern buds rise in tight spirals, each leaf on them a smaller curl of its own, and they slowly unroll from base to tip, fade once fully open, and a new curled bud rises in the same spot. Press and the leaves around your finger turn cyan and roll back up; drag and the leaves curl along your path, then slowly unroll again.",
+    "icon": "fa-leaf",
+    "group": "fractal",
+    "category": "繰り返すもの",
+    "category_en": "FRACTAL",
+    "meta": "巻いた葉の中にまた巻いた葉",
+    "meta_en": "Curls of fern inside curls",
+    "added": "2026-12-13"
+  },
+  {
     "page": "about",
     "title": "ABOUT",
     "desc": "PULSEについて。ECHOとNULLの紹介。",
