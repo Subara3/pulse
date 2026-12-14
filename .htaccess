@@ -60,7 +60,7 @@ Redirect 301 /primes.php /fibonacci.php
 Redirect 301 /quantum.php /slit.php
 Redirect 301 /rolling.php /pendulumwave.php
 Redirect 301 /rope.php /cloth.php
-Redirect 301 /shear.php /fluidveil.php
+Redirect 301 /shear.php /smoke.php
 Redirect 301 /sort.php /network.php
 Redirect 301 /stipple.php /packing.php
 Redirect 301 /tessellate.php /penrose.php
@@ -120,7 +120,7 @@ Redirect 301 /worley.php /foam.php
 Redirect 301 /xymodel.php /reaction.php
 # 一覧未掲載のまま残っていた孤児ページ
 Redirect 301 /golden.php /fibonacci.php
-Redirect 301 /flow.php /fluidveil.php
+Redirect 301 /flow.php /smoke.php
 # バーニングシップ = 絶対値つきのマンデルブロ。fractal の SHIP モード
 Redirect 301 /burningship.php /fractal.php
 # マルチブロ = z^d のマンデルブロ。fractal の z^d モード（d 連続変化）
@@ -133,6 +133,8 @@ Redirect 301 /lifelike.php /life.php
 Redirect 301 /scalefree.php /network.php
 # 非周期タイル = ペンローズと同じ体験。penrose の HAT モード（本物のメタタイル置換で作り直し）
 Redirect 301 /monotile.php /penrose.php
+# 2026-12-14 INK を足すときに流れるもの 11 本目を避けて廃止（線がまばらで空白が多く、渦を巻く筋は smoke と被る）。fluidveil へ向けていた統合先も smoke へ
+Redirect 301 /fluidveil.php /smoke.php
 # ---- ここまで ----
 
 # ---- 2026-10 絞り込みで廃止したページの301リダイレクト（行き先は同じ体験に近い残存ページ） ----
@@ -158,7 +160,7 @@ Redirect 301 /soliton.php /waves.php
 Redirect 301 /conformal.php /hyperbolic.php
 Redirect 301 /henon.php /clifford.php
 Redirect 301 /linkage.php /cloth.php
-Redirect 301 /flowfield.php /fluidveil.php
+Redirect 301 /flowfield.php /smoke.php
 Redirect 301 /turing.php /life.php
 Redirect 301 /modular.php /rose.php
 Redirect 301 /elastic.php /nbody.php
@@ -211,10 +213,10 @@ Redirect 301 /coulomb.php /efield.php
 Redirect 301 /domino.php /sandpile.php
 Redirect 301 /kohonen.php /gradient.php
 Redirect 301 /cml.php /cyclic.php
-Redirect 301 /transport.php /fluidveil.php
+Redirect 301 /transport.php /smoke.php
 Redirect 301 /sdf.php /foam.php
-Redirect 301 /convection.php /fluidveil.php
-Redirect 301 /coriolis.php /fluidveil.php
+Redirect 301 /convection.php /smoke.php
+Redirect 301 /coriolis.php /smoke.php
 Redirect 301 /markov.php /galton.php
 Redirect 301 /termite.php /antcolony.php
 Redirect 301 /spacetime.php /gravlens.php
@@ -251,7 +253,7 @@ Redirect 301 /maxflow.php /network.php
 Redirect 301 /delay.php /clifford.php
 Redirect 301 /grin.php /gravlens.php
 Redirect 301 /visible.php /fibonacci.php
-Redirect 301 /plume.php /fluidveil.php
+Redirect 301 /plume.php /smoke.php
 Redirect 301 /roulette.php /spirograph.php
 # 2026-12-11 BEACON を足すときに光るもの 11 本目を避けて廃止（縞が重なるだけで応えが弱い。縞なら slit）
 Redirect 301 /moire.php /slit.php

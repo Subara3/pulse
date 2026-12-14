@@ -293,20 +293,6 @@
     "updated": "2026-10-10"
   },
   {
-    "page": "fluidveil",
-    "title": "FLUID VEIL",
-    "desc": "流れに乗った白い細い線が画面を動き、あちこちで渦を巻いてはほどけていく。押すとその場所に大きな渦ができ、まわりの線が水色に光りながら巻き込まれる。なぞるとその向きに流れが起きる。",
-    "desc_en": "Thin white lines drift with an invisible current, curling into eddies and coming apart again. Drag to push the water in that direction; the lines you touch glow cyan for a while as they are carried off.",
-    "icon": "fa-water",
-    "category": "流れるもの",
-    "category_en": "FLOW",
-    "meta": "なぞると流れが起きる",
-    "meta_en": "Drag to stir the flow",
-    "added": "2026-02-27",
-    "group": "flow",
-    "updated": "2026-10-10"
-  },
-  {
     "page": "galton",
     "title": "GALTON BOARD",
     "desc": "玉が釘に当たるたびに左右へ跳ね、その跡が重なって、真ん中ほど明るい扇形になる。押すとそこの釘が光って玉がこぼれ出し、指を置いたままにすると近くの釘が玉を押しのけて流れが曲がる。",
@@ -1577,6 +1563,19 @@
     "meta": "巻いた葉の中にまた巻いた葉",
     "meta_en": "Curls of fern inside curls",
     "added": "2026-12-13"
+  },
+  {
+    "page": "ink",
+    "title": "INK",
+    "desc": "水の中にインクのしずくが落ちて輪になって沈み、遅くなった輪は3つか4つの小さな輪に分かれ、それがまた分かれて、枝分かれした房になって薄れていく。押すとそこに水色のしずくが落ちてまわりの輪が押しのけられ、なぞると水が指の向きに流れて輪がついてくる。",
+    "desc_en": "Drops of ink sink through still water as rings, and each ring slows down and breaks into three or four smaller rings that break up again, until the drop hangs as a branching tassel and fades. Press to drop a cyan bead of ink that pushes nearby rings aside; drag and the water flows with your finger, carrying the rings along.",
+    "icon": "fa-droplet",
+    "group": "flow",
+    "category": "流れるもの",
+    "category_en": "FLOW",
+    "meta": "沈みながら分かれていくインクの輪",
+    "meta_en": "Ink rings that split as they sink",
+    "added": "2026-12-14"
   },
   {
     "page": "about",
