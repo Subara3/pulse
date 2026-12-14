@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-13T20:16:49.912799Z",
+  "generatedAt": "2026-12-14T20:17:50.313788Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=missing-only. 1/116 pages need rendering.\nok frond\n\nDone. success=1, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=missing-only. 1/116 pages need rendering.\nok ink\n\nDone. success=1, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
@@ -1106,40 +1106,6 @@
             }
           },
           {
-            "file": "fluidveil.mp4",
-            "initial": {
-              "ok": true,
-              "start": [
-                16.0,
-                18.8755,
-                22.0708,
-                24.8412,
-                27.9646,
-                31.2823,
-                34.1249,
-                34.3643,
-                34.3303,
-                34.3889,
-                34.1802
-              ],
-              "end": [
-                28.414,
-                25.8194,
-                23.5041,
-                21.2983,
-                18.5785,
-                16.0,
-                16.0,
-                16.0,
-                16.0
-              ],
-              "start_max": 34.3889,
-              "end_max": 28.414,
-              "start_med": 31.2823,
-              "end_med": 18.5785
-            }
-          },
-          {
             "file": "flutter.mp4",
             "initial": {
               "ok": true,
@@ -1715,6 +1681,40 @@
               "end_max": 26.6345,
               "start_med": 29.0348,
               "end_med": 18.0165
+            }
+          },
+          {
+            "file": "ink.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                42.1143,
+                42.3074,
+                42.5249,
+                41.8464,
+                42.046,
+                42.4339,
+                42.439,
+                42.5031,
+                42.4779,
+                42.5446
+              ],
+              "end": [
+                42.2455,
+                42.814,
+                42.6109,
+                42.3773,
+                42.1661,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 42.5446,
+              "end_max": 42.814,
+              "start_med": 42.4339,
+              "end_med": 42.1661
             }
           },
           {
@@ -4024,7 +4024,6 @@
           "fibonacci",
           "firefly",
           "flock",
-          "fluidveil",
           "flutter",
           "fourier",
           "fractal",
@@ -4036,6 +4035,7 @@
           "huddle",
           "hyperbolic",
           "ifs",
+          "ink",
           "karman",
           "knight",
           "lenia",
@@ -4455,18 +4455,6 @@
             "motion": 13.57
           },
           {
-            "file": "fluidveil.mp4",
-            "ok": false,
-            "too_dark": true,
-            "too_static": false,
-            "luma": [
-              21.17,
-              21.62,
-              22.07
-            ],
-            "motion": 21.046
-          },
-          {
             "file": "flutter.mp4",
             "ok": false,
             "too_dark": true,
@@ -4669,6 +4657,18 @@
               18.63
             ],
             "motion": 1.467
+          },
+          {
+            "file": "ink.mp4",
+            "ok": false,
+            "too_dark": true,
+            "too_static": false,
+            "luma": [
+              30.8,
+              31.29,
+              30.97
+            ],
+            "motion": 3.736
           },
           {
             "file": "jellyfish.mp4",
@@ -5967,21 +5967,6 @@
             }
           },
           {
-            "file": "fluidveil.mp4",
-            "initial": {
-              "ok": true,
-              "duration": 5.4,
-              "y0": 16.0,
-              "y1": 27.9646,
-              "y2": 16.0,
-              "y3": null,
-              "seam_diff": 0.0,
-              "start_spike": false,
-              "end_spike": false,
-              "hard_seam": false
-            }
-          },
-          {
             "file": "flutter.mp4",
             "initial": {
               "ok": true,
@@ -6229,6 +6214,21 @@
               "y0": 16.0,
               "y1": 26.8043,
               "y2": 16.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
+            "file": "ink.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 41.8464,
+              "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
               "start_spike": false,
