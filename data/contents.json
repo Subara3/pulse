@@ -1578,6 +1578,19 @@
     "added": "2026-12-14"
   },
   {
+    "page": "roots",
+    "title": "ROOTS",
+    "desc": "地面の草から土の中へ根が枝分かれしながら伸び、湿ったところへ向かって曲がり、吸って乾いたらまた別の湿ったところを探して伸びていく。押すとそこに水がしみこんで水色に光り、近くの根から新しい根がそこへ向かって伸び、なぞると根の先が指についてくる。",
+    "desc_en": "Roots grow down into the soil from small plants at the surface, branching and bending toward damp patches, and once they have dried a patch they reach for the next one. Press to soak a spot with cyan water and new roots grow toward it from nearby; drag and the root tips follow your finger.",
+    "icon": "fa-seedling",
+    "group": "mind",
+    "category": "探すもの",
+    "category_en": "SEARCH",
+    "meta": "湿りを探して伸びる根",
+    "meta_en": "Roots reaching for damp soil",
+    "added": "2026-12-15"
+  },
+  {
     "page": "about",
     "title": "ABOUT",
     "desc": "PULSEについて。ECHOとNULLの紹介。",
