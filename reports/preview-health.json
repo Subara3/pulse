@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-14T20:17:50.313788Z",
+  "generatedAt": "2026-12-15T20:31:27.172617Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=missing-only. 1/116 pages need rendering.\nok ink\n\nDone. success=1, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=missing-only. 1/117 pages need rendering.\nok roots\n\nDone. success=1, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
       "name": "check_and_fix_preview_flash",
       "ok": true,
       "result": {
-        "checked": 117,
+        "checked": 118,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -2943,6 +2943,40 @@
             }
           },
           {
+            "file": "roots.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                43.1468,
+                44.3217,
+                45.7202,
+                46.4656,
+                47.8305,
+                48.7247,
+                48.7513,
+                48.7481,
+                48.7606,
+                48.7488
+              ],
+              "end": [
+                47.2875,
+                46.1783,
+                45.3783,
+                44.2795,
+                43.2873,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 48.7606,
+              "end_max": 47.2875,
+              "start_med": 47.8305,
+              "end_med": 43.2873
+            }
+          },
+          {
             "file": "rose.mp4",
             "initial": {
               "ok": true,
@@ -4003,7 +4037,7 @@
       "name": "check_preview_dark_static",
       "ok": true,
       "result": {
-        "checked": 117,
+        "checked": 118,
         "flagged_count": 62,
         "flagged_pages": [
           "anneal",
@@ -5103,6 +5137,18 @@
             "motion": 44.654
           },
           {
+            "file": "roots.mp4",
+            "ok": true,
+            "too_dark": false,
+            "too_static": false,
+            "luma": [
+              38.11,
+              39.27,
+              39.18
+            ],
+            "motion": 2.802
+          },
+          {
             "file": "rose.mp4",
             "ok": false,
             "too_dark": true,
@@ -5481,7 +5527,7 @@
       "name": "auto_fix_preview_loop",
       "ok": true,
       "result": {
-        "checked": 117,
+        "checked": 118,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -6768,6 +6814,21 @@
               "duration": 5.4,
               "y0": 42.0,
               "y1": 61.7894,
+              "y2": 42.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
+            "file": "roots.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 46.4656,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
