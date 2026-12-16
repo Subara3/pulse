@@ -1591,6 +1591,19 @@
     "added": "2026-12-15"
   },
   {
+    "page": "soroban",
+    "title": "SOROBAN",
+    "desc": "何段も並んだそろばんの玉がひとりでに上下に滑り、1つずつ数えたり、倍にしたり、前の2つを足したりして、繰り上がるたびに玉の動きが左の桁へ走っていく。押すとその桁に玉が足されて水色に光って繰り上がりが左へ伝わり、なぞると指が通った桁に次々と玉が足される。",
+    "desc_en": "Rows of abacus beads slide up and down on their own, counting by one, doubling, or adding the previous two numbers, and each carry sends a ripple of moving beads toward the left. Press a rod and beads are added there, glowing cyan as the carry runs left; drag across the rods and each one you pass gains a bead.",
+    "icon": "fa-calculator",
+    "group": "number",
+    "category": "数えるもの",
+    "category_en": "NUMBER",
+    "meta": "ひとりでに数え続けるそろばん",
+    "meta_en": "An abacus that keeps counting by itself",
+    "added": "2026-12-16"
+  },
+  {
     "page": "about",
     "title": "ABOUT",
     "desc": "PULSEについて。ECHOとNULLの紹介。",
