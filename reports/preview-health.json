@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-15T20:31:27.172617Z",
+  "generatedAt": "2026-12-16T20:15:35.136829Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=missing-only. 1/117 pages need rendering.\nok roots\n\nDone. success=1, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=missing-only. 1/118 pages need rendering.\nok soroban\n\nDone. success=1, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
       "name": "check_and_fix_preview_flash",
       "ok": true,
       "result": {
-        "checked": 118,
+        "checked": 119,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -3419,6 +3419,40 @@
             }
           },
           {
+            "file": "soroban.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                44.6327,
+                47.202,
+                49.9723,
+                51.9944,
+                54.4204,
+                56.8334,
+                56.8297,
+                56.7338,
+                56.6673,
+                56.6491
+              ],
+              "end": [
+                52.2226,
+                49.9825,
+                48.3209,
+                46.2553,
+                44.3896,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 56.8334,
+              "end_max": 52.2226,
+              "start_med": 54.4204,
+              "end_med": 44.3896
+            }
+          },
+          {
             "file": "spiderweb.mp4",
             "initial": {
               "ok": true,
@@ -4037,7 +4071,7 @@
       "name": "check_preview_dark_static",
       "ok": true,
       "result": {
-        "checked": 118,
+        "checked": 119,
         "flagged_count": 62,
         "flagged_pages": [
           "anneal",
@@ -5305,6 +5339,18 @@
             "motion": 74.49
           },
           {
+            "file": "soroban.mp4",
+            "ok": true,
+            "too_dark": false,
+            "too_static": false,
+            "luma": [
+              47.26,
+              48.57,
+              47.77
+            ],
+            "motion": 9.132
+          },
+          {
             "file": "spiderweb.mp4",
             "ok": true,
             "too_dark": false,
@@ -5527,7 +5573,7 @@
       "name": "auto_fix_preview_loop",
       "ok": true,
       "result": {
-        "checked": 118,
+        "checked": 119,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -7024,6 +7070,21 @@
               "duration": 5.4,
               "y0": 42.0,
               "y1": 77.0427,
+              "y2": 42.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
+            "file": "soroban.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 51.9944,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
