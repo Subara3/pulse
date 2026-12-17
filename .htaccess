@@ -259,6 +259,8 @@ Redirect 301 /roulette.php /spirograph.php
 Redirect 301 /moire.php /slit.php
 # 2026-12-12 RAKE を足すときに描くもの 11 本目を避けて廃止（円上の点を結ぶ網目が rose と被る）
 Redirect 301 /string.php /rose.php
+# 2026-12-17 KOI を足すときに群れるもの 11 本目を避けて廃止（中央の小さな皿だけで空白が多い。群れは flock）
+Redirect 301 /particlelife.php /flock.php
 # ---- ここまで ----
 
 # Default charset
