@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-16T20:15:35.136829Z",
+  "generatedAt": "2026-12-17T20:19:52.235045Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=missing-only. 1/118 pages need rendering.\nok soroban\n\nDone. success=1, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=missing-only. 1/118 pages need rendering.\nok koi\n\nDone. success=1, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
@@ -1854,6 +1854,40 @@
             }
           },
           {
+            "file": "koi.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                42.399,
+                42.8255,
+                43.1523,
+                42.8951,
+                43.2778,
+                43.5214,
+                43.5687,
+                43.5749,
+                43.5426,
+                43.624
+              ],
+              "end": [
+                43.0392,
+                43.2216,
+                42.9964,
+                42.679,
+                42.3818,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 43.624,
+              "end_max": 43.2216,
+              "start_med": 43.2778,
+              "end_med": 42.3818
+            }
+          },
+          {
             "file": "komorebi.mp4",
             "initial": {
               "ok": true,
@@ -2498,40 +2532,6 @@
               "end_max": 56.6186,
               "start_med": 61.2047,
               "end_med": 44.7917
-            }
-          },
-          {
-            "file": "particlelife.mp4",
-            "initial": {
-              "ok": true,
-              "start": [
-                16.0,
-                17.246,
-                18.6442,
-                19.739,
-                20.684,
-                21.7235,
-                23.034,
-                23.0403,
-                23.0685,
-                23.0263,
-                23.1162
-              ],
-              "end": [
-                20.6107,
-                20.2626,
-                19.0805,
-                17.8954,
-                17.2316,
-                16.0,
-                16.0,
-                16.0,
-                16.0
-              ],
-              "start_max": 23.1162,
-              "end_max": 20.6107,
-              "start_med": 21.7235,
-              "end_med": 17.2316
             }
           },
           {
@@ -4106,6 +4106,7 @@
           "ink",
           "karman",
           "knight",
+          "koi",
           "lenia",
           "life",
           "log",
@@ -4115,7 +4116,6 @@
           "mobile",
           "nbody",
           "network",
-          "particlelife",
           "pendulum",
           "pendulumwave",
           "perch",
@@ -4787,6 +4787,18 @@
             "motion": 4.303
           },
           {
+            "file": "koi.mp4",
+            "ok": false,
+            "too_dark": true,
+            "too_static": false,
+            "luma": [
+              32.07,
+              32.19,
+              32.2
+            ],
+            "motion": 5.616
+          },
+          {
             "file": "komorebi.mp4",
             "ok": true,
             "too_dark": false,
@@ -5013,18 +5025,6 @@
               56.72
             ],
             "motion": 2.155
-          },
-          {
-            "file": "particlelife.mp4",
-            "ok": false,
-            "too_dark": true,
-            "too_static": false,
-            "luma": [
-              8.38,
-              8.6,
-              8.78
-            ],
-            "motion": 3.626
           },
           {
             "file": "pendulum.mp4",
@@ -6389,6 +6389,21 @@
             }
           },
           {
+            "file": "koi.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 42.8951,
+              "y2": 42.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
             "file": "komorebi.mp4",
             "initial": {
               "ok": true,
@@ -6666,21 +6681,6 @@
               "y0": 42.0,
               "y1": 57.0603,
               "y2": 42.0,
-              "y3": null,
-              "seam_diff": 0.0,
-              "start_spike": false,
-              "end_spike": false,
-              "hard_seam": false
-            }
-          },
-          {
-            "file": "particlelife.mp4",
-            "initial": {
-              "ok": true,
-              "duration": 5.4,
-              "y0": 16.0,
-              "y1": 20.684,
-              "y2": 16.0,
               "y3": null,
               "seam_diff": 0.0,
               "start_spike": false,
