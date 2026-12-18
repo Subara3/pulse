@@ -1603,6 +1603,19 @@
     "added": "2026-12-17"
   },
   {
+    "page": "hinge",
+    "title": "HINGE",
+    "desc": "角どうしでつながった四角い板が画面いっぱいに並び、となりと逆向きに回って、板のあいだのひし形の穴が開いたり閉じたりし、開く波や輪が板の上をゆっくり渡っていく。押すとまわりの板が水色になって大きく開き、そこから輪が広がって、なぞると開いた穴が指についてくる。",
+    "desc_en": "Square plates joined at their corners fill the screen and turn the opposite way to their neighbours, so diamond-shaped holes between them open and close as slow waves and rings cross the sheet. Press to turn the plates around your finger cyan and open them wide, sending a ring outward; drag and the opened holes follow your finger.",
+    "icon": "fa-border-all",
+    "group": "lattice",
+    "category": "格子のもの",
+    "category_en": "LATTICE",
+    "meta": "となりと逆に回って穴を開く四角い板",
+    "meta_en": "Counter-turning plates that open diamond holes",
+    "added": "2026-12-18"
+  },
+  {
     "page": "about",
     "title": "ABOUT",
     "desc": "PULSEについて。ECHOとNULLの紹介。",
