@@ -215,7 +215,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
 
   /* ---------------------------------------------------------- 操作 */
   function cellOf(x, y) { return { c: Math.round((x - ox) / s), r: Math.round((y - oy) / s) }; }
+  var pid = null;   /* 操作を始めた指。ほかの指の押す・動かす・離すは無視する */
   canvas.addEventListener('pointerdown', function (e) {
+    if (pid !== null) return;
+    pid = e.pointerId;
     down = true; fx = e.clientX; fy = e.clientY;
     var q = cellOf(fx, fy);
     flipRow(q.r, q.c); flipCol(q.c, q.r);
@@ -224,6 +227,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', function (e) {
+    if (e.pointerId !== pid) return;
     if (!down) return;
     fx = e.clientX; fy = e.clientY;
     var q = cellOf(fx, fy), moved = false;
@@ -231,7 +235,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
     while (lastC !== q.c) { lastC += lastC < q.c ? 1 : -1; flipCol(lastC, q.r); moved = true; }
     if (moved) SFX.play('move', 140);
   });
-  function up() { down = false; }
+  function up(e) {
+    if (e.pointerId !== pid) return;
+    pid = null; down = false;
+  }
   canvas.addEventListener('pointerup', up);
   canvas.addEventListener('pointercancel', up);
 

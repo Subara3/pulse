@@ -68,7 +68,7 @@ ALLOW_COLOR_FILE = os.path.join(ROOT, 'scripts', 'palette_allowlist.json')
 # CLAUDE.md「題材の決め方」を機械的に守らせる。直近 7 件の重なりは、この日以降に added したエントリが対象
 RULES_SINCE = '2026-10-11'
 DESC_LEN_SINCE = '2026-11-14'  # 説明文の文の数を数え始める日
-POINTER_ID_SINCE = '2026-12-12'  # pointerId の検査を始める日（CodeRabbit が #15〜#19 で5日続けて指摘）。それより前の未対応ページは #43 に一覧
+POINTER_ID_SINCE = '2026-11-14'  # pointerId の検査を始める日（CodeRabbit が #15〜#19 で5日続けて指摘。未対応だった14ページは #44 で直した）
 # pointerId を「比べている」か。setPointerCapture(e.pointerId) だけでは、別の指の move / up を見分けていない
 POINTER_CMP = re.compile(r'pointerId\s*(?:!==|===|!=|==)|(?:!==|===|!=|==)\s*[\w.]*pointerId|\.(?:has|get|delete|set)\(\s*\w+\.pointerId|\[\s*\w+\.pointerId\s*\]')
 BANNED_DESC = ('創発', '可視化', '体験', '深淵', '紡ぐ', '織りなす', '——', '神秘', '魔法', 'の世界')

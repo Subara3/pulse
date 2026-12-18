@@ -309,7 +309,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
       addP(x + Math.cos(a) * 4, y + Math.sin(a) * 4, Math.cos(a) * s, Math.sin(a) * s, 1);
     }
   }
+  var pid = null;   /* 操作を始めた指。ほかの指の押す・動かす・離すは無視する */
   canvas.addEventListener('pointerdown', function (e) {
+    if (pid !== null) return;
+    pid = e.pointerId;
     finger.on = true; finger.x = e.clientX; finger.y = e.clientY; finger.vx = 0; finger.vy = 0;
     finger.t = performance.now(); finger.hose = null;
     finger.inPool = finger.y > poolY - 6;
@@ -339,6 +342,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', function (e) {
+    if (e.pointerId !== pid) return;
     if (!finger.on) return;
     var now = performance.now(), dtm = Math.max(8, now - finger.t) / 1000;
     var nx = e.clientX, ny = e.clientY;
@@ -348,7 +352,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
     if (finger.inPool && Math.random() < 0.3) ripple(nx, false, true);
     SFX.play('move', 160);
   });
-  function up() { finger.on = false; finger.hose = null; }
+  function up(e) {
+    if (e.pointerId !== pid) return;
+    pid = null; finger.on = false; finger.hose = null;
+  }
   canvas.addEventListener('pointerup', up);
   canvas.addEventListener('pointercancel', up);
 

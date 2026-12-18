@@ -263,7 +263,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
   }
 
   var down = false, last = null, lastTime = 0;
+  var pid = null;   /* 操作を始めた指。ほかの指の押す・動かす・離すは無視する */
   canvas.addEventListener('pointerdown', function (e) {
+    if (pid !== null) return;
+    pid = e.pointerId;
     down = true; last = { x: e.clientX, y: e.clientY }; lastTime = performance.now();
     canvas.setPointerCapture(e.pointerId);
     if (Math.hypot(last.x - sunX, last.y - sunY) < Math.max(28, R * 0.14)) {
@@ -276,6 +279,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     SFX.play('spawn');
   });
   canvas.addEventListener('pointermove', function (e) {
+    if (e.pointerId !== pid) return;
     if (!down) return;
     var p = { x: e.clientX, y: e.clientY }, now = performance.now();
     var dx = p.x - last.x, dy = p.y - last.y, dist = Math.hypot(dx, dy);
@@ -293,7 +297,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
     last = p; lastTime = now;
     SFX.play('move', 140);
   });
-  function up() { down = false; grab = false; }
+  function up(e) {
+    if (e.pointerId !== pid) return;
+    pid = null; down = false; grab = false;
+  }
   canvas.addEventListener('pointerup', up);
   canvas.addEventListener('pointercancel', up);
 
