@@ -503,20 +503,6 @@
     "updated": "2026-10-10"
   },
   {
-    "page": "slit",
-    "title": "SLIT",
-    "desc": "左から来た波が壁のすき間を抜けて広がり、右の板に粒が1つずつ当たって縞模様になる。押したりなぞったりしたところから波の輪が広がる。上下に大きくドラッグすると、すき間の間隔と縞の間隔が変わる。",
-    "desc_en": "A wave comes in from the left, passes through narrow gaps in a wall and spreads out, while particles hit the plate on the right one at a time. The hits slowly build up into stripes. Drag up or down to change the spacing of the gaps, and the stripes change their spacing too.",
-    "icon": "fa-grip-lines-vertical",
-    "category": "光るもの",
-    "category_en": "LIGHT",
-    "meta": "ドラッグですき間が変わる",
-    "meta_en": "Drag to change the gaps",
-    "added": "2026-04-13",
-    "group": "light",
-    "updated": "2026-10-10"
-  },
-  {
     "page": "erosion",
     "title": "EROSION",
     "desc": "島の地形を等高線で描いている。川が少しずつ谷を削り、上流へ枝分かれしながら伸びていく。押したりなぞったりするとそこに雨が降り、その水が通る川筋が海まで水色に光って、水の粒が谷を下っていく。",
@@ -1614,6 +1600,19 @@
     "meta": "となりと逆に回って穴を開く四角い板",
     "meta_en": "Counter-turning plates that open diamond holes",
     "added": "2026-12-18"
+  },
+  {
+    "page": "startrail",
+    "title": "STAR TRAIL",
+    "desc": "夜空の星が空の一点を中心にゆっくり回り、通った跡が何重もの円の弧になって山の上に重なっていく。押すとまわりの星が水色に光ってそこから流れ星が飛び、なぞると空全体が指の動いた向きに引きずられて、すべての光の跡が同じ形に曲がる。",
+    "desc_en": "Stars turn slowly around one point in the night sky, and their paths pile up as rings of arcs above the hills. Press and the nearby stars glow cyan as a shooting star leaves your finger; drag and the whole sky is pulled along, so every trail bends into the same shape.",
+    "icon": "fa-star",
+    "group": "light",
+    "category": "光るもの",
+    "category_en": "LIGHT",
+    "meta": "空の一点のまわりを回る星の跡",
+    "meta_en": "Star trails circling the pole",
+    "added": "2026-12-19"
   },
   {
     "page": "about",
