@@ -33,7 +33,7 @@ Redirect 301 /collapse.php /penrose.php
 Redirect 301 /crowd.php /flock.php
 Redirect 301 /crystallize.php /reaction.php
 Redirect 301 /demon.php /nbody.php
-Redirect 301 /diffract.php /slit.php
+Redirect 301 /diffract.php /caustics.php
 Redirect 301 /doppler.php /waves.php
 Redirect 301 /dragon.php /ifs.php
 Redirect 301 /dune.php /erosion.php
@@ -57,7 +57,7 @@ Redirect 301 /newton.php /fractal.php
 Redirect 301 /percolation.php /sandpile.php
 Redirect 301 /predprey.php /flock.php
 Redirect 301 /primes.php /fibonacci.php
-Redirect 301 /quantum.php /slit.php
+Redirect 301 /quantum.php /caustics.php
 Redirect 301 /rolling.php /pendulumwave.php
 Redirect 301 /rope.php /cloth.php
 Redirect 301 /shear.php /smoke.php
@@ -197,7 +197,7 @@ Redirect 301 /flame.php /ifs.php
 Redirect 301 /refraction.php /caustics.php
 Redirect 301 /feedback.php /clifford.php
 Redirect 301 /catmap.php /billiard.php
-Redirect 301 /tomography.php /slit.php
+Redirect 301 /tomography.php /caustics.php
 Redirect 301 /hough.php /gradient.php
 Redirect 301 /eigen.php /hyperbolic.php
 Redirect 301 /steiner.php /network.php
@@ -208,7 +208,7 @@ Redirect 301 /strange.php /clifford.php
 Redirect 301 /biomorph.php /fractal.php
 Redirect 301 /saw.php /dla.php
 Redirect 301 /tissue.php /reaction.php
-Redirect 301 /orbital.php /slit.php
+Redirect 301 /orbital.php /caustics.php
 Redirect 301 /coulomb.php /efield.php
 Redirect 301 /domino.php /sandpile.php
 Redirect 301 /kohonen.php /gradient.php
@@ -243,7 +243,7 @@ Redirect 301 /tame.php /clifford.php
 Redirect 301 /cascade.php /network.php
 Redirect 301 /schottky.php /apollonian.php
 Redirect 301 /dyson.php /fractal.php
-Redirect 301 /polarize.php /slit.php
+Redirect 301 /polarize.php /caustics.php
 Redirect 301 /polyomino.php /penrose.php
 Redirect 301 /reptile.php /penrose.php
 Redirect 301 /kalman.php /gradient.php
@@ -255,12 +255,14 @@ Redirect 301 /grin.php /gravlens.php
 Redirect 301 /visible.php /fibonacci.php
 Redirect 301 /plume.php /smoke.php
 Redirect 301 /roulette.php /spirograph.php
-# 2026-12-11 BEACON を足すときに光るもの 11 本目を避けて廃止（縞が重なるだけで応えが弱い。縞なら slit）
-Redirect 301 /moire.php /slit.php
+# 2026-12-11 BEACON を足すときに光るもの 11 本目を避けて廃止（縞が重なるだけで応えが弱い。2026-12-19 slit 廃止で行き先を caustics に）
+Redirect 301 /moire.php /caustics.php
 # 2026-12-12 RAKE を足すときに描くもの 11 本目を避けて廃止（円上の点を結ぶ網目が rose と被る）
 Redirect 301 /string.php /rose.php
 # 2026-12-17 KOI を足すときに群れるもの 11 本目を避けて廃止（中央の小さな皿だけで空白が多い。群れは flock）
 Redirect 301 /particlelife.php /flock.php
+# 2026-12-19 STAR TRAIL を足すときに光るもの 11 本目を避けて廃止（左半分が空き、教材の見た目が強い。slit に寄せていたページも caustics へ）
+Redirect 301 /slit.php /caustics.php
 # ---- ここまで ----
 
 # Default charset
