@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-18T20:17:01.994540Z",
+  "generatedAt": "2026-12-19T20:17:13.322648Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=missing-only. 1/119 pages need rendering.\nok hinge\n\nDone. success=1, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=missing-only. 1/119 pages need rendering.\nok startrail\n\nDone. success=1, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
@@ -3317,40 +3317,6 @@
             }
           },
           {
-            "file": "slit.mp4",
-            "initial": {
-              "ok": true,
-              "start": [
-                16.0,
-                17.0638,
-                19.1824,
-                20.3041,
-                22.4043,
-                23.5138,
-                25.622,
-                25.6121,
-                25.6267,
-                25.6298,
-                25.6413
-              ],
-              "end": [
-                22.454,
-                21.3232,
-                19.8403,
-                18.3875,
-                17.1978,
-                16.0,
-                16.0,
-                16.0,
-                16.0
-              ],
-              "start_max": 25.6413,
-              "end_max": 22.454,
-              "start_med": 23.5138,
-              "end_med": 17.1978
-            }
-          },
-          {
             "file": "smoke.mp4",
             "initial": {
               "ok": true,
@@ -3586,6 +3552,40 @@
               "end_max": 44.2585,
               "start_med": 45.1166,
               "end_med": 42.5879
+            }
+          },
+          {
+            "file": "startrail.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                42.4415,
+                43.098,
+                44.0813,
+                44.4198,
+                44.9797,
+                45.2079,
+                45.2187,
+                45.1525,
+                45.158,
+                45.1931
+              ],
+              "end": [
+                44.6596,
+                44.1853,
+                43.7389,
+                43.2105,
+                42.7996,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 45.2187,
+              "end_max": 44.6596,
+              "start_med": 44.9797,
+              "end_med": 42.7996
             }
           },
           {
@@ -4160,9 +4160,9 @@
           "siteswap",
           "skate",
           "skein",
-          "slit",
           "smoke",
           "spirograph",
+          "startrail",
           "superformula",
           "survey",
           "swarmalator",
@@ -5337,18 +5337,6 @@
             "motion": 4.419
           },
           {
-            "file": "slit.mp4",
-            "ok": false,
-            "too_dark": true,
-            "too_static": true,
-            "luma": [
-              10.79,
-              10.97,
-              10.87
-            ],
-            "motion": 0.688
-          },
-          {
             "file": "smoke.mp4",
             "ok": false,
             "too_dark": true,
@@ -5431,6 +5419,18 @@
               34.68
             ],
             "motion": 10.328
+          },
+          {
+            "file": "startrail.mp4",
+            "ok": false,
+            "too_dark": true,
+            "too_static": false,
+            "luma": [
+              33.9,
+              35.47,
+              35.01
+            ],
+            "motion": 6.911
           },
           {
             "file": "stir.mp4",
@@ -7080,21 +7080,6 @@
             }
           },
           {
-            "file": "slit.mp4",
-            "initial": {
-              "ok": true,
-              "duration": 5.4,
-              "y0": 16.0,
-              "y1": 22.4043,
-              "y2": 16.0,
-              "y3": null,
-              "seam_diff": 0.0,
-              "start_spike": false,
-              "end_spike": false,
-              "hard_seam": false
-            }
-          },
-          {
             "file": "smoke.mp4",
             "initial": {
               "ok": true,
@@ -7191,6 +7176,21 @@
               "duration": 5.4,
               "y0": 42.0,
               "y1": 44.3518,
+              "y2": 42.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
+            "file": "startrail.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 44.4198,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
