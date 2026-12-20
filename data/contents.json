@@ -307,20 +307,6 @@
     "updated": "2026-10-10"
   },
   {
-    "page": "nbody",
-    "title": "N-BODY",
-    "desc": "同じ重さの3つの星が引き合いながら、1本の8の字の上を追いかけるように回り、まわりに重力の等高線が描かれる。押すとそこに見えない重りが置かれ、水色の輪がいくつも集まって等高線がへこむ。引っぱって離すと小さな粒が飛び出す。",
-    "desc_en": "Three equal stars pull on each other while chasing one another around a single figure-eight, over and over. Pull back and release to fling small grains that get whipped around between the stars.",
-    "icon": "fa-globe",
-    "category": "引き合うもの",
-    "category_en": "FORCE",
-    "meta": "引いて離すと粒が飛ぶ",
-    "meta_en": "Pull and release to fling grains",
-    "added": "2026-03-02",
-    "group": "force",
-    "updated": "2026-10-10"
-  },
-  {
     "page": "lsystemgarden",
     "title": "L-SYSTEM GARDEN",
     "desc": "画面の下から草や木が少しずつ伸びて、風が吹くたびに左右になびく。押すとそこで綿毛がはじけて散り、真下から新しい芽が伸びる。なぞると、指の通った跡の枝が押し倒される。",
@@ -1613,6 +1599,19 @@
     "meta": "空の一点のまわりを回る星の跡",
     "meta_en": "Star trails circling the pole",
     "added": "2026-12-19"
+  },
+  {
+    "page": "rings",
+    "title": "RINGS",
+    "desc": "惑星のまわりを何万もの小さな粒が回って斜めから見た何本もの環になり、環の中を回る小さな月のそばでは環の線がよけて曲がる。押すとそこに水色の月が置かれてまわりの環が円くよけ、なぞると月が指についてきて環に溝が引かれ、離すと溝が波打ちながら閉じていく。",
+    "desc_en": "Tens of thousands of small grains circle a planet as many rings seen at a slant, and the ring lines bend out of the way around the small moons orbiting inside them. Press to drop a cyan moon and the rings part around it, or drag and the moon follows your finger, cutting a groove that ripples shut after you let go.",
+    "icon": "fa-circle-notch",
+    "group": "force",
+    "category": "引き合うもの",
+    "category_en": "FORCE",
+    "meta": "月が環に溝を引く",
+    "meta_en": "Moons cut grooves in the rings",
+    "added": "2026-12-20"
   },
   {
     "page": "about",
