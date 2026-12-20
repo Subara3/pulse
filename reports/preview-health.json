@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-19T20:17:13.322648Z",
+  "generatedAt": "2026-12-20T20:22:24.443897Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=missing-only. 1/119 pages need rendering.\nok startrail\n\nDone. success=1, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=missing-only. 1/119 pages need rendering.\nok rings\n\nDone. success=1, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
@@ -2399,40 +2399,6 @@
             }
           },
           {
-            "file": "nbody.mp4",
-            "initial": {
-              "ok": true,
-              "start": [
-                16.0,
-                17.0735,
-                18.1615,
-                18.2932,
-                19.3526,
-                20.4639,
-                21.5132,
-                21.528,
-                21.5251,
-                21.5271,
-                21.5193
-              ],
-              "end": [
-                19.3862,
-                19.2835,
-                18.236,
-                17.1829,
-                17.0495,
-                16.0,
-                16.0,
-                16.0,
-                16.0
-              ],
-              "start_max": 21.528,
-              "end_max": 19.3862,
-              "start_med": 20.4639,
-              "end_med": 17.0495
-            }
-          },
-          {
             "file": "network.mp4",
             "initial": {
               "ok": true,
@@ -2940,6 +2906,40 @@
               "end_max": 61.3001,
               "start_med": 63.4881,
               "end_med": 45.9566
+            }
+          },
+          {
+            "file": "rings.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                42.5938,
+                43.3209,
+                43.7858,
+                43.9614,
+                44.698,
+                44.9856,
+                45.0537,
+                45.0248,
+                45.0494,
+                45.0569
+              ],
+              "end": [
+                44.2383,
+                43.9984,
+                43.7225,
+                43.1045,
+                42.6249,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 45.0569,
+              "end_max": 44.2383,
+              "start_med": 44.698,
+              "end_med": 42.6249
             }
           },
           {
@@ -4148,12 +4148,12 @@
           "lsystemgarden",
           "maze",
           "mobile",
-          "nbody",
           "network",
           "pendulum",
           "pendulumwave",
           "perch",
           "ribbon",
+          "rings",
           "rose",
           "rrt",
           "shore",
@@ -5013,18 +5013,6 @@
             "motion": 5.713
           },
           {
-            "file": "nbody.mp4",
-            "ok": false,
-            "too_dark": true,
-            "too_static": true,
-            "luma": [
-              6.58,
-              6.73,
-              6.68
-            ],
-            "motion": 0.692
-          },
-          {
             "file": "network.mp4",
             "ok": false,
             "too_dark": true,
@@ -5203,6 +5191,18 @@
               62.18
             ],
             "motion": 24.982
+          },
+          {
+            "file": "rings.mp4",
+            "ok": false,
+            "too_dark": true,
+            "too_static": false,
+            "luma": [
+              33.76,
+              33.9,
+              34.03
+            ],
+            "motion": 3.107
           },
           {
             "file": "romanesco.mp4",
@@ -6675,21 +6675,6 @@
             }
           },
           {
-            "file": "nbody.mp4",
-            "initial": {
-              "ok": true,
-              "duration": 5.4,
-              "y0": 16.0,
-              "y1": 19.3526,
-              "y2": 16.0,
-              "y3": null,
-              "seam_diff": 0.0,
-              "start_spike": false,
-              "end_spike": false,
-              "hard_seam": false
-            }
-          },
-          {
             "file": "network.mp4",
             "initial": {
               "ok": true,
@@ -6906,6 +6891,21 @@
               "duration": 5.4,
               "y0": 42.0,
               "y1": 59.353,
+              "y2": 42.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
+            "file": "rings.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 43.9614,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
