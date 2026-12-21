@@ -137,6 +137,8 @@ Redirect 301 /monotile.php /penrose.php
 Redirect 301 /fluidveil.php /smoke.php
 # 2026-12-20 RINGS を足すときに引き合うもの 11 本目を避けて廃止（3つの点が同じ8の字を回るだけ。nbody に寄せていたページも rings へ）
 Redirect 301 /nbody.php /rings.php
+# 2026-12-21 HARP を足すときに描くもの 11 本目を避けて廃止（線が細く空白が多い。輪や8の字の線は skate と被る）
+Redirect 301 /ribbon.php /skate.php
 # ---- ここまで ----
 
 # ---- 2026-10 絞り込みで廃止したページの301リダイレクト（行き先は同じ体験に近い残存ページ） ----
