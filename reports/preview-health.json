@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-20T20:22:24.443897Z",
+  "generatedAt": "2026-12-21T20:16:38.289320Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=missing-only. 1/119 pages need rendering.\nok rings\n\nDone. success=1, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=missing-only. 1/119 pages need rendering.\nok harp\n\nDone. success=1, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
@@ -1514,6 +1514,40 @@
             }
           },
           {
+            "file": "harp.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                42.7197,
+                43.9013,
+                44.5936,
+                45.4245,
+                45.961,
+                46.5926,
+                46.5794,
+                46.5413,
+                46.5123,
+                46.6353
+              ],
+              "end": [
+                45.5825,
+                44.8577,
+                44.3607,
+                43.5842,
+                42.921,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 46.6353,
+              "end_max": 45.5825,
+              "start_med": 45.961,
+              "end_med": 42.921
+            }
+          },
+          {
             "file": "hinge.mp4",
             "initial": {
               "ok": true,
@@ -2807,40 +2841,6 @@
             }
           },
           {
-            "file": "ribbon.mp4",
-            "initial": {
-              "ok": true,
-              "start": [
-                42.0,
-                42.2907,
-                42.6905,
-                42.9561,
-                42.7309,
-                43.0567,
-                43.262,
-                43.3009,
-                43.3605,
-                43.3491,
-                43.4141
-              ],
-              "end": [
-                43.477,
-                43.8065,
-                43.4737,
-                43.0347,
-                42.5435,
-                42.0,
-                42.0,
-                42.0,
-                42.0
-              ],
-              "start_max": 43.4141,
-              "end_max": 43.8065,
-              "start_med": 43.0567,
-              "end_med": 42.5435
-            }
-          },
-          {
             "file": "ridgeline.mp4",
             "initial": {
               "ok": true,
@@ -4106,7 +4106,7 @@
       "ok": true,
       "result": {
         "checked": 120,
-        "flagged_count": 62,
+        "flagged_count": 61,
         "flagged_pages": [
           "anneal",
           "antcolony",
@@ -4152,7 +4152,6 @@
           "pendulum",
           "pendulumwave",
           "perch",
-          "ribbon",
           "rings",
           "rose",
           "rrt",
@@ -4701,6 +4700,18 @@
             "motion": 7.368
           },
           {
+            "file": "harp.mp4",
+            "ok": true,
+            "too_dark": false,
+            "too_static": false,
+            "luma": [
+              35.57,
+              36.63,
+              35.98
+            ],
+            "motion": 7.145
+          },
+          {
             "file": "hinge.mp4",
             "ok": true,
             "too_dark": false,
@@ -5155,18 +5166,6 @@
               46.28
             ],
             "motion": 10.883
-          },
-          {
-            "file": "ribbon.mp4",
-            "ok": false,
-            "too_dark": true,
-            "too_static": false,
-            "luma": [
-              31.79,
-              31.62,
-              32.39
-            ],
-            "motion": 5.106
           },
           {
             "file": "ridgeline.mp4",
@@ -6285,6 +6284,21 @@
             }
           },
           {
+            "file": "harp.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 45.4245,
+              "y2": 42.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
             "file": "hinge.mp4",
             "initial": {
               "ok": true,
@@ -6846,21 +6860,6 @@
               "duration": 5.4,
               "y0": 42.0,
               "y1": 48.112,
-              "y2": 42.0,
-              "y3": null,
-              "seam_diff": 0.0,
-              "start_spike": false,
-              "end_spike": false,
-              "hard_seam": false
-            }
-          },
-          {
-            "file": "ribbon.mp4",
-            "initial": {
-              "ok": true,
-              "duration": 5.4,
-              "y0": 42.0,
-              "y1": 42.7309,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
