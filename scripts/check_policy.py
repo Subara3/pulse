@@ -197,9 +197,9 @@ def main() -> int:
     days = {}
     for c in dated:
         days.setdefault(c['added'], []).append(c['page'])
-    for day, pages in days.items():
-        if day >= ONE_PER_DAY_SINCE and len(pages) > 1:
-            errors.append(f'contents.json: {day} の新作が {len(pages)} 本ある（{", ".join(pages)}）。1 日 1 本まで（CLAUDE.md「毎日の更新手順」0）')
+    for day, added in days.items():
+        if day >= ONE_PER_DAY_SINCE and len(added) > 1:
+            errors.append(f'contents.json: {day} の新作が {len(added)} 本ある（{", ".join(added)}）。1 日 1 本まで（CLAUDE.md「毎日の更新手順」0）')
 
     # 1 コレクション 10 本まで（CLAUDE.md「題材の決め方」5）
     per_group = {}
