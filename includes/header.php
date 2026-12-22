@@ -123,6 +123,21 @@ if (isset($pageName) && !in_array($pageName, ['index', 'about', 'contents', 'amb
 ?>
 
 <?php $isPreview = isset($_GET['preview']) && $_GET['preview'] === '1'; ?>
+<?php if (!$isPreview): /* 作品タイルや「流す」の埋め込み（?preview=1）は数えない */ ?>
+<!-- Google Analytics 4（本番のドメインで開いたときだけ数える） -->
+<script>
+if (/(^|\.)subara3\.com$/.test(location.hostname)) {
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-E7C627EQWW';
+  document.head.append(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-E7C627EQWW', { anonymize_ip: true });
+}
+</script>
+<?php endif; ?>
 <?php if (!$isPreview && empty($noAds)): /* 「流す」では広告を出さない */ ?>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7086371722392050"
