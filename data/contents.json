@@ -1102,20 +1102,6 @@
     "added": "2026-10-31"
   },
   {
-    "page": "dripstone",
-    "title": "DRIPSTONE",
-    "name_ja": "鍾乳石と石筍",
-    "desc": "洞窟の天井から鍾乳石が垂れ、先から水のしずくが落ちるたびに、真下の床の石筍が少しずつ伸びる。上と下が届いたところは柱になり、洞窟はゆっくり横へ流れていく。押すとそこへ鍾乳石か石筍が伸びて水色に光り、しずくが続けて落ちる。なぞると指の跡に沿って石の先が伸びてくる。",
-    "desc_en": "Stalactites hang from the roof of a cave, and each drop of water that falls from a tip makes the stalagmite on the floor below grow a little. Where top and bottom meet they become a column, and the cave slowly drifts sideways. Press to make a stalactite or stalagmite reach toward that spot and glow cyan while drops keep falling; drag to draw the stone tips along your finger.",
-    "icon": "fa-icicles",
-    "group": "grow",
-    "category": "育つもの",
-    "category_en": "GROWTH",
-    "meta": "しずくで伸びる鍾乳石",
-    "meta_en": "stone grown drop by drop",
-    "added": "2026-11-01"
-  },
-  {
     "page": "moonpath",
     "title": "MOONPATH",
     "name_ja": "夜の海に映る月の光",
@@ -1646,6 +1632,20 @@
     "meta": "風が鳴らす弦",
     "meta_en": "Strings played by the wind",
     "added": "2026-12-21"
+  },
+  {
+    "page": "bloom",
+    "title": "BLOOM",
+    "name_ja": "花が開く様子",
+    "desc": "画面を埋めた大小の花が、つぼみから花びらを1枚ずつ開き、開ききると外側の花びらから散っていく。押すとそこで水色の花が開いてまわりの花が押しのけられ、なぞると指の跡に沿って花が次々に開き、散った花びらが指の向きに流される。",
+    "desc_en": "Flowers large and small fill the screen, opening petal by petal from the bud and shedding from the outside once fully open. Press and a cyan flower opens there, pushing its neighbours aside; drag and flowers open one after another along your path while loose petals drift the way you moved.",
+    "icon": "fa-spa",
+    "group": "grow",
+    "category": "育つもの",
+    "category_en": "GROWTH",
+    "meta": "花びらが1枚ずつ開く",
+    "meta_en": "Petals open one by one",
+    "added": "2026-12-22"
   },
   {
     "page": "about",
