@@ -44,6 +44,8 @@ function getDB() {
  * ページアクセスを記録（DB版）
  */
 function recordPageView($pageName) {
+    // プレビュー撮影と「流す」（ambient.php）の中で映した分は、作品を開いた数に入れない
+    if (($_GET['preview'] ?? '') === '1') return;
     $pdo = getDB();
     if (!$pdo) return;
     

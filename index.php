@@ -121,7 +121,7 @@ $extraStyle = '
   .stage { height: calc(100svh - 53px); }
   .stage-in { grid-template-columns: 1fr; gap: 1.4rem; }
   .stage-intro { text-align: left; order: -1; }
-  .stage-intro p, .stage-down { display: none; }
+  .stage-intro p, .stage-down, .stage-count { display: none; }
   .stage-veil { background: linear-gradient(to top, rgba(8, 22, 38,.97) 0%, rgba(8, 22, 38,.6) 40%, rgba(8, 22, 38,.1) 70%); }
 }
 
@@ -139,7 +139,9 @@ $extraStyle = '
 .fav-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.4rem; }
 .fav-head h2 { font-family: var(--font-body); font-size: 1.15rem; letter-spacing: .06em; }
 .fav-head h2 i { color: var(--teal); font-size: .85rem; margin-right: .4rem; }
-.fav-head a { margin-left: auto; font-size: .78rem; color: var(--text-3); text-decoration: none; }
+/* 右端に寄せるのは最初のリンクだけ */
+.fav-head h2 { margin-right: auto; }
+.fav-head a { font-size: .78rem; color: var(--text-3); text-decoration: none; }
 .fav-head a:hover { color: var(--teal); }
 
 /* ===================== 見たいもの ===================== */
@@ -186,6 +188,7 @@ require_once __DIR__ . '/includes/nav.php';
       <p class="stage-desc" id="nowDesc"><?php echo htmlspecialchars($channels[0]['d'], ENT_QUOTES, 'UTF-8'); ?></p>
       <div class="stage-actions">
         <a class="btn btn--primary" id="chOpen" href="<?php echo $channels[0]['p']; ?>.php">ひらく <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="btn" id="chDrift" href="ambient.php?from=<?php echo $channels[0]['p']; ?>"><i class="fa-solid fa-play" aria-hidden="true"></i> 流す</a>
         <button class="stage-btn" id="chPrev" type="button" aria-label="前の作品を映す"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
         <button class="stage-btn" id="chNext" type="button" aria-label="次の作品を映す"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
         <span class="stage-count mono" aria-hidden="true"><span id="chNum">01</span> / <?php echo count($channels); ?></span>
@@ -213,6 +216,7 @@ require_once __DIR__ . '/includes/nav.php';
     <section class="fav-room" id="favRoom" hidden aria-labelledby="favTitle">
       <div class="fav-head">
         <h2 id="favTitle"><i class="fa-solid fa-star" aria-hidden="true"></i>お気に入り</h2>
+        <a href="ambient.php?fav=1">流す</a>
         <a href="contents.php?fav=1">一覧で見る &rarr;</a>
       </div>
       <div class="work-grid" id="favGrid"></div>
@@ -227,6 +231,7 @@ require_once __DIR__ . '/includes/nav.php';
           <p class="room-promise"><?php echo $col['promise']; ?></p>
           <p class="room-links">
             <a href="random.php?g=<?php echo $key; ?>"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> この中から1本</a>
+            <a href="ambient.php?g=<?php echo $key; ?>"><i class="fa-solid fa-play" aria-hidden="true"></i> 続けて流す</a>
           </p>
         </div>
         <div class="room-grid">
@@ -296,6 +301,7 @@ require_once __DIR__ . '/includes/nav.php';
     $('nowMeta').textContent = c.g;
     $('nowLink').textContent = c.t;
     $('nowLink').href = $('chOpen').href = c.p + '.php';
+    $('chDrift').href = 'ambient.php?from=' + c.p;
     $('nowDesc').textContent = c.d;
   }
   function schedule() {
