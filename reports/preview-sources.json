@@ -20,12 +20,12 @@
   "ogp": "078d4cfd82ab"
  },
  "beacon": {
-  "video": "9045d7a0bea2",
-  "ogp": "9045d7a0bea2"
+  "video": "08187bd02ba7",
+  "ogp": "08187bd02ba7"
  },
  "beads": {
-  "video": "e430ece7e259",
-  "ogp": "e430ece7e259"
+  "video": "84ecd0aab8b6",
+  "ogp": "84ecd0aab8b6"
  },
  "billiard": {
   "video": "9fb370259d10",
@@ -44,20 +44,20 @@
   "ogp": "017e4809ad93"
  },
  "caustics": {
-  "ogp": "b25b2a7fc2ba",
-  "video": "b25b2a7fc2ba"
+  "ogp": "5b4ae7bb51ef",
+  "video": "5b4ae7bb51ef"
  },
  "chladni": {
-  "ogp": "bc765b1e0967",
-  "video": "bc765b1e0967"
+  "ogp": "82c878b5bcc4",
+  "video": "82c878b5bcc4"
  },
  "clifford": {
-  "ogp": "f9e8fa2a873f",
-  "video": "f9e8fa2a873f"
+  "ogp": "aff1528b51d1",
+  "video": "aff1528b51d1"
  },
  "cloth": {
-  "video": "d8c3ffcdd33e",
-  "ogp": "d8c3ffcdd33e"
+  "video": "14e6c446e52f",
+  "ogp": "14e6c446e52f"
  },
  "coil": {
   "video": "acbdeb78d74e",
@@ -132,8 +132,8 @@
   "ogp": "aaacf072dfb3"
  },
  "foam": {
-  "video": "9f004981403f",
-  "ogp": "9f004981403f"
+  "video": "d9f0ceaf44a9",
+  "ogp": "d9f0ceaf44a9"
  },
  "fourier": {
   "ogp": "2e2b9a177cbb",
@@ -156,16 +156,16 @@
   "video": "e27152f312e4"
  },
  "girih": {
-  "video": "68bd2a4163c8",
-  "ogp": "68bd2a4163c8"
+  "video": "085050b92e28",
+  "ogp": "085050b92e28"
  },
  "gradient": {
   "ogp": "d11ca449b966",
   "video": "d11ca449b966"
  },
  "gravlens": {
-  "ogp": "4eb47028354d",
-  "video": "4eb47028354d"
+  "ogp": "d3c291880219",
+  "video": "d3c291880219"
  },
  "halo": {
   "video": "b0d233d74b83",
@@ -184,8 +184,8 @@
   "ogp": "2bec1f615789"
  },
  "hive": {
-  "video": "fb69c742237a",
-  "ogp": "fb69c742237a"
+  "video": "77bf51b0aa6e",
+  "ogp": "77bf51b0aa6e"
  },
  "hose": {
   "video": "065596b796e1",
@@ -200,8 +200,8 @@
   "video": "745ef4e7636a"
  },
  "ifs": {
-  "ogp": "6bd51455ab59",
-  "video": "6bd51455ab59"
+  "ogp": "6bf9dead63da",
+  "video": "6bf9dead63da"
  },
  "ink": {
   "video": "1a151a0c0eb3",
@@ -236,16 +236,16 @@
   "ogp": "986d4130af69"
  },
  "lenia": {
-  "ogp": "f36aceea3242",
-  "video": "f36aceea3242"
+  "ogp": "4640e5fec906",
+  "video": "4640e5fec906"
  },
  "life": {
   "ogp": "ba2ffdcff8f2",
   "video": "ba2ffdcff8f2"
  },
  "lorenz": {
-  "ogp": "fae78f25e121",
-  "video": "fae78f25e121"
+  "ogp": "7c542446455a",
+  "video": "7c542446455a"
  },
  "lsystemgarden": {
   "ogp": "11b70c3b257a",
@@ -272,8 +272,8 @@
   "ogp": "d3cd4089114a"
  },
  "mosaic": {
-  "video": "91f48d078fcf",
-  "ogp": "91f48d078fcf"
+  "video": "54b65a322352",
+  "ogp": "54b65a322352"
  },
  "mudcrack": {
   "video": "09fd48205f5a",
@@ -304,16 +304,16 @@
   "ogp": "993381288a6f"
  },
  "penrose": {
-  "ogp": "2853feff1ba3",
-  "video": "2853feff1ba3"
+  "ogp": "38d656ed9bd4",
+  "video": "38d656ed9bd4"
  },
  "perch": {
   "video": "81fa9853cbd5",
   "ogp": "81fa9853cbd5"
  },
  "quasicrystal": {
-  "ogp": "f8e17d9602d6",
-  "video": "f8e17d9602d6"
+  "ogp": "c64daee39dde",
+  "video": "c64daee39dde"
  },
  "rake": {
   "video": "d407159acf52",
@@ -336,8 +336,8 @@
   "ogp": "cfe9ccc91b07"
  },
  "rings": {
-  "video": "5b9342de572b",
-  "ogp": "5b9342de572b"
+  "video": "9f01d264ad2c",
+  "ogp": "9f01d264ad2c"
  },
  "romanesco": {
   "video": "d37c6746b17f",
@@ -432,8 +432,8 @@
   "video": "f5e95ec69534"
  },
  "symicon": {
-  "ogp": "742c27518555",
-  "video": "742c27518555"
+  "ogp": "4eadb2bf86e8",
+  "video": "4eadb2bf86e8"
  },
  "tack": {
   "video": "c28df29ef063",
@@ -444,12 +444,12 @@
   "ogp": "b55c0db57aae"
  },
  "topopt": {
-  "video": "cee938b37383",
-  "ogp": "cee938b37383"
+  "video": "4555093d8d01",
+  "ogp": "4555093d8d01"
  },
  "topple": {
-  "video": "2c84fc113225",
-  "ogp": "2c84fc113225"
+  "video": "8c1a4dc1854d",
+  "ogp": "8c1a4dc1854d"
  },
  "treering": {
   "video": "4724b390ed1f",
