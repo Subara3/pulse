@@ -30,7 +30,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
   /* 霧は粗い格子で解き、拡大して描く。
      den: 霧の濃さ / lit: 照らされた明るさ（光が去ってもしばらく残る）/ acc: 触ったところの水色
      ox, oy: 指で流された霧のずれ / puff: 押したところに足した霧 */
-  var CS = 5, NX = 0, NY = 0, den, lit, acc, ox, oy, puff, img, buf, bctx;
+  var CS = 5, NX = 0, NY = 0, den, lit, acc, ox, oy, puff, AT, WR, FALL, img, buf, bctx;
   var LX = 0, LY = 0, REACH = 1, island = [];
   var ang = 0, spin = 0.42, beams = 2, fogAmt = 0.55, clock = 0;
   var held = false, aim = 0, activeId = null, finger = null;
@@ -59,7 +59,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
   }
 
   function alloc() {
-    CS = W * H > 1400000 ? 6 : 5;
+    CS = Math.max(W * H > 1400000 ? 6 : 5, Math.sqrt(W * H / 90000));   /* とても大きな画面では格子の数に上限を置く */
     NX = Math.ceil(W / CS) + 1; NY = Math.ceil(H / CS) + 1;
     var n = NX * NY;
     den = new Float32Array(n); lit = new Float32Array(n); acc = new Float32Array(n);
@@ -70,6 +70,14 @@ require_once __DIR__ . '/includes/floating-nav.php';
     /* 灯台は画面の中ほど。光の帯がどの向きでも画面の端まで届く */
     LX = W * (W > H ? 0.44 : 0.5); LY = H * (W > H ? 0.56 : 0.6);
     REACH = Math.hypot(Math.max(LX, W - LX), Math.max(LY, H - LY));
+    /* 灯台から見た各点の角度・帯の太り方・距離による弱まりは動かないので、先に計算しておく */
+    AT = new Float32Array(n); WR = new Float32Array(n); FALL = new Float32Array(n);
+    for (var aj = 0; aj < NY; aj++) for (var ai = 0; ai < NX; ai++) {
+      var ak = aj * NX + ai, adx = ai * CS - LX, ady = aj * CS - LY, ar = Math.sqrt(adx * adx + ady * ady) + 1;
+      AT[ak] = Math.atan2(ady, adx);
+      WR[ak] = 1 + 14 / (ar * 0.05 + 1);   /* 根元は太く見える */
+      FALL[ak] = 1 / (1 + ar / (REACH * 0.8));
+    }
     var R = Math.min(W, H) * 0.055 + 14;
     island = [];
     for (var i = 0; i < 48; i++) {
@@ -113,9 +121,9 @@ require_once __DIR__ . '/includes/floating-nav.php';
     var width = 0.085 + 0.03 * (3 - beams);
     var heldBoost = held ? 1.25 : 1;
     for (var j = 0; j < NY; j++) {
-      var y = j * CS, dy = y - LY;
+      var y = j * CS;
       for (var i = 0; i < NX; i++) {
-        var k = j * NX + i, x = i * CS, dx = x - LX;
+        var k = j * NX + i, x = i * CS;
         ox[k] *= keepOff; oy[k] *= keepOff; puff[k] *= keepPuff; acc[k] *= keepAcc;
         var sx = x - ox[k], sy = y - oy[k];
         var f = noise((sx + wx) / 190, (sy + wy) / 190) * 0.62 + noise((sx + wx2) / 64 + 50, (sy + wy2) / 64) * 0.38;
@@ -124,12 +132,8 @@ require_once __DIR__ . '/includes/floating-nav.php';
         f = Math.min(1, f + puff[k]);
         den[k] = f;
         /* 照らす量 = 帯の中か × 距離で弱まる × 霧の濃さ */
-        var r = Math.sqrt(dx * dx + dy * dy) + 1;
-        var g = beamGap(Math.atan2(dy, dx));
-        var w = width * (1 + 14 / (r * 0.05 + 1));   /* 根元は太く見える */
-        var e = g / w, inb = Math.exp(-e * e);
-        var fall = 1 / (1 + r / (REACH * 0.8));
-        var b = inb * fall * (0.18 + 0.95 * f) * heldBoost;
+        var e = beamGap(AT[k]) / (width * WR[k]);
+        var b = e > 5 || e < -5 ? 0 : Math.exp(-e * e) * FALL[k] * (0.18 + 0.95 * f) * heldBoost;
         var l = lit[k] * keepLit;
         lit[k] = b > l ? b : l;
       }

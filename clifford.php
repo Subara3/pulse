@@ -59,14 +59,15 @@ require_once __DIR__ . '/includes/floating-nav.php';
     return n > 900;
   }
 
-  var GW, GH, hist, acc, img, buf, bctx;
+  var GW, GH, hist, hbit, abit, px32, acc, img, buf, bctx;
   function alloc() {
-    var k = W > 900 ? 1.6 : 1.25;
+    var k = Math.max(W > 900 ? 1.6 : 1.25, Math.sqrt(W * H / 1000000));   /* とても大きな画面では格子の数に上限を置く */
     GW = Math.max(200, Math.round(W / k));
     GH = Math.max(150, Math.round(H / k));
     hist = new Float32Array(GW * GH);
     acc = new Float32Array(GW * GH);
     img = new ImageData(GW, GH);
+    hbit = new Int32Array(hist.buffer); abit = new Int32Array(acc.buffer); px32 = new Uint32Array(img.data.buffer);
     buf = document.createElement('canvas');
     buf.width = GW; buf.height = GH;
     bctx = buf.getContext('2d');
@@ -80,7 +81,9 @@ require_once __DIR__ . '/includes/floating-nav.php';
   var gx = -1e9, gy = -1e9, touching = false, lensA = 0;
   var perFrame = 26;
 
-  function scatter(n) {
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function scatter(n) { return scatterIn(n, wx, wy, hist, acc, GW, GH, gx, gy, lensA, M, W); }
+  function scatterIn(n, wx, wy, hist, acc, GW, GH, gx, gy, lensA, M, W) {
     var a = prm[0] + push[0], b = prm[1] + push[1], c = prm[2], d = prm[3];
     var ca = Math.cos(rot), sa = Math.sin(rot);
     var ex0 = 1 + Math.abs(c), ey0 = 1 + Math.abs(d);
@@ -134,31 +137,48 @@ require_once __DIR__ . '/includes/floating-nav.php';
     }
     lutG = g;
   }
-  function shade(decay, accDecay) {
+  /* 濃さ → 色の表。画素ごとに対数を計算すると重いので、Float32 の上位ビット（指数 + 仮数 8 桁）を番号にして引く */
+  var fbit = new Float32Array(1), ibit = new Int32Array(fbit.buffer);
+  function bin(v) { fbit[0] = v; return ibit[0] >> 15; }
+  var B0 = bin(0.03), B1 = bin(16777216), BLOG = new Float32Array(65536);
+  for (var bi = B0; bi <= B1; bi++) { ibit[0] = (bi << 15) | 0x4000; BLOG[bi] = Math.log(1 + fbit[0]); }
+  var T32 = new Uint32Array(65536), TIX = new Uint8Array(65536);
+  /* 全画素を回る部分だけを小さな関数に分け、横に何十行かずつ呼ぶ（大きな関数の中だと、ブラウザの最適化が効きにくい） */
+  function tone(k, end, hist, hbit, abit, px32, acc, d, LUT, T32, TIX, B0, AC, decay, accDecay) {
+    var mx = 0, b, li;
+    for (; k < end; k++) {
+      /* 点のある所とない所が細かく混ざるので、if で分けず全画素を同じ手順で処理する */
+      var h = hist[k];
+      b = hbit[k] >> 15;
+      mx = Math.max(mx, h);
+      px32[k] = T32[b];
+      hist[k] = Math.max(0, h * decay - 1e-5);
+      if (abit[k] !== 0) {
+        var a = acc[k];
+        if (a > 0.01) {
+          var w = Math.min(0.8, a * 0.12), o = k * 4;
+          li = b >= B0 ? TIX[b] * 3 : 0;
+          d[o] = LUT[li] + (AC[0] - LUT[li]) * w; d[o + 1] = LUT[li + 1] + (AC[1] - LUT[li + 1]) * w; d[o + 2] = LUT[li + 2] + (AC[2] - LUT[li + 2]) * w;
+          acc[k] = a * accDecay;
+        } else acc[k] = 0;
+      }
+    }
+    return mx;
+  }
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function shade(decay, accDecay) { return shadeIn(decay, accDecay, hist, hbit, abit, px32, acc, img, LUT, T32, TIX, BLOG, B0, B1, AC, GW, GH); }
+  function shadeIn(decay, accDecay, hist, hbit, abit, px32, acc, img, LUT, T32, TIX, BLOG, B0, B1, AC, GW, GH) {
     var d = img.data, n = GW * GH, mx = 0;
     var inv = 255 / Math.log(1 + maxS);
     var g = 0.7 + (1 - glow) * 0.6;
     if (g !== lutG) buildLut(g);
-    for (var k = 0; k < n; k++) {
-      var h = hist[k], o = k * 4, li = 0;
-      if (h > 0.03) {
-        if (h > mx) mx = h;
-        li = Math.log(1 + h) * inv | 0;
-        if (li > 255) li = 255;
-        hist[k] = h * decay;
-      } else if (h !== 0) hist[k] = 0;
-      li *= 3;
-      var r = LUT[li], gg = LUT[li + 1], b = LUT[li + 2];
-      var a = acc[k];
-      if (a !== 0) {
-        if (a > 0.01) {
-          var w = Math.min(0.8, a * 0.12);
-          r += (AC[0] - r) * w; gg += (AC[1] - gg) * w; b += (AC[2] - b) * w;
-          acc[k] = a * accDecay;
-        } else acc[k] = 0;
-      }
-      d[o] = r; d[o + 1] = gg; d[o + 2] = b; d[o + 3] = 255;
+    var b, li, zero = (255 << 24 | Math.round(LUT[2]) << 16 | Math.round(LUT[1]) << 8 | Math.round(LUT[0])) >>> 0;
+    if (T32[0] !== zero) T32.fill(zero, 0, B0);
+    for (b = B0; b <= B1; b++) {
+      li = Math.min(255, BLOG[b] * inv | 0); TIX[b] = li; li *= 3;
+      T32[b] = 255 << 24 | Math.round(LUT[li + 2]) << 16 | Math.round(LUT[li + 1]) << 8 | Math.round(LUT[li]);
     }
+    for (var k = 0, run = GW * 32; k < n; k += run) mx = Math.max(mx, tone(k, Math.min(n, k + run), hist, hbit, abit, px32, acc, d, LUT, T32, TIX, B0, AC, decay, accDecay));
     /* いちばん濃い所を白の手前に合わせる（上限を少し低めに追うと全体が明るく出る） */
     maxS += (Math.max(4, mx * 0.55) - maxS) * 0.08;
     bctx.putImageData(img, 0, 0);

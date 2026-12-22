@@ -183,8 +183,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     ctx.beginPath();
     for (i = 0; i < N; i++) {
       ctx.moveTo(x[i], y[i]);
-      ctx.arc(x[i], y[i], R * 0.8, th[i] - 1.5708, th[i] + 1.5708);
-      ctx.closePath();
+      ctx.arc(x[i], y[i], R * 0.8, th[i] - 1.5708, th[i] + 1.5708);   /* 塗るだけなので閉じなくてよい。closePath() は長いパスで極端に遅い */
     }
     ctx.fill();
     /* 鎖のつながり */

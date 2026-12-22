@@ -29,21 +29,22 @@ require_once __DIR__ . '/includes/floating-nav.php';
 
   /* 重力レンズ。画面の各点から、光が曲げられて来た「元の位置」を逆にたどって、背景の絵を引いてくる。
      点の質量のレンズでは、元の位置 = 見えている位置 − θE² × (位置 − レンズ) / 距離² */
-  var RS = 2, RW, RH, src, img, buf, bctx, lut;
+  var RS = 2, RW, RH, src, img, px32, buf, bctx, lut, lut32;
   var mass = 0.5, drift = 0, mode = 'one';
 
   function alloc() {
-    RS = W * H > 1600000 ? 3 : W * H > 600000 ? 2.4 : 2;
+    RS = Math.max(W * H > 1600000 ? 3 : W * H > 600000 ? 2.4 : 2, Math.sqrt(W * H / 480000));   /* とても大きな画面では格子の数に上限を置く */
     RW = Math.ceil(W / RS); RH = Math.ceil(H / RS);
-    img = new ImageData(RW, RH);
+    img = new ImageData(RW, RH); px32 = new Uint32Array(img.data.buffer);
     buf = document.createElement('canvas'); buf.width = RW; buf.height = RH;
     bctx = buf.getContext('2d');
     buildSource();
     if (!lut) {
-      lut = new Uint8Array(256 * 3);
+      lut = new Uint8Array(256 * 3); lut32 = new Uint32Array(256);
       for (var i = 0; i < 256; i++) {
         var c = P.ramp(Math.pow(i / 255, 0.85));
         lut[i * 3] = c[0]; lut[i * 3 + 1] = c[1]; lut[i * 3 + 2] = c[2];
+        lut32[i] = 255 << 24 | lut[i * 3 + 2] << 16 | lut[i * 3 + 1] << 8 | lut[i * 3];
       }
     }
     if (!lens.x) { lens.x = lens.tx = W * 0.5; lens.y = lens.ty = H * 0.5; anchor.x = W * 0.5; anchor.y = H * 0.5; }
@@ -104,29 +105,27 @@ require_once __DIR__ . '/includes/floating-nav.php';
   }
 
   function render() {
-    var ms = masses(), nm = ms.length, d = img.data;
+    var ms = masses(), nm = ms.length;
     var mx = [], my = [], me = [];
     for (var q = 0; q < nm; q++) { mx.push(ms[q].x / RS); my.push(ms[q].y / RS); me.push(ms[q].e2 / (RS * RS)); }
-    var soft = 0.6, off = scroll;
-    for (var j = 0; j < RH; j++) {
-      for (var i = 0; i < RW; i++) {
+    var soft = 0.6, off = scroll, SRC = src, OUT = px32, L32 = lut32, w = RW, h = RH, sw = SW, sh = SH;
+    var m0x = mx[0], m0y = my[0], m0e = me[0], two = nm > 1, m1x = two ? mx[1] : 0, m1y = two ? my[1] : 0, m1e = two ? me[1] : 0;
+    for (var j = 0, o = 0; j < h; j++) {
+      for (var i = 0; i < w; i++, o++) {
         var bx = i, by = j;
-        for (q = 0; q < nm; q++) {
-          var dx = i - mx[q], dy = j - my[q], r2 = dx * dx + dy * dy + soft;
-          var f = me[q] / r2;
-          bx -= dx * f; by -= dy * f;
-        }
+        var dx = i - m0x, dy = j - m0y, f = m0e / (dx * dx + dy * dy + soft);
+        bx -= dx * f; by -= dy * f;
+        if (two) { dx = i - m1x; dy = j - m1y; f = m1e / (dx * dx + dy * dy + soft); bx -= dx * f; by -= dy * f; }
         /* 元の位置から背景を双線形で引く（縦は端で止め、横は帯をつなぐ） */
         bx += off;
         var x0 = Math.floor(bx), y0 = Math.floor(by), fx = bx - x0, fy = by - y0, v;
-        if (y0 < 0 || y0 >= SH - 1) v = 0;
+        if (y0 < 0 || y0 >= sh - 1) v = 0;
         else {
-          x0 %= SW; if (x0 < 0) x0 += SW;
-          var x1 = x0 + 1 === SW ? 0 : x0 + 1, r0 = y0 * SW, r1 = r0 + SW;
-          v = (src[r0 + x0] * (1 - fx) + src[r0 + x1] * fx) * (1 - fy) + (src[r1 + x0] * (1 - fx) + src[r1 + x1] * fx) * fy;
+          x0 %= sw; if (x0 < 0) x0 += sw;
+          var x1 = x0 + 1 === sw ? 0 : x0 + 1, r0 = y0 * sw, r1 = r0 + sw;
+          v = (SRC[r0 + x0] * (1 - fx) + SRC[r0 + x1] * fx) * (1 - fy) + (SRC[r1 + x0] * (1 - fx) + SRC[r1 + x1] * fx) * fy;
         }
-        var li = (v > 1 ? 255 : v * 255) | 0, o = (j * RW + i) * 4;
-        d[o] = lut[li * 3]; d[o + 1] = lut[li * 3 + 1]; d[o + 2] = lut[li * 3 + 2]; d[o + 3] = 255;
+        OUT[o] = L32[(v > 1 ? 255 : v * 255) | 0];
       }
     }
     bctx.putImageData(img, 0, 0);

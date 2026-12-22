@@ -102,19 +102,21 @@ require_once __DIR__ . '/includes/floating-nav.php';
         }
       }
     }
+    /* 1 フレームに 10 万回近く回るので、配列をローカル変数に置いてから回す */
+    var X = px, Y = py, Z = pz, A = LA, B = LB, LEN = LR, PN = pin, M = NL, S15 = S * 1.5;
     for (var it = 0; it < 8; it++) {
-      for (var n = 0; n < NL; n++) {
-        var a = LA[n], b = LB[n];
-        var ex = px[b] - px[a], ey = py[b] - py[a], ez = pz[b] - pz[a];
+      for (var n = 0; n < M; n++) {
+        var a = A[n], b = B[n];
+        var ex = X[b] - X[a], ey = Y[b] - Y[a], ez = Z[b] - Z[a];
         var d = Math.sqrt(ex * ex + ey * ey + ez * ez) || 1e-6;
-        var r = LR[n];
-        if (r > S * 1.5 && d < r) continue;          // 曲げのばねは縮みには効かせない
+        var r = LEN[n];
+        if (r > S15 && d < r) continue;          // 曲げのばねは縮みには効かせない
         var df = (d - r) / d * 0.5;
-        var pa = pin[a], pb = pin[b];
+        var pa = PN[a], pb = PN[b];
         if (pa && pb) continue;
         if (pa) df *= 2; else if (pb) df *= 2;
-        if (!pa) { px[a] += ex * df; py[a] += ey * df; pz[a] += ez * df; }
-        if (!pb) { px[b] -= ex * df; py[b] -= ey * df; pz[b] -= ez * df; }
+        if (!pa) { X[a] += ex * df; Y[a] += ey * df; Z[a] += ez * df; }
+        if (!pb) { X[b] -= ex * df; Y[b] -= ey * df; Z[b] -= ez * df; }
       }
     }
   }
@@ -161,7 +163,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
           fp.lineTo(bl(sx, k, k1, k2, k3, u1, v0), bl(sy, k, k1, k2, k3, u1, v0));
           fp.lineTo(bl(sx, k, k1, k2, k3, u1, v1), bl(sy, k, k1, k2, k3, u1, v1));
           fp.lineTo(bl(sx, k, k1, k2, k3, u0, v1), bl(sy, k, k1, k2, k3, u0, v1));
-          fp.closePath();
+          /* 塗るだけなので閉じなくてよい。closePath() は長いパスで極端に遅い */
         }
       }
       /* 横糸（上辺）と縦糸（左辺）。右端・下端は最後に足す */

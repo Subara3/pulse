@@ -62,8 +62,11 @@ require_once __DIR__ . '/includes/floating-nav.php';
   ORB_MASS *= (R / 13) * (R / 13);
 
   /* ---------------------------------------------------------- FFT */
-  var bufR, bufI;
-  function fft1(re, im, n, inv) {
+  var bufR, bufI, TWR = new Float64Array(256), TWI = new Float64Array(256);
+  for (var th = 1; th < 256; th <<= 1) for (var tk = 0; tk < th; tk++) { TWR[th + tk] = Math.cos(Math.PI * tk / th); TWI[th + tk] = Math.sin(Math.PI * tk / th); }
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function fft1(re, im, n, inv) { return fft1In(re, im, n, inv, TWR, TWI); }
+  function fft1In(re, im, n, inv, TWR, TWI) {
     for (var i = 1, j = 0; i < n; i++) {
       var bit = n >> 1;
       for (; j & bit; bit >>= 1) j ^= bit;
@@ -71,19 +74,20 @@ require_once __DIR__ . '/includes/floating-nav.php';
       if (i < j) { var t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; }
     }
     for (var len = 2; len <= n; len <<= 1) {
-      var ang = (inv ? 2 : -2) * Math.PI / len, wr = Math.cos(ang), wi = Math.sin(ang), half = len >> 1;
+      /* 回転の係数は len / 2 番目から並べた表で引く。逆変換は虚部の符号だけが変わる */
+      var half = len >> 1, sg = inv ? 1 : -1;
       for (var s = 0; s < n; s += len) {
-        var cr = 1, ci = 0;
         for (var k = 0; k < half; k++) {
-          var p = s + k, q = p + half;
+          var p = s + k, q = p + half, cr = TWR[half + k], ci = TWI[half + k] * sg;
           var xr = re[q] * cr - im[q] * ci, xi = re[q] * ci + im[q] * cr;
           re[q] = re[p] - xr; im[q] = im[p] - xi; re[p] += xr; im[p] += xi;
-          var tt = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = tt;
         }
       }
     }
   }
-  function fft2(re, im, inv) {
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function fft2(re, im, inv) { return fft2In(re, im, inv, bufR, bufI, NX, NY); }
+  function fft2In(re, im, inv, bufR, bufI, NX, NY) {
     var i, j;
     for (j = 0; j < NY; j++) {
       var o = j * NX;
@@ -99,7 +103,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
   }
 
   /* 画面の向きに合わせて 256×128 か 128×256。はみ出す分は端を切る */
-  var cell = 10, ox = 0, oy = 0, dots, dotCell, live;
+  var dotR = 1, cell = 10, ox = 0, oy = 0, dots, dotCell, dotK, dotF, live;
   function alloc() {
     var land = W >= H;
     var nx = land ? 256 : 128, ny = land ? 128 : 256;
@@ -132,7 +136,9 @@ require_once __DIR__ . '/includes/floating-nav.php';
 
   /* 点描の点は、ゆらぎを持たせた格子に置く（画面に固定。形が動くと点の大きさが変わる） */
   function buildDots() {
-    var gap = 4.6, list = [];
+    /* とても大きな画面では、点を大きくして数を抑える */
+    var gap = Math.max(4.6, Math.sqrt(W * H / 150000)), list = [];
+    dotR = gap / 4.6;
     var seedv = 12345;
     function rnd() { seedv = (seedv * 16807) % 2147483647; return seedv / 2147483647; }
     for (var y = gap * 0.5; y < H; y += gap) {
@@ -140,9 +146,14 @@ require_once __DIR__ . '/includes/floating-nav.php';
     }
     dots = new Float32Array(list);
     dotCell = new Int32Array(list.length / 2);
+    /* 補間で使う残り 3 マスの番号と、マスの中の位置。点は動かないので一度だけ計算する */
+    dotK = new Int32Array(dotCell.length * 3); dotF = new Float32Array(list.length);
     for (var n = 0; n < dotCell.length; n++) {
       var gi = Math.floor((dots[n * 2] - ox) / cell - 0.5), gj = Math.floor((dots[n * 2 + 1] - oy) / cell - 0.5);
       dotCell[n] = ((gj + NY) % NY) * NX + (gi + NX) % NX;
+      dotF[n * 2] = (dots[n * 2] - ox) / cell - 0.5 - gi; dotF[n * 2 + 1] = (dots[n * 2 + 1] - oy) / cell - 0.5 - gj;
+      var gi1 = (gi + 1 + NX) % NX, gj1 = (gj + 1 + NY) % NY;
+      dotK[n * 3] = ((gj + NY) % NY) * NX + gi1; dotK[n * 3 + 1] = gj1 * NX + (gi + NX) % NX; dotK[n * 3 + 2] = gj1 * NX + gi1;
     }
   }
 
@@ -178,7 +189,9 @@ require_once __DIR__ . '/includes/floating-nav.php';
     placeOrb(best.x, best.y, Math.random() * Math.PI * 2, touched);
   }
 
-  function step() {
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function step() { return stepIn(A, A0, T, FR, FI, KR, KI, U, fade, N); }
+  function stepIn(A, A0, T, FR, FI, KR, KI, U, fade, N) {
     var k;
     A0.set(A);
     for (k = 0; k < N; k++) { FR[k] = A[k]; FI[k] = 0; }
@@ -224,26 +237,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
 
   /* ---------------------------------------------------------- 描く */
   var frac = 1;
-  function sampleA(x, y) {
-    var gx = (x - ox) / cell - 0.5, gy = (y - oy) / cell - 0.5;
-    var i0 = Math.floor(gx), j0 = Math.floor(gy), fx = gx - i0, fy = gy - j0;
-    var i1 = (i0 + 1 + NX) % NX, j1 = (j0 + 1 + NY) % NY;
-    i0 = (i0 + NX) % NX; j0 = (j0 + NY) % NY;
-    var k00 = j0 * NX + i0, k10 = j0 * NX + i1, k01 = j1 * NX + i0, k11 = j1 * NX + i1;
-    var cur = (A[k00] * (1 - fx) + A[k10] * fx) * (1 - fy) + (A[k01] * (1 - fx) + A[k11] * fx) * fy;
-    var old = (A0[k00] * (1 - fx) + A0[k10] * fx) * (1 - fy) + (A0[k01] * (1 - fx) + A0[k11] * fx) * fy;
-    return old + (cur - old) * frac;
-  }
-  function sample(F, x, y) {
-    var gx = (x - ox) / cell - 0.5, gy = (y - oy) / cell - 0.5;
-    var i0 = Math.floor(gx), j0 = Math.floor(gy), fx = gx - i0, fy = gy - j0;
-    var i1 = (i0 + 1 + NX) % NX, j1 = (j0 + 1 + NY) % NY;
-    i0 = (i0 + NX) % NX; j0 = (j0 + NY) % NY;
-    return (F[j0 * NX + i0] * (1 - fx) + F[j0 * NX + i1] * fx) * (1 - fy)
-         + (F[j1 * NX + i0] * (1 - fx) + F[j1 * NX + i1] * fx) * fy;
-  }
   var BUCKETS = 5;
-  function draw() {
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function draw() { return drawIn(A, A0, T, heat, live, dots, dotCell, dotK, dotF, NX, NY, frac); }
+  function drawIn(A, A0, T, heat, live, dots, dotCell, dotK, dotF, NX, NY, frac) {
     var keep = look === 'trail';
     P.fill(ctx, W, H);
     var paths = [], hot = [], b;
@@ -253,24 +250,27 @@ require_once __DIR__ . '/includes/floating-nav.php';
       var j1 = ((j + 1) % NY) * NX, r0 = j * NX;
       for (var i = 0; i < NX; i++) {
         var i1 = (i + 1) % NX, mx = 0;
-        var c4 = [r0 + i, r0 + i1, j1 + i, j1 + i1];
         for (var q = 0; q < 4; q++) {
-          var kk = c4[q], m = A[kk] > A0[kk] ? A[kk] : A0[kk];
+          var kk = (q < 2 ? r0 : j1) + (q & 1 ? i1 : i), m = A[kk] > A0[kk] ? A[kk] : A0[kk];
           if (keep && T[kk] * 0.55 > m) m = T[kk] * 0.55;
           if (m > mx) mx = m;
         }
         live[r0 + i] = mx > 0.03 ? 1 : 0;
       }
     }
-    for (var n = 0; n < dots.length; n += 2) {
-      if (!live[dotCell[n >> 1]]) continue;
+    for (var n = 0, nd = dots.length; n < nd; n += 2) {
+      var k0 = dotCell[n >> 1];
+      if (!live[k0]) continue;
       var x = dots[n], y = dots[n + 1];
-      var v = sampleA(x, y);
-      if (keep) { var tv = sample(T, x, y) * 0.55; if (tv > v) v = tv; }
+      var n3 = (n >> 1) * 3, k1 = dotK[n3], k2 = dotK[n3 + 1], k3 = dotK[n3 + 2];
+      var fx = dotF[n], fy = dotF[n + 1], w0 = (1 - fx) * (1 - fy), w1 = fx * (1 - fy), w2 = (1 - fx) * fy, w3 = fx * fy;
+      var old = A0[k0] * w0 + A0[k1] * w1 + A0[k2] * w2 + A0[k3] * w3;
+      var v = old + (A[k0] * w0 + A[k1] * w1 + A[k2] * w2 + A[k3] * w3 - old) * frac;
+      if (keep) { var tv = (T[k0] * w0 + T[k1] * w1 + T[k2] * w2 + T[k3] * w3) * 0.55; if (tv > v) v = tv; }
       if (v < 0.035) continue;
       b = Math.min(BUCKETS - 1, (v * BUCKETS) | 0);
-      var r = 0.6 + Math.sqrt(v) * 1.6;
-      (sample(heat, x, y) > 0.25 ? hot : paths)[b].push(x, y, r);
+      var r = (0.6 + Math.sqrt(v) * 1.6) * dotR;
+      (heat[k0] * w0 + heat[k1] * w1 + heat[k2] * w2 + heat[k3] * w3 > 0.25 ? hot : paths)[b].push(x, y, r);
     }
     for (b = 0; b < BUCKETS; b++) {
       var alpha = 0.42 + 0.58 * (b + 1) / BUCKETS;

@@ -132,7 +132,9 @@ require_once __DIR__ . '/includes/floating-nav.php';
     var px = -sn * w, py = cs * w;
     var bx = x - cs * back, by = y - sn * back, fx = x + cs * front, fy = y + sn * front;
     path.moveTo(bx + px, by + py); path.lineTo(fx + px, fy + py);
-    path.lineTo(fx - px, fy - py); path.lineTo(bx - px, by - py); path.closePath();
+    path.lineTo(fx - px, fy - py); path.lineTo(bx - px, by - py);
+    /* closePath() は長いパスに何千回も使うと極端に遅い。最初の辺をもう一度なぞって角を閉じる */
+    path.lineTo(bx + px, by + py); path.lineTo(fx + px, fy + py);
   }
 
   function draw() {

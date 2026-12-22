@@ -69,12 +69,17 @@ require_once __DIR__ . '/includes/floating-nav.php';
   var BOX = SHAPES.map(measure);
 
   /* ---------------------------------------------------------- 濃度の格子 */
-  var den, img, buf, bctx, NX, NY;
+  var den, dbit, px32, img, buf, bctx, NX, NY;
+  /* 画面を 64×32 画素の区画に分け、何か描かれた区画だけを塗り直す。空いた所は前に塗った地の色のまま */
+  var HOT, BW, BH;   /* 値は入れない（この行より先に alloc() が走っている） */
+  function blocks(w, h) { BW = Math.ceil(w / 64) + 1; BH = Math.ceil(h / 32) + 1; HOT = new Uint8Array(BW * BH).fill(1); }
   function alloc() {
     NX = Math.max(320, Math.round(W)); NY = Math.max(180, Math.round(H));
     if (NX * NY > 1400000) { var s = Math.sqrt(1400000 / (NX * NY)); NX = Math.round(NX * s); NY = Math.round(NY * s); }
     den = new Float32Array(NX * NY);
     img = new ImageData(NX, NY);
+    blocks(NX, NY);
+    dbit = new Int32Array(den.buffer); px32 = new Uint32Array(img.data.buffer);
     buf = document.createElement('canvas'); buf.width = NX; buf.height = NY;
     bctx = buf.getContext('2d');
     peak = 4;
@@ -86,6 +91,14 @@ require_once __DIR__ . '/includes/floating-nav.php';
     LUTA[i * 3] = ca[0]; LUTA[i * 3 + 1] = ca[1]; LUTA[i * 3 + 2] = ca[2];
   }
   var BG = P.bg;
+  /* 濃さ → 色の表。画素ごとに対数を計算すると重いので、Float32 の上位ビット（指数 + 仮数 8 桁）を番号にして引く */
+  var fbit = new Float32Array(1), ibit = new Int32Array(fbit.buffer);
+  function bin(v) { fbit[0] = v; return ibit[0] >> 15; }
+  var B0 = bin(0.004), B1 = bin(4194304), BLOG = new Float32Array(65536);
+  for (var bi = B0; bi <= B1; bi++) { ibit[0] = (bi << 15) | 0x4000; BLOG[bi] = Math.log(1 + fbit[0]); }
+  var T32 = new Uint32Array(65536), TIX = new Uint8Array(65536);
+  var BVIS = bin(0.02), BGW = (255 << 24 | BG[2] << 16 | BG[1] << 8 | BG[0]) >>> 0;
+  T32.fill(BGW);
 
   /* ---------------------------------------------------------- 形の補間 */
   var from = 0, to = 0, morph = 1, hold = 0;
@@ -113,7 +126,9 @@ require_once __DIR__ . '/includes/floating-nav.php';
   }
 
   var px = 0, py = 0;
-  function scatter(n) {
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function scatter(n) { return scatterIn(n, den, NX, NY, M, W, H, box, sprouts, HOT, BW); }
+  function scatterIn(n, den, NX, NY, M, W, H, box, sprouts, HOT, BW) {
     var pr = probs(M);
     var p0 = pr[0], p1 = p0 + pr[1], p2 = p1 + pr[2];
     var bw = box[1] - box[0], bh = box[3] - box[2];
@@ -126,7 +141,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
       var nx = m[0] * x + m[1] * y + m[4];
       y = m[2] * x + m[3] * y + m[5]; x = nx;
       var ix = (ox + x * sc) | 0, iy = (oy - y * sc) | 0;
-      if (ix >= 0 && iy >= 0 && ix < NX && iy < NY) den[iy * NX + ix] += 1;
+      if (ix >= 0 && iy >= 0 && ix < NX && iy < NY) { den[iy * NX + ix] += 1; HOT[(iy >> 5) * BW + (ix >> 6)] = 1; }
     }
     if (!isFinite(x) || Math.abs(x) > 1e4) { x = 0; y = 0; }
     px = x; py = y;
@@ -145,7 +160,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
         if (k2 < 20) continue;
         var ux = (x2 - mx2) * s2, uy = (y2 - my2) * s2;
         var jx = (fx + ux * cs - uy * sn) | 0, jy = (fy - (ux * sn + uy * cs)) | 0;
-        if (jx >= 0 && jy >= 0 && jx < NX && jy < NY) den[jy * NX + jx] += 1.4;
+        if (jx >= 0 && jy >= 0 && jx < NX && jy < NY) { den[jy * NX + jx] += 1.4; HOT[(jy >> 5) * BW + (jx >> 6)] = 1; }
       }
     }
   }
@@ -156,34 +171,58 @@ require_once __DIR__ . '/includes/floating-nav.php';
   }
 
   var peak = 4;
-  function shade() {
+  /* 全画素を回る部分だけを小さな関数に分け、1 行ぶんずつ呼ぶ（大きな関数の中だと、ブラウザの最適化が効きにくい） */
+  function tone(k, end, den, dbit, px32, T32, decay) {
+    var mx = 0;
+    for (; k < end; k++) {
+      /* 点のある所とない所が細かく混ざるので、if で分けず全画素を同じ手順で処理する */
+      var v = den[k];
+      mx = Math.max(mx, v);
+      px32[k] = T32[dbit[k] >> 15];
+      den[k] = Math.max(0, v * decay - 1e-5);
+    }
+    return mx;
+  }
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function shade() { return shadeIn(den, dbit, px32, img, NX, NY, LUT, LUTA, T32, TIX, BLOG, BG, BGW, B0, B1, BVIS); }
+  function shadeIn(den, dbit, px32, img, NX, NY, LUT, LUTA, T32, TIX, BLOG, BG, BGW, B0, B1, BVIS) {
     var d = img.data, n = NX * NY, decay = 0.86, mx = 0;
     var inv = 1 / Math.log(1 + peak);
     var hx = touch.on || touch.glow > 0 ? touch.x / W * NX : -1e9, hy = touch.y / H * NY;
     var hr = 70 / W * NX, hr2 = hr * hr, glow = touch.glow;
-    for (var k = 0; k < n; k++) {
-      var v = den[k], o = k * 4;
-      if (v > mx) mx = v;
-      den[k] = v * decay;
-      if (v < 0.02) { d[o] = BG[0]; d[o + 1] = BG[1]; d[o + 2] = BG[2]; d[o + 3] = 255; continue; }
-      var l = Math.sqrt(Math.log(1 + v) * inv);
-      if (l > 1) l = 1;
-      var li = ((l * 255) | 0) * 3, wa = 0;
-      if (glow > 0) {
-        var ix = k % NX, iy = (k / NX) | 0, dx = ix - hx, dy = iy - hy, r2 = dx * dx + dy * dy;
-        if (r2 < hr2) wa = glow * (1 - r2 / hr2);
-      }
-      if (wa > 0) {
+    var b, li, l;
+    for (b = BVIS; b <= B1; b++) {
+      l = Math.sqrt(BLOG[b] * inv);
+      TIX[b] = l > 1 ? 255 : l * 255; li = TIX[b] * 3;
+      T32[b] = 255 << 24 | LUT[li + 2] << 16 | LUT[li + 1] << 8 | LUT[li];
+    }
+    for (var tb = 0; tb < BH; tb++) for (var ta = 0; ta < BW; ta++) {
+      if (!HOT[tb * BW + ta]) continue;
+      var bx1 = Math.min(NX, ta * 64 + 64), by1 = Math.min(NY, tb * 32 + 32), bm = 0;
+      for (var by = tb * 32; by < by1; by++) bm = Math.max(bm, tone(by * NX + ta * 64, by * NX + bx1, den, dbit, px32, T32, decay));
+      if (bm < 0.02) HOT[tb * BW + ta] = 0;
+      if (bm > mx) mx = bm;
+    }
+    if (glow > 0) {
+      /* 指のまわりだけ、もう一度水色を混ぜて塗る */
+      var x0 = Math.max(0, Math.ceil(hx - hr)), x1 = Math.min(NX - 1, Math.floor(hx + hr));
+      var y0 = Math.max(0, Math.ceil(hy - hr)), y1 = Math.min(NY - 1, Math.floor(hy + hr));
+      for (var iy = y0; iy <= y1; iy++) for (var ix = x0; ix <= x1; ix++) {
+        var dx = ix - hx, dy = iy - hy, r2 = dx * dx + dy * dy, q = iy * NX + ix, o = q * 4;
+        if (r2 >= hr2) continue;
+        b = bin(den[q] / decay);
+        if (b < BVIS) continue;
+        var wa = glow * (1 - r2 / hr2);
+        li = TIX[b] * 3;
         d[o] = LUT[li] + (LUTA[li] - LUT[li]) * wa; d[o + 1] = LUT[li + 1] + (LUTA[li + 1] - LUT[li + 1]) * wa;
         d[o + 2] = LUT[li + 2] + (LUTA[li + 2] - LUT[li + 2]) * wa;
-      } else { d[o] = LUT[li]; d[o + 1] = LUT[li + 1]; d[o + 2] = LUT[li + 2]; }
-      d[o + 3] = 255;
+      }
     }
     /* 濃さの目安を、上位の点に合わせてゆっくり追う */
     peak += (Math.max(3, mx * 0.7) - peak) * 0.05;
     warpPass(function (v, o, w) {
       if (v < 0.02) { d[o] = BG[0]; d[o + 1] = BG[1]; d[o + 2] = BG[2]; return; }
-      var l = Math.sqrt(Math.log(1 + v) * inv); l = Math.min(1, l * (1 + 0.9 * w) + 0.12 * w);
+      var l = Math.sqrt(BLOG[bin(v)] * inv); l = Math.min(1, l * (1 + 0.9 * w) + 0.12 * w);
       var q = ((l * 255) | 0) * 3, ww = w * 0.8;
       d[o] = LUT[q] + (LUTA[q] - LUT[q]) * ww; d[o + 1] = LUT[q + 1] + (LUTA[q + 1] - LUT[q + 1]) * ww; d[o + 2] = LUT[q + 2] + (LUTA[q + 2] - LUT[q + 2]) * ww;
     });
@@ -226,7 +265,9 @@ require_once __DIR__ . '/includes/floating-nav.php';
     }
     fActive = true;
   }
-  function warpPass(paint) {
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function warpPass(paint) { fieldFit(); return warpPassIn(paint, FDX, FDY, FG, FW, FH, FS, den, NX, NY); }
+  function warpPassIn(paint, FDX, FDY, FG, FW, FH, FS, den, NX, NY) {
     var now = performance.now(), dt = Math.min(0.05, (now - fLast) / 1000); fLast = now;
     if (!fActive) return;
     fieldFit();
@@ -242,6 +283,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
       var gmax = Math.max(FG[k0], FG[k1], FG[k2], FG[k3]);
       if (big < 0.3 && gmax < 0.01) continue;
       var x0 = ci * FS, y0 = cj * FS;
+      HOT[(y0 >> 5) * BW + (x0 >> 6)] = HOT[(y0 >> 5) * BW + (x0 + FS - 1 >> 6)] = HOT[(y0 + FS - 1 >> 5) * BW + (x0 >> 6)] = HOT[(y0 + FS - 1 >> 5) * BW + (x0 + FS - 1 >> 6)] = 1;
       for (var yy = y0; yy < y0 + FS && yy < NY; yy++) {
         var v = (yy - y0) / FS;
         for (var xx = x0; xx < x0 + FS && xx < NX; xx++) {

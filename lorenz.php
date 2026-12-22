@@ -42,12 +42,17 @@ require_once __DIR__ . '/includes/floating-nav.php';
     out[1] = x * (RHO - z) - y;
     out[2] = x * y - BET * z;
   }
-  var k1 = [0, 0, 0], k2 = [0, 0, 0];
-  function advance(i, h) {
-    var x = px[i], y = py[i], z = pz[i];
-    deriv(x, y, z, k1);
-    deriv(x + k1[0] * h * 0.5, y + k1[1] * h * 0.5, z + k1[2] * h * 0.5, k2);
-    px[i] = x + k2[0] * h; py[i] = y + k2[1] * h; pz[i] = z + k2[2] * h;
+  /* 全部の粒を、中点法で sub 歩ぶん進める */
+  function advanceAll(h, sub, dt, px, py, pz, heat, N) {
+    for (var i = 0; i < N; i++) {
+      var x = px[i], y = py[i], z = pz[i];
+      for (var s = 0; s < sub; s++) {
+        var mx = x + SIG * (y - x) * h * 0.5, my = y + (x * (RHO - z) - y) * h * 0.5, mz = z + (x * y - BET * z) * h * 0.5;
+        x += SIG * (my - mx) * h; y += (mx * (RHO - mz) - my) * h; z += (mx * my - BET * mz) * h;
+      }
+      px[i] = x; py[i] = y; pz[i] = z;
+      if (heat[i] > 0) heat[i] = Math.max(0, heat[i] - dt * 0.33);
+    }
   }
 
   /* 1 本の長い軌道から間引いて配ると、最初から形がそろって見える */
@@ -89,16 +94,36 @@ require_once __DIR__ . '/includes/floating-nav.php';
   }
 
   /* 1 粒ずつ、進む向きに短い筋を引く。画素に直接足し込む（重なった所が明るくなる） */
+  var aw = 0, ah = 0;
   var img = null, buf = null, bctx = null, px32 = null, tr = null, dens = null, BGW = 0;
   /* 濃さ→色の表（藍→鋼→白） */
   var DL = new Uint8ClampedArray(256 * 3);
   for (var li0 = 0; li0 < 256; li0++) { var c0 = P.ramp(0.06 + li0 / 255 * 0.72); DL[li0 * 3] = c0[0]; DL[li0 * 3 + 1] = c0[1]; DL[li0 * 3 + 2] = c0[2]; }
+  /* 濃さ（Float32）の上位ビットを番号にして色を引く表。画素ごとの指数計算をなくす */
+  var fbit = new Float32Array(1), ibit = new Int32Array(fbit.buffer), T32 = new Uint32Array(65536);
+  fbit[0] = 0.004;
+  var B0 = ibit[0] >> 15;
+  T32.fill((255 << 24 | P.bg[2] << 16 | P.bg[1] << 8 | P.bg[0]) >>> 0);
+  for (var bi = B0; bi < 65280; bi++) {
+    ibit[0] = (bi << 15) | 0x4000;
+    var bl = ((1 - Math.exp(-fbit[0] * 0.08)) * 255 | 0) * 3;
+    T32[bi] = 255 << 24 | DL[bl + 2] << 16 | DL[bl + 1] << 8 | DL[bl];
+  }
+  /* とても大きな画面では、塗る画素の数に上限を置いて拡大する */
+  var dbit = null, tbit = null, GS = 1;
+  /* 画面を 64×32 画素の区画に分け、何か描かれた区画だけを塗り直す。空いた所は前に塗った地の色のまま */
+  var HOT, BW, BH;   /* 値は入れない（この行より先に alloc() が走っている） */
+  function blocks(w, h) { BW = Math.ceil(w / 64) + 1; BH = Math.ceil(h / 32) + 1; HOT = new Uint8Array(BW * BH).fill(1); }
   function alloc() {
-    var w = Math.max(1, Math.round(W)), h = Math.max(1, Math.round(H));
+    GS = Math.min(1, Math.sqrt(2400000 / Math.max(1, W * H)));
+    var w = Math.max(1, Math.round(W * GS)), h = Math.max(1, Math.round(H * GS));
+    aw = W; ah = H;
+    blocks(w, h);
     img = new ImageData(w, h);
     px32 = new Uint32Array(img.data.buffer);
     tr = new Float32Array(w * h);
     dens = new Float32Array(w * h);
+    dbit = new Int32Array(dens.buffer); tbit = new Int32Array(tr.buffer);
     buf = document.createElement('canvas'); buf.width = w; buf.height = h;
     bctx = buf.getContext('2d');
     BGW = (255 << 24) | (P.bg[2] << 16) | (P.bg[1] << 8) | P.bg[0];
@@ -112,16 +137,37 @@ require_once __DIR__ . '/includes/floating-nav.php';
     var r = d[o] + (LR - d[o]) * a, g = d[o + 1] + (LG - d[o + 1]) * a, b = d[o + 2] + (LB - d[o + 2]) * a;
     if (r > d[o]) d[o] = r; if (g > d[o + 1]) d[o + 1] = g; if (b > d[o + 2]) d[o + 2] = b;
   }
-  function drawDust(dtf) {
-    if (!img || img.width !== Math.round(W) || img.height !== Math.round(H)) alloc();
+  /* 全画素を回る部分だけを小さな関数に分け、1 行ぶんずつ呼ぶ（大きな関数の中だと、ブラウザの最適化が効きにくい） */
+  function paint(q, end, px32, T32, dbit, dens, tr, tbit, d, dk, fadeK, TA, TL) {
+    var live = 0;
+    for (; q < end; q++) {
+      /* 濃い所と薄い所が細かく混ざるので、if で分けず全画素を同じ手順で処理する（分岐の読み違いが一番遅い） */
+      px32[q] = T32[dbit[q] >> 15];
+      live = Math.max(live, dens[q]);
+      dens[q] = Math.max(0, dens[q] * dk - 1e-5);
+      if (tbit[q] === 0) continue;
+      var v = tr[q];
+      if (v < 0.02) { tr[q] = 0; continue; }
+      var a = v > 1 ? 1 : v, o3 = q * 4;
+      var cr2 = TA[0] + (TL[0] - TA[0]) * (0.25 + a * 0.4), cg2 = TA[1] + (TL[1] - TA[1]) * (0.25 + a * 0.4), cb2 = TA[2] + (TL[2] - TA[2]) * (0.25 + a * 0.4);
+      var r0 = d[o3] + (cr2 - d[o3]) * a, g0 = d[o3 + 1] + (cg2 - d[o3 + 1]) * a, b0 = d[o3 + 2] + (cb2 - d[o3 + 2]) * a;
+      if (r0 > d[o3]) d[o3] = r0; if (g0 > d[o3 + 1]) d[o3 + 1] = g0; if (b0 > d[o3 + 2]) d[o3 + 2] = b0;
+      tr[q] = v * fadeK;
+      live = 1;
+    }
+    return live;
+  }
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function drawDust(dtf) { if (!img || aw !== W || ah !== H) alloc(); return drawDustIn(dtf, img, px32, dbit, tbit, dens, tr, T32, sx, sy, ox, oy, sd, heat, N, GS, B0, BGW); }
+  function drawDustIn(dtf, img, px32, dbit, tbit, dens, tr, T32, sx, sy, ox, oy, sd, heat, N, GS, B0, BGW) {
     var d = img.data, w = img.width, h = img.height;
-    px32.fill(BGW);
     var inv = 1 / Math.max(0.008, dtf), kd = Math.min(3, dtf * 60);
     for (var i = 0; i < N; i++) {
       var vx = (sx[i] - ox[i]) * inv, vy = (sy[i] - oy[i]) * inv;
       /* 前のフレームの位置から今の位置まで、とぎれない線として溜める */
       var lx = sx[i] - ox[i], ly = sy[i] - oy[i], len = Math.sqrt(lx * lx + ly * ly);
       if (len > 40) { lx = 0; ly = 0; len = 0; }
+      lx *= GS; ly *= GS; len *= GS;
       var t = (sd[i] + 28) / 56; t = t < 0 ? 0 : t > 1 ? 1 : t;
       var hv = heat[i], cr, cg, cb, k, lit = hv > 0.04;
       if (lit) {
@@ -135,9 +181,12 @@ require_once __DIR__ . '/includes/floating-nav.php';
       var n = Math.max(1, Math.round(len)) + 1;
       for (var s = 0; s < n; s++) {
         /* 4 画素に割り振って置く（にじみの少ない滑らかな点になる） */
-        var f = s / n, fx = sx[i] - lx * f - 0.5, fy = sy[i] - ly * f - 0.5;
+        var f = s / n, fx = sx[i] * GS - lx * f - 0.5, fy = sy[i] * GS - ly * f - 0.5;
         var x = Math.floor(fx), y = Math.floor(fy);
         if (x < 0 || y < 0 || x >= w - 1 || y >= h - 1) continue;
+        /* 点は隣の画素（灯った粒は周り 1 画素）にもかかるので、四隅の区画に印をつける */
+        var m = lit && x > 0 && y > 0 ? 1 : 0, ba = x - m >> 6, bb = (y - m >> 5) * BW, bc = x + 1 >> 6, be = (y + 1 >> 5) * BW;
+        HOT[bb + ba] = HOT[bb + bc] = HOT[be + ba] = HOT[be + bc] = 1;
         var ax = fx - x, ay = fy - y, g = 1 - f * 0.2;
         var o = (y * w + x) * 4, o2 = o + w * 4;
         var w00 = (1 - ax) * (1 - ay) * g, w10 = ax * (1 - ay) * g, w01 = (1 - ax) * ay * g, w11 = ax * ay * g;
@@ -153,29 +202,19 @@ require_once __DIR__ . '/includes/floating-nav.php';
           continue;
         }
         var qd = y * w + x;
-        var kk = k * kd / n * 4;
+        var kk = k * kd / n * 4 * GS * GS;
         dens[qd] += kk * w00; dens[qd + 1] += kk * w10; dens[qd + w] += kk * w01; dens[qd + w + 1] += kk * w11;
       }
     }
     /* 点の通った跡を少しのあいだ溜めて、なめらかな濃淡として塗る（長時間露光のように） */
     var dk = Math.exp(-dtf / 2);
-    for (var q1 = 0, n1 = w * h; q1 < n1; q1++) {
-      var dv = dens[q1];
-      if (dv < 0.004) { if (dv !== 0) dens[q1] = 0; continue; }
-      var li = (1 - Math.exp(-dv * 0.08)) * 255 | 0, o1 = q1 * 4;
-      d[o1] = DL[li * 3]; d[o1 + 1] = DL[li * 3 + 1]; d[o1 + 2] = DL[li * 3 + 2];
-      dens[q1] = dv * dk;
-    }
     /* 尾の層を重ねる。新しいほど白に近い水色 */
     var TA = P.accent, TL = P.line, fadeK = Math.exp(-dtf / 0.9);
-    for (var q2 = 0, nn = w * h; q2 < nn; q2++) {
-      var v = tr[q2];
-      if (v < 0.02) { if (v !== 0) tr[q2] = 0; continue; }
-      var a = v > 1 ? 1 : v, o3 = q2 * 4;
-      var cr2 = TA[0] + (TL[0] - TA[0]) * (0.25 + a * 0.4), cg2 = TA[1] + (TL[1] - TA[1]) * (0.25 + a * 0.4), cb2 = TA[2] + (TL[2] - TA[2]) * (0.25 + a * 0.4);
-      var r0 = d[o3] + (cr2 - d[o3]) * a, g0 = d[o3 + 1] + (cg2 - d[o3 + 1]) * a, b0 = d[o3 + 2] + (cb2 - d[o3 + 2]) * a;
-      if (r0 > d[o3]) d[o3] = r0; if (g0 > d[o3 + 1]) d[o3 + 1] = g0; if (b0 > d[o3 + 2]) d[o3 + 2] = b0;
-      tr[q2] = v * fadeK;
+    for (var tb = 0; tb < BH; tb++) for (var ta = 0; ta < BW; ta++) {
+      if (!HOT[tb * BW + ta]) continue;
+      var bx1 = Math.min(w, ta * 64 + 64), by1 = Math.min(h, tb * 32 + 32), live = 0;
+      for (var by = tb * 32; by < by1; by++) live = Math.max(live, paint(by * w + ta * 64, by * w + bx1, px32, T32, dbit, dens, tr, tbit, d, dk, fadeK, TA, TL));
+      if (live < 0.004) HOT[tb * BW + ta] = 0;
     }
     bctx.putImageData(img, 0, 0);
     ctx.imageSmoothingEnabled = true;
@@ -285,10 +324,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     var dt = Math.min(0.05, (now - lastT) / 1000);
     lastT = now;
     var h = speed * dt, sub = h > 0.006 ? 2 : 1;
-    for (var i = 0; i < N; i++) {
-      for (var s = 0; s < sub; s++) advance(i, h / sub);
-      if (heat[i] > 0) heat[i] = Math.max(0, heat[i] - dt * 0.33);
-    }
+    advanceAll(h / sub, sub, dt, px, py, pz, heat, N);
     if (!down) {
       yaw += dt * 0.012;
       pitch += (pitchGoal - pitch) * Math.min(1, dt * 1.5);

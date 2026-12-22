@@ -36,10 +36,11 @@ require_once __DIR__ . '/includes/floating-nav.php';
   var tint = new Float32Array(MAXB), born = new Float32Array(MAXB);
   var area = new Float32Array(MAXB), sx = new Float32Array(MAXB), sy = new Float32Array(MAXB), sides = new Uint8Array(MAXB);
   var adj = new Uint8Array(MAXB * MAXB);
-  var TS = 12, TX, TY, cand = [], TD = new Float32Array(MAXB);
+  var TS = 8, BS = 4, TX, TY, CS, CI = new Int16Array(65536), CD = new Float32Array(65536), LI = new Int16Array(MAXB), LD = new Float32Array(MAXB), TD = new Float32Array(MAXB);
   var pace = 0.4, froth = 0.45;
 
   function alloc() {
+    S = Math.max(2.5, Math.sqrt(W * H / 400000));   /* とても大きな画面では格子の数に上限を置く */
     NX = Math.ceil(W / S); NY = Math.ceil(H / S);
     LAB = new Int16Array(NX * NY);
     LAB2 = new Int16Array(NX * NY);
@@ -50,10 +51,11 @@ require_once __DIR__ . '/includes/floating-nav.php';
     buf.width = NX; buf.height = NY;
     bctx = buf.getContext('2d');
     TX = Math.ceil(NX / TS); TY = Math.ceil(NY / TS);
-    cand = new Array(TX * TY);
+    CS = new Int32Array(TX * TY * 2);
+    px32 = new Uint32Array(img.data.buffer);
     fresh();
   }
-  var PB, LAB2, bigA = 0, bigX = 0, bigY = 0;
+  var px32, PB, LAB2, bigA = 0, bigX = 0, bigY = 0;
   var fade = new Float32Array(MAXB), ext = new Float32Array(MAXB);
 
   function add(x, y, w, t) {
@@ -95,30 +97,59 @@ require_once __DIR__ . '/includes/floating-nav.php';
   }
 
   /* ---------------------------------------------------------- 塗り分け */
+  /* 画面を小さな区画に分け、区画ごとに関係しうる泡を「近い順」に並べておく。
+     先に大きな区画で大まかに絞り、その中から小さな区画の分を選ぶ */
+  var REACH = 30;   /* これより離れた泡は、膜の明るさにも効かない */
   function candidates() {
-    var hd = TS * 0.7072;
-    for (var ty = 0; ty < TY; ty++) for (var tx = 0; tx < TX; tx++) {
-      var cx = (tx + 0.5) * TS, cy = (ty + 0.5) * TS, up = 1e9, i, d;
+    var hd = TS * 0.7072, hb = TS * BS * 0.7072, pos = 0, i, d, dx, dy;
+    for (var by0 = 0; by0 < TY; by0 += BS) for (var bx0 = 0; bx0 < TX; bx0 += BS) {
+      var cx = (bx0 + BS / 2) * TS, cy = (by0 + BS / 2) * TS, up = 1e9, m = 0;
       for (i = 0; i < n; i++) {
-        var ddx = cx - bx[i], ddy = cy - by[i];
-        d = Math.sqrt(ddx * ddx + ddy * ddy) - bw[i];
-        TD[i] = d;
+        dx = cx - bx[i]; dy = cy - by[i];
+        d = TD[i] = Math.sqrt(dx * dx + dy * dy) - bw[i];
         if (d < up) up = d;
       }
-      var list = [], lim = up + hd * 2 + 14;
-      for (i = 0; i < n; i++) if (TD[i] <= lim) list.push(i);
-      cand[ty * TX + tx] = list;
+      var lim = up + hb * 2 + REACH;
+      for (i = 0; i < n; i++) if (TD[i] <= lim) LI[m++] = i;
+      for (var ty = by0; ty < by0 + BS && ty < TY; ty++) for (var tx = bx0; tx < bx0 + BS && tx < TX; tx++) {
+        var fx = (tx + 0.5) * TS, fy = (ty + 0.5) * TS, q;
+        up = 1e9;
+        for (q = 0; q < m; q++) {
+          i = LI[q]; dx = fx - bx[i]; dy = fy - by[i];
+          d = LD[q] = Math.sqrt(dx * dx + dy * dy) - bw[i];
+          if (d < up) up = d;
+        }
+        if (pos + m > CI.length) {
+          var ni = new Int16Array(CI.length * 2), nd = new Float32Array(CI.length * 2);
+          ni.set(CI); nd.set(CD); CI = ni; CD = nd;
+        }
+        lim = up + hd * 2 + REACH;
+        var s0 = pos;
+        for (q = 0; q < m; q++) {
+          d = LD[q];
+          if (d > lim) continue;
+          var z = pos++;
+          while (z > s0 && CD[z - 1] > d) { CD[z] = CD[z - 1]; CI[z] = CI[z - 1]; z--; }
+          CD[z] = d; CI[z] = LI[q];
+        }
+        CS[(ty * TX + tx) * 2] = s0; CS[(ty * TX + tx) * 2 + 1] = pos;
+      }
     }
   }
-  function label() {
-    candidates();
-    for (var j = 0; j < NY; j++) {
-      var ty = (j / TS) | 0;
-      for (var i = 0; i < NX; i++) {
-        var list = cand[ty * TX + ((i / TS) | 0)];
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function label() { candidates(); return labelIn(bx, by, bw, CS, CI, CD, LAB, LAB2, GAP, PB, TX, TY, TS, NX, NY); }
+  function labelIn(bx, by, bw, CS, CI, CD, LAB, LAB2, GAP, PB, TX, TY, TS, NX, NY) {
+    var hd = TS * 0.7072;
+    for (var ty = 0; ty < TY; ty++) for (var tx = 0; tx < TX; tx++) {
+      var c0 = CS[(ty * TX + tx) * 2], c1 = CS[(ty * TX + tx) * 2 + 1];
+      var x1 = Math.min(NX, (tx + 1) * TS), y1 = Math.min(NY, (ty + 1) * TS);
+      for (var j = ty * TS; j < y1; j++) for (var i = tx * TS; i < x1; i++) {
         var s1 = 1e9, s2 = 1e9, s3 = 1e9, l1 = 0, l2 = 0;
-        for (var q = 0; q < list.length; q++) {
-          var b = list[q], dx = i - bx[b], dy = j - by[b];
+        for (var q = c0; q < c1; q++) {
+          /* 近い順なので、残りの泡がもう 2 番手にも角の点にも届かないと分かれば打ち切れる */
+          var low = CD[q] - hd;
+          if (low >= s2 && low >= s1 + 3.2) break;
+          var b = CI[q], dx = i - bx[b], dy = j - by[b];
           var s = Math.sqrt(dx * dx + dy * dy) - bw[b];
           if (s < s1) { s3 = s2; s2 = s1; s1 = s; l2 = l1; l1 = b; }
           else if (s < s2) { s3 = s2; s2 = s; l2 = b; }
@@ -169,16 +200,25 @@ require_once __DIR__ . '/includes/floating-nav.php';
   }
 
   var BG = P.bg, DEEP = P.deep, LN = P.line, ST = P.steel, AC = P.accent;
-  function shade() {
+  /* 膜からの離れ具合 → 明るさの表（1/16 格子ごと）と、膜でも色つきでもない所の色 */
+  var FILM = new Float32Array(1024), F32 = new Uint32Array(1024);
+  for (var fi = 0; fi < 1024; fi++) {
+    var fv = FILM[fi] = Math.exp(-fi / 16 * 0.12) * 0.3, fc = P.mix(P.bg, P.steel, fv);
+    F32[fi] = 255 << 24 | Math.round(fc[2]) << 16 | Math.round(fc[1]) << 8 | Math.round(fc[0]);
+  }
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function shade() { return shadeIn(GAP, PB, LAB, LAB2, tint, fade, FILM, F32, px32, img, NX, NY, BG, ST, LN, AC); }
+  function shadeIn(GAP, PB, LAB, LAB2, tint, fade, FILM, F32, px32, img, NX, NY, BG, ST, LN, AC) {
     var d = img.data;
     for (var k = 0, len = NX * NY; k < len; k++) {
       var o = k * 4, g = GAP[k];
       var wall = 1 - g / 1.45; wall = wall < 0 ? 0 : wall;
       var node = 1 - PB[k] / 3.2; node = node < 0 ? 0 : node;
       /* 膜のすぐ内側をうっすら明るく。泡に厚みが出る */
-      var film = Math.exp(-g * 0.12) * 0.3;
-      var r = BG[0] + (ST[0] - BG[0]) * film, gg = BG[1] + (ST[1] - BG[1]) * film, b = BG[2] + (ST[2] - BG[2]) * film;
       var l = LAB[k], l2 = LAB2[k], tn = Math.max(tint[l], tint[l2] * 0.5);
+      var gi = g < 63.9 ? (g * 16 + 0.5) | 0 : 1023, film = FILM[gi];
+      if (tn === 0 && wall === 0 && node === 0) { px32[k] = F32[gi]; continue; }
+      var r = BG[0] + (ST[0] - BG[0]) * film, gg = BG[1] + (ST[1] - BG[1]) * film, b = BG[2] + (ST[2] - BG[2]) * film;
       var a = Math.min(1, wall * 0.62 + node * 0.3) * Math.min(fade[l], fade[l2]);
       if (a > 0) {
         var lc0 = LN[0], lc1 = LN[1], lc2 = LN[2];
@@ -255,7 +295,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
   ctx = P.fit(canvas, function (w, h) { W = w; H = h; alloc(); });
 
   /* ---------------------------------------------------------- 回す */
-  var lastT = performance.now(), tick = 0, frothT = 4;
+  var lastT = performance.now(), tick = 0, frothT = 4, ready = false;
   function frame(now) {
     var dt = Math.max(0, Math.min(0.05, (now - lastT) / 1000));
     lastT = now;
@@ -285,7 +325,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
       SFX.play('grow', 3000);
     }
     tick++;
-    if (tick % 2 === 0) {
+    /* 塗り分けの計算と色塗りを交互に行い、1 フレームの重さを分ける */
+    if (tick % 2 === 1) { if (ready) shade(); }
+    else {
+      ready = true;
       label();
       if (tick % 6 === 0) {
         measure();
@@ -296,7 +339,6 @@ require_once __DIR__ . '/includes/floating-nav.php';
         for (i = 0; i < n; i++) bw[i] -= mw;
         if (popped) { SFX.play('pop', 1500); popped = 0; }
       }
-      shade();
     }
     blit();
     requestAnimationFrame(frame);

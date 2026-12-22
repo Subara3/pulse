@@ -105,17 +105,21 @@ require_once __DIR__ . '/includes/floating-nav.php';
     var pw = span === 'bridge' ? 0.7 : 1;
     for (var k = 0; k < 4; k++) { d = 2 * node(w[k][0], w[k][1]) + 1; if (!FIX[d]) F[d] -= w[k][2] * pw; }
   }
-  var ue = new Float64Array(8);
+  /* 要素ごとの 8×8 の掛け算。1 フレームに 25 回呼ぶので、ループを開いて書いてある（KE の行と同じ並び） */
   function matvec(x, y) {
     y.fill(0);
-    for (var e = 0; e < NE; e++) {
-      var o = e * 8, Ee = EE[e];
-      for (var k = 0; k < 8; k++) ue[k] = x[EDOF[o + k]];
-      for (var i = 0; i < 8; i++) {
-        var s = 0, ro = i * 8;
-        for (var j = 0; j < 8; j++) s += KE[ro + j] * ue[j];
-        y[EDOF[o + i]] += Ee * s;
-      }
+    var ED = EDOF, EM = EE, c0 = KE[0], c1 = KE[1], c2 = KE[2], c3 = KE[3], c4 = KE[4], c5 = KE[5], c6 = KE[6], c7 = KE[7];
+    for (var e = 0, o = 0; e < NE; e++, o += 8) {
+      var Ee = EM[e], d0 = ED[o + 0], d1 = ED[o + 1], d2 = ED[o + 2], d3 = ED[o + 3], d4 = ED[o + 4], d5 = ED[o + 5], d6 = ED[o + 6], d7 = ED[o + 7];
+      var u0 = x[d0], u1 = x[d1], u2 = x[d2], u3 = x[d3], u4 = x[d4], u5 = x[d5], u6 = x[d6], u7 = x[d7];
+      y[d0] += Ee * (c0 * u0 + c1 * u1 + c2 * u2 + c3 * u3 + c4 * u4 + c5 * u5 + c6 * u6 + c7 * u7);
+      y[d1] += Ee * (c1 * u0 + c0 * u1 + c7 * u2 + c6 * u3 + c5 * u4 + c4 * u5 + c3 * u6 + c2 * u7);
+      y[d2] += Ee * (c2 * u0 + c7 * u1 + c0 * u2 + c5 * u3 + c6 * u4 + c3 * u5 + c4 * u6 + c1 * u7);
+      y[d3] += Ee * (c3 * u0 + c6 * u1 + c5 * u2 + c0 * u3 + c7 * u4 + c2 * u5 + c1 * u6 + c4 * u7);
+      y[d4] += Ee * (c4 * u0 + c5 * u1 + c6 * u2 + c7 * u3 + c0 * u4 + c1 * u5 + c2 * u6 + c3 * u7);
+      y[d5] += Ee * (c5 * u0 + c4 * u1 + c3 * u2 + c2 * u3 + c1 * u4 + c0 * u5 + c7 * u6 + c6 * u7);
+      y[d6] += Ee * (c6 * u0 + c3 * u1 + c4 * u2 + c1 * u3 + c2 * u4 + c7 * u5 + c0 * u6 + c5 * u7);
+      y[d7] += Ee * (c7 * u0 + c2 * u1 + c1 * u2 + c4 * u3 + c3 * u4 + c6 * u5 + c5 * u6 + c0 * u7);
     }
     for (var d = 0; d < ND; d++) if (FIX[d]) y[d] = x[d];
   }
