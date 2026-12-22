@@ -14,10 +14,10 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 # Sitemap: serve sitemap.php as sitemap.xml
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 
-# Redirect .html requests to .php (301 Permanent)
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_FILENAME}\.php -f
-RewriteRule ^(.+)\.html$ $1.php [R=301,L]
+# 古い .html のURLは .php へ（301）。廃止したページは、下の Redirect がさらに今のページへ送る
+RewriteRule ^(?:en/)?index\.html$ / [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(?:en/)?([a-z0-9_-]+)\.html$ /$1.php [R=301,L]
 
 
 # ---- 2026-10-10 60 本作り直しで廃止したページ（体験が近い残存ページへ） ----
