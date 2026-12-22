@@ -71,6 +71,15 @@ $extraStyle = '
   transition: opacity .6s var(--ease);
 }
 .stage.is-switching video { opacity: 0; }
+/* 本物の作品。動画の上に重ね、動き出したら溶かして見せる */
+.stage-live {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+  opacity: 0; pointer-events: none; transition: opacity .7s var(--ease);
+}
+.stage-live.is-on { opacity: 1; transition-duration: 1.2s; }
+.stage { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.stage.is-live { cursor: none; }   /* 作品側が水色の輪を出す */
+.stage.is-live a, .stage.is-live button { cursor: pointer; }
 .stage-veil {
   position: absolute; inset: 0; pointer-events: none;
   background:
@@ -121,7 +130,7 @@ $extraStyle = '
   .stage { height: calc(100svh - 53px); }
   .stage-in { grid-template-columns: 1fr; gap: 1.4rem; }
   .stage-intro { text-align: left; order: -1; }
-  .stage-intro p, .stage-down, .stage-count { display: none; }
+  .stage-down, .stage-count { display: none; }
   .stage-veil { background: linear-gradient(to top, rgba(8, 22, 38,.97) 0%, rgba(8, 22, 38,.6) 40%, rgba(8, 22, 38,.1) 70%); }
 }
 
@@ -198,7 +207,7 @@ require_once __DIR__ . '/includes/nav.php';
 
     <div class="stage-intro">
       <h1>数式で動く絵を<b><?php echo $workCount; ?>本</b>置いています。</h1>
-      <p>クリックやドラッグで動きが変わります。</p>
+      <p id="stageHint">クリックやドラッグで動きが変わります。</p>
       <a class="stage-down" href="#rooms"><?php echo count($rooms); ?>のコレクションを見る <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
     </div>
   </div>
@@ -273,20 +282,37 @@ require_once __DIR__ . '/includes/nav.php';
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
 
+<script src="js/live-stage.js?v=20261222"></script>
 <script>
-/* ---------- 入口：今日の1本から始めて、ほかの作品も映せる ---------- */
+/* ---------- 入口：今日の1本から始めて、ほかの作品も映せる ----------
+   まず動画を出し、その上に本物の作品を重ねる（js/live-stage.js）。
+   動きを減らす設定・通信量の節約・読み込み失敗のときは、動画のまま。 */
 (function () {
   var CH = <?php echo json_encode($channels, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?>;
   if (!CH.length) return;
   var video = document.getElementById('heroVideo');
   var stage = document.getElementById('stage');
-  var i = 0, timer = null, touched = false;
+  var i = 0, timer = null, liveTimer = 0, touched = false;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (id) { return document.getElementById(id); };
+  var saveData = navigator.connection && navigator.connection.saveData;
+  var live = !reduce && !saveData && window.PULSE.liveStage ? PULSE.liveStage(stage) : null;
+  var hint = $('stageHint').textContent;
+
+  function goLive() {
+    if (!live) return;
+    var page = CH[i].p;
+    live.show(page, function () {
+      video.pause();
+      $('stageHint').textContent = 'うしろの絵に、そのまま触れます。';
+      schedule();
+    });
+  }
 
   function render(n) {
     i = (n + CH.length) % CH.length;
     var c = CH[i];
+    if (live) { live.clear(); $('stageHint').textContent = hint; }
     stage.classList.add('is-switching');
     setTimeout(function () {
       video.innerHTML = '';
@@ -296,6 +322,8 @@ require_once __DIR__ . '/includes/nav.php';
       var p = video.play(); if (p && p.catch) p.catch(function () {});
       stage.classList.remove('is-switching');
     }, 260);
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(goLive, 700);   // 続けて送っているあいだは読み込まない
     $('chNum').textContent = String(i + 1).padStart(2, '0');
     $('nowLabel').textContent = (i === 0 && !touched) ? '今日の1本' : 'いま映っているもの';
     $('nowMeta').textContent = c.g;
@@ -307,7 +335,11 @@ require_once __DIR__ . '/includes/nav.php';
   function schedule() {
     clearTimeout(timer);
     if (reduce) return;
-    timer = setTimeout(function () { render(i + 1); schedule(); }, 12000);
+    timer = setTimeout(function () {
+      // 触っているとき・下の一覧を見ているときは替えない
+      if (live && (live.isBusy() || !live.isVisible() || document.hidden)) { timer = setTimeout(schedule, 5000); return; }
+      render(i + 1); schedule();
+    }, stage.classList.contains('is-live') ? 45000 : 12000);
   }
   function step(d) { touched = true; render(i + d); schedule(); }
   $('chPrev').addEventListener('click', function () { step(-1); });
@@ -320,6 +352,9 @@ require_once __DIR__ . '/includes/nav.php';
     else if (e.key === 'Enter') { location.href = CH[i].p + '.php'; }
   });
   schedule();
+  // 最初の表示を遅らせないよう、ページを読み終えてから重ねる
+  if (document.readyState === 'complete') goLive();
+  else window.addEventListener('load', function () { liveTimer = setTimeout(goLive, 200); });
 })();
 
 /* ---------- お気に入り：コレクションの中のタイルを写して並べる ---------- */

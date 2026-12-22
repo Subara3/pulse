@@ -57,7 +57,7 @@
   --font-serif: 'Shippori Mincho', serif;
 
   /* 寸法 */
-  --maxw: 1240px;
+  --maxw: max(1240px, min(86vw, 1960px));   /* 横に広い画面では、一覧の作品も大きくする */
   --gutter: clamp(1.15rem, 4vw, 2.75rem);
   --radius: 4px;         /* 角丸は最小限。計測器のような直線を基調にする */
   --radius-lg: 8px;
@@ -691,7 +691,7 @@ h1, h2, h3 {
 /* 一覧用のグリッド */
 .work-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(230px, 13vw), 1fr));
   gap: clamp(1.4rem, 3vw, 2.2rem) clamp(0.8rem, 1.6vw, 1.2rem);
 }
 
