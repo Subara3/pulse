@@ -6,10 +6,14 @@
  * - Uses ffmpeg scale with force_original_aspect_ratio=increase (not "cover", which errors).
  * - Captures from ?preview=1 mode to avoid ads/UI noise.
  * - Continues on per-page failure and prints a summary.
+ * - 撮ったときの {page}.php のハッシュを reports/preview-sources.json に残す。
+ *   対象の指定がなければ、動画がないページと、撮ったあとに中身が変わったページだけを撮り直す。
+ * - SNS で共有したときの画像 img/ogp/{page}.jpg も一緒に撮る。
  */
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { spawnSync } = require('child_process');
 const { chromium } = require('playwright');
 
@@ -17,11 +21,15 @@ const ROOT = process.cwd();
 const CONTENTS_PATH = path.join(ROOT, 'data', 'contents.json');
 const TMP_DIR = path.join(ROOT, '.tmp', 'previews');
 const OUT_DIR = path.join(ROOT, 'img', 'previews');
+const OGP_DIR = path.join(ROOT, 'img', 'ogp');
+const SOURCES_PATH = path.join(ROOT, 'reports', 'preview-sources.json');
 const BASE_URL = process.env.PULSE_PREVIEW_BASE_URL || 'http://127.0.0.1:8787';
 
 // 録画の頭 WARMUP_SEC 秒（種まき + 成長）は捨て、そのあと CLIP_SEC 秒を使う。
 const WARMUP_SEC = 5.6;
 const CLIP_SEC = 5.4;
+// 録画の終わりに残す余白。ここから逆算して切り出す。
+const TAIL_SEC = 0.5;
 
 // エンコード設定。scripts/preview_codec.py と同じ値にしておくこと。
 // 2026-10: webm をやめて mp4(H.264) 1 本にし、ビットレートに上限をつけた。
@@ -84,11 +92,37 @@ async function runInteractions(page, pageName) {
   }
 }
 
-function pagesFromContents() {
-  const all = JSON.parse(fs.readFileSync(CONTENTS_PATH, 'utf8'));
-  const base = all
-    .map((c) => c.page)
-    .filter((p) => !['about', 'contents'].includes(p));
+// 改行コードの違い（Windows と CI）でハッシュが変わらないよう、CR は捨てる
+function sourceHash(pageName) {
+  const src = fs.readFileSync(path.join(ROOT, `${pageName}.php`), 'utf8').replace(/\r/g, '');
+  return crypto.createHash('sha1').update(src).digest('hex').slice(0, 12);
+}
+
+function readSources() {
+  try { return JSON.parse(fs.readFileSync(SOURCES_PATH, 'utf8')); } catch (e) { return {}; }
+}
+
+// 撮り終えたものだけを記録する。失敗したページは記録が古いままなので、次の回でまた対象になる。
+function recordSource(pageName, kind, hash, livePages) {
+  const all = readSources();
+  all[pageName] = { ...all[pageName], [kind]: hash };
+  const sorted = {};
+  for (const k of Object.keys(all).sort()) if (livePages.has(k)) sorted[k] = all[k];
+  fs.mkdirSync(path.dirname(SOURCES_PATH), { recursive: true });
+  // 並行に撮っているとき、書きかけを別のプロセスに読ませない
+  const tmp = `${SOURCES_PATH}.${process.pid}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(sorted, null, 1) + '\n');
+  fs.renameSync(tmp, SOURCES_PATH);
+}
+
+function allPages() {
+  return JSON.parse(fs.readFileSync(CONTENTS_PATH, 'utf8'))
+    .filter((c) => !['about', 'contents', 'log'].includes(c.page));
+}
+
+// 撮るものの一覧 [{ page, title, video, ogp }] を返す
+function resolveJobs() {
+  const base = allPages();
 
   // Explicit targets win (CLI args > env PULSE_PREVIEW_PAGES)
   const cliPages = process.argv.slice(2).map((s) => s.trim()).filter(Boolean);
@@ -97,25 +131,83 @@ function pagesFromContents() {
     .map((s) => s.trim())
     .filter(Boolean);
   const targets = cliPages.length ? cliPages : envPages;
+  const force = targets.length > 0 || process.env.PULSE_PREVIEW_ALL === '1';
 
-  if (targets.length) {
-    const set = new Set(base);
-    const valid = targets.filter((p) => set.has(p));
-    const invalid = targets.filter((p) => !set.has(p));
-    if (invalid.length) console.warn(`warn unknown pages ignored: ${invalid.join(', ')}`);
-    return valid;
+  const known = new Set(base.map((c) => c.page));
+  const invalid = targets.filter((p) => !known.has(p));
+  if (invalid.length) console.warn(`warn unknown pages ignored: ${invalid.join(', ')}`);
+
+  // PULSE_PREVIEW_SHARD=0/5 のように分けて、手元で並行に撮れる
+  const [shardIndex, shardCount] = (process.env.PULSE_PREVIEW_SHARD || '0/1').split('/').map(Number);
+
+  const sources = readSources();
+  const jobs = base
+    .filter((c) => !targets.length || targets.includes(c.page))
+    .map((c) => {
+      const p = c.page;
+      const hash = sourceHash(p);
+      const done = sources[p] || {};
+      const has = (dir, ext) => fs.existsSync(path.join(dir, `${p}.${ext}`));
+      return {
+        page: p,
+        title: c.title,
+        hash,
+        video: force || !has(OUT_DIR, 'mp4') || !has(OUT_DIR, 'jpg') || done.video !== hash,
+        ogp: force || !has(OGP_DIR, 'jpg') || done.ogp !== hash,
+      };
+    })
+    .filter((j) => j.video || j.ogp)
+    .filter((j, i) => i % shardCount === shardIndex);
+  console.log(`mode=${force ? 'forced' : 'stale-only'}. ${jobs.length}/${base.length} pages need rendering.`);
+  return jobs;
+}
+
+// 廃止したページの共有画像を片付ける
+function pruneOgp(livePages) {
+  for (const f of fs.readdirSync(OGP_DIR)) {
+    if (f.endsWith('.jpg') && !livePages.has(path.basename(f, '.jpg'))) {
+      fs.rmSync(path.join(OGP_DIR, f));
+      console.log(`removed img/ogp/${f}`);
+    }
   }
+}
 
-  // No explicit targets. Default: missing-only. Set PULSE_PREVIEW_ALL=1 for full regen.
-  if (process.env.PULSE_PREVIEW_ALL === '1') return base;
-
-  const missing = base.filter((p) => {
-    const mp4 = path.join(OUT_DIR, `${p}.mp4`);
-    const jpg = path.join(OUT_DIR, `${p}.jpg`);
-    return !fs.existsSync(mp4) || !fs.existsSync(jpg);
-  });
-  console.log(`mode=missing-only. ${missing.length}/${base.length} pages need rendering.`);
-  return missing;
+// 共有画像。プレビューと同じように育てて触ってから、左下に題名を重ねて 1200x630 で撮る。
+async function shootOgp(browser, job) {
+  const context = await browser.newContext({ viewport: { width: 1200, height: 630 } });
+  try {
+    const page = await context.newPage();
+    await page.goto(`${BASE_URL}/${job.page}.php?preview=1`, {
+      waitUntil: 'domcontentloaded',
+      timeout: 30000,
+    });
+    await page.waitForTimeout(600);
+    await runInteractions(page, job.page);
+    await page.waitForTimeout(5000);
+    await runInteractions(page, job.page);
+    await page.waitForTimeout(1200);
+    await page.evaluate(async (title) => {
+      const el = document.createElement('div');
+      el.style.cssText = 'position:fixed;inset:0;z-index:99999;pointer-events:none;'
+        + 'display:flex;align-items:flex-end;justify-content:space-between;padding:0 56px 46px;'
+        + 'background:linear-gradient(to top,rgba(8,22,38,.9) 0%,rgba(8,22,38,.5) 20%,rgba(8,22,38,0) 42%);'
+        + 'font-family:"Space Grotesk",sans-serif;font-weight:700;color:#e8f0f7;line-height:1';
+      const name = document.createElement('span');
+      name.textContent = title;
+      name.style.cssText = 'font-size:68px;letter-spacing:.04em';
+      const site = document.createElement('span');
+      site.textContent = 'PULSE';
+      site.style.cssText = 'font-size:26px;letter-spacing:.24em;color:#5fd0ff';
+      el.append(name, site);
+      document.body.appendChild(el);
+      await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]);
+    }, job.title);
+    await page.screenshot({
+      path: path.join(OGP_DIR, `${job.page}.jpg`), type: 'jpeg', quality: 80,
+    });
+  } finally {
+    await context.close();
+  }
 }
 
 (async () => {
@@ -123,8 +215,13 @@ function pagesFromContents() {
   fs.mkdirSync(TMP_DIR, { recursive: true });
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
-  const pages = pagesFromContents();
-  if (!pages.length) {
+  fs.mkdirSync(OGP_DIR, { recursive: true });
+
+  const livePages = new Set(allPages().map((c) => c.page));
+  pruneOgp(livePages);
+
+  const jobs = resolveJobs();
+  if (!jobs.length) {
     console.log('No target pages to render.');
     return;
   }
@@ -135,7 +232,21 @@ function pagesFromContents() {
   const ng = [];
   const jsErrors = {};
 
-  for (const pageName of pages) {
+  for (const job of jobs) {
+    const pageName = job.page;
+    if (job.ogp) {
+      try {
+        await shootOgp(browser, job);
+        recordSource(pageName, 'ogp', job.hash, livePages);
+        console.log(`ogp ${pageName}`);
+        if (!job.video) ok.push(pageName);
+      } catch (e) {
+        ng.push({ page: pageName, error: `ogp: ${e.message}` });
+        console.log(`fail ogp ${pageName}: ${e.message}`);
+      }
+    }
+    if (!job.video) continue;
+
     const pageTmp = path.join(TMP_DIR, pageName);
     fs.mkdirSync(pageTmp, { recursive: true });
     const outMp4 = path.join(OUT_DIR, `${pageName}.mp4`);
@@ -160,7 +271,7 @@ function pagesFromContents() {
       });
       // シミュレーションが育つ前を録っても「何も起きていない映像」になる。
       // 一度操作して 5 秒育て、もう一度操作してから残りを録る。
-      // 出力側で頭 WARMUP_SEC を捨てるので、映るのは「育ったあとに触っている」ところ。
+      // 出力側で頭（およそ WARMUP_SEC）を捨てるので、映るのは「育ったあとに触っている」ところ。
       await page.waitForTimeout(600);
       await runInteractions(page, pageName);
       await page.waitForTimeout(5000);
@@ -171,6 +282,10 @@ function pagesFromContents() {
       await context.close();
       const webm = await v.path();
 
+      // 読み込みにかかる時間は毎回違い、録画の頭の長さもそれに合わせて変わる。
+      // 頭から数えると読み込み中の白い画面が入ることがあるので、終わりから数えて切り出す。
+      const warmupShift = WARMUP_OVERRIDES[pageName] !== undefined
+        ? WARMUP_SEC - WARMUP_OVERRIDES[pageName] : 0;
       const vfParts = [
         'fps=20,scale=640:360:force_original_aspect_ratio=increase,crop=640:360',
         TONE_FILTERS[pageName] || '',
@@ -181,9 +296,8 @@ function pagesFromContents() {
 
       run('ffmpeg', [
         '-y',
-        '-ss',
-        String(WARMUP_OVERRIDES[pageName] !== undefined
-          ? WARMUP_OVERRIDES[pageName] : WARMUP_SEC),
+        '-sseof',
+        (-(CLIP_SEC + TAIL_SEC + warmupShift)).toFixed(2),
         '-t',
         String(CLIP_SEC),
         '-i',
@@ -217,6 +331,7 @@ function pagesFromContents() {
         jsErrors[pageName] = Array.from(new Set(pageErrors)).slice(0, 5);
         console.log(`JSERROR ${pageName}: ${jsErrors[pageName][0]}`);
       }
+      recordSource(pageName, 'video', job.hash, livePages);
       ok.push(pageName);
       console.log(`ok ${pageName}`);
     } catch (e) {

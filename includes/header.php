@@ -4,7 +4,12 @@
 // オプション: $ogType (デフォルト: 'website'), $ogImage
 
 if (!isset($ogType)) $ogType = 'website';
-if (!isset($ogImage)) $ogImage = 'https://pulse.subara3.com/img/ogp.png';
+// 作品ページは、その作品の絵（generate_previews.js が撮る img/ogp/{page}.jpg）を共有画像にする
+if (!isset($ogImage)) {
+    $_ogRel = 'img/ogp/' . basename($pageName ?? '') . '.jpg';
+    $_ogAbs = __DIR__ . '/../' . $_ogRel;
+    $ogImage = 'https://pulse.subara3.com/' . (is_file($_ogAbs) ? $_ogRel . '?v=' . filemtime($_ogAbs) : 'img/ogp.png?v=20261222');
+}
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo $lang; ?>" id="htmlRoot">
