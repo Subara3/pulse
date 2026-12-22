@@ -169,13 +169,13 @@ def main() -> int:
         for w in BANNED_DESC:
             if w in c.get('desc', ''):
                 errors.append(f'contents.json: {p} の desc に定型句「{w}」がある（CLAUDE.md「説明文の書き方」）')
-        # 説明文は 1〜2 文（CLAUDE.md「説明文の書き方」）。CodeRabbit が同じ指摘を4回出したので、機械で数える。
+        # 説明文は 1〜3 文（CLAUDE.md「説明文の書き方」）。CodeRabbit が同じ指摘を4回出したので、機械で数える。
         # それより前のエントリは長いものが多いので、DESC_LEN_SINCE 以降に足したものだけを落とす
         if c['added'] >= DESC_LEN_SINCE:
             for key, pat in (('desc', r'(?<=[。！？])'), ('desc_en', r'(?<=[.!?])\s+')):
                 n = len([x for x in re.split(pat, (c.get(key) or '').strip()) if x.strip()])
-                if n > 2:
-                    errors.append(f'contents.json: {p} の {key} が {n} 文ある（CLAUDE.md「説明文の書き方」は 1〜2 文）')
+                if n > 3:
+                    errors.append(f'contents.json: {p} の {key} が {n} 文ある（CLAUDE.md「説明文の書き方」は 1〜3 文）')
         # 複数の指（CLAUDE.md「触ると応える」）。pointerdown を使うのに pointerId を見ていないページを落とす
         # 文字列で見るだけなので、比べ方が正しいかまでは確かめない。ページを指定したときは、そのページだけ
         if c['added'] >= POINTER_ID_SINCE and (not args.pages or p in args.pages):

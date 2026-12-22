@@ -5,7 +5,7 @@ recordPageView('erosion');
 
 $pageName = 'erosion';
 $pageTitle = 'EROSION - PULSE';
-$pageDesc = '島の地形を等高線で描いている。川が少しずつ谷を削り、上流へ枝分かれしながら伸びていく。押したりなぞったりするとそこに雨が降り、その水が通る川筋が海まで水色に光って、水の粒が谷を下っていく。';
+$pageDesc = '等高線で描いた島を、川が少しずつ谷を削り、上流へ枝分かれしながら伸びていく。押したりなぞったりするとそこに雨が降り、その水が通る川筋が海まで水色に光って、水の粒が谷を下っていく。';
 $pageCanonical = 'https://pulse.subara3.com/erosion.php';
 $extraStyle = '';
 

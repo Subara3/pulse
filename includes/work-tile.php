@@ -45,7 +45,7 @@ if (!function_exists('pulseWorkTile')) {
         $out .= $marks ? '<span class="work-marks">' . $marks . '</span>' : '';
         $out .= '</a>';
         if ($big) {
-            $out .= '<p class="work-desc">' . $h($c['desc'] ?? '') . '</p>';
+            $out .= '<p class="work-desc">' . $h(pulseLead($c['desc'] ?? '')) . '</p>';
         } elseif ($opts['sub'] ?? true) {
             $out .= '<p class="work-sub">' . $h($col) . '</p>';
         }
