@@ -699,10 +699,11 @@ python3 scripts/check_palette_render.py    # プレビュー動画の実ピク�
 | `scripts/check_palette_render.py` | プレビュー動画の実ピクセルで配色を実測 | 手動（要 ffmpeg + Pillow） |
 | `reports/page-errors.json` | プレビュー生成中に各ページで出た JS 例外。**プレビューが真っ黒なページはまずここを見る** | CI（自動生成） |
 | `scripts/sync_claude_md_inventory.py` | このファイルの一覧を再生成 | CI |
-| `scripts/generate_previews.js` | プレビュー動画生成（頭5.6秒は捨てて「育った後」を撮る） | CI |
+| `scripts/generate_previews.js` | プレビュー動画と共有画像（`img/ogp/{page}.jpg`）の生成（頭5.6秒は捨てて「育った後」を撮る）。全部撮り直すときは Actions で `pages=all` | CI |
 | `js/pulse-kit.js` | お気に入り・状態の共有・作品タイルの再生（全ページ共通。header.php が読む） | — |
 | `includes/colors.php` | Canvas の配色と下ごしらえ（`P.fit` / `P.grid` / `P.ramp` など） | — |
 | `includes/work-tile.php` | トップとアーカイブの作品タイル | — |
+| `reports/preview-sources.json` | 撮ったときの各ページのハッシュ。中身が変わったページは次の CI で自動で撮り直す | CI（自動生成） |
 | `scripts/preview_codec.py` | プレビューのエンコード設定（mp4 のみ・ビットレート上限つき）。`generate_previews.js` の `X264_ARGS` と揃える | — |
 | `tests/test_build.py` | PHP/JSON構文 + ポリシー検査 | CI（必須） |
 
@@ -734,6 +735,7 @@ pulse/
 │   ├── drawer-controls.php← 作品ページ右下の設定パネル
 │   └── sfx.php / audio-consent.php / page-end.php
 ├── img/previews/{page}.{mp4,jpg}
+├── img/ogp/{page}.jpg     ← SNS で共有したときの画像（CI が撮る）
 ├── reports/               ← 各種検査レポート（CI生成物）
 ├── scripts/
 └── .github/workflows/     ← deploy.yml / generate-previews.yml
