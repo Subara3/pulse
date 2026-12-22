@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-22T14:40:50.727856Z",
+  "generatedAt": "2026-12-22T20:37:52.088959Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=stale-only. 0/113 pages need rendering.\nNo target pages to render.\n",
+      "stdoutTail": "mode=stale-only. 2/113 pages need rendering.\nogp hose\nok hose\nogp bloom\nok bloom\n\nDone. success=2, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
@@ -253,6 +253,40 @@
               "end_max": 52.1314,
               "start_med": 54.4284,
               "end_med": 44.346
+            }
+          },
+          {
+            "file": "bloom.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                48.0167,
+                54.257,
+                59.6634,
+                66.3449,
+                72.1532,
+                78.1703,
+                78.4086,
+                78.5841,
+                78.7708,
+                78.6274
+              ],
+              "end": [
+                66.4065,
+                61.7513,
+                56.5674,
+                52.0154,
+                47.2037,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 78.7708,
+              "end_max": 66.4065,
+              "start_med": 72.1532,
+              "end_med": 47.2037
             }
           },
           {
@@ -729,40 +763,6 @@
               "end_max": 44.4656,
               "start_med": 43.618,
               "end_med": 42.7584
-            }
-          },
-          {
-            "file": "dripstone.mp4",
-            "initial": {
-              "ok": true,
-              "start": [
-                42.0,
-                41.981,
-                42.3486,
-                42.3742,
-                42.1696,
-                42.1687,
-                42.0154,
-                41.9794,
-                42.0162,
-                41.948,
-                42.0191
-              ],
-              "end": [
-                42.433,
-                42.4548,
-                42.5201,
-                42.401,
-                42.308,
-                42.0,
-                42.0,
-                42.0,
-                42.0
-              ],
-              "start_max": 42.3742,
-              "end_max": 42.5201,
-              "start_med": 42.0162,
-              "end_med": 42.308
             }
           },
           {
@@ -1587,32 +1587,32 @@
               "ok": true,
               "start": [
                 42.0,
-                42.0507,
-                42.0683,
-                42.1215,
-                41.5634,
-                41.6033,
-                41.5336,
-                41.4784,
-                41.4858,
-                41.5205,
-                41.5887
+                43.4889,
+                45.0854,
+                46.6818,
+                48.4844,
+                50.276,
+                51.9271,
+                52.0147,
+                52.6836,
+                52.8329,
+                52.7583
               ],
               "end": [
-                42.1444,
-                42.4108,
-                42.3591,
-                42.1914,
-                42.0992,
+                53.0674,
+                51.0125,
+                49.0712,
+                46.6268,
+                44.9164,
                 42.0,
                 42.0,
                 42.0,
                 42.0
               ],
-              "start_max": 42.1215,
-              "end_max": 42.4108,
-              "start_med": 41.5887,
-              "end_med": 42.0992
+              "start_max": 52.8329,
+              "end_max": 53.0674,
+              "start_med": 50.276,
+              "end_med": 44.9164
             }
           },
           {
@@ -3902,18 +3902,16 @@
       "ok": true,
       "result": {
         "checked": 114,
-        "flagged_count": 29,
+        "flagged_count": 27,
         "flagged_pages": [
           "aurora",
           "bubbles",
           "diffgrow",
           "dla",
-          "dripstone",
           "droste",
           "factors",
           "fourier",
           "harmonograph",
-          "hose",
           "huddle",
           "karman",
           "koi",
@@ -4018,6 +4016,18 @@
               49.71
             ],
             "motion": 15.306
+          },
+          {
+            "file": "bloom.mp4",
+            "ok": true,
+            "too_dark": false,
+            "too_static": false,
+            "luma": [
+              72.91,
+              76.83,
+              75.97
+            ],
+            "motion": 34.958
           },
           {
             "file": "bubbles.mp4",
@@ -4186,18 +4196,6 @@
               34.56
             ],
             "motion": 2.428
-          },
-          {
-            "file": "dripstone.mp4",
-            "ok": false,
-            "too_dark": true,
-            "too_static": false,
-            "luma": [
-              30.19,
-              30.15,
-              30.37
-            ],
-            "motion": 8.224
           },
           {
             "file": "droste.mp4",
@@ -4489,15 +4487,15 @@
           },
           {
             "file": "hose.mp4",
-            "ok": false,
-            "too_dark": true,
+            "ok": true,
+            "too_dark": false,
             "too_static": false,
             "luma": [
-              29.69,
-              30.11,
-              30.36
+              42.72,
+              39.35,
+              40.64
             ],
-            "motion": 4.659
+            "motion": 18.66
           },
           {
             "file": "huddle.mp4",
@@ -5421,6 +5419,21 @@
             }
           },
           {
+            "file": "bloom.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 66.3449,
+              "y2": 42.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
             "file": "bubbles.mp4",
             "initial": {
               "ok": true,
@@ -5622,21 +5635,6 @@
               "duration": 5.4,
               "y0": 42.0,
               "y1": 42.4377,
-              "y2": 42.0,
-              "y3": null,
-              "seam_diff": 0.0,
-              "start_spike": false,
-              "end_spike": false,
-              "hard_seam": false
-            }
-          },
-          {
-            "file": "dripstone.mp4",
-            "initial": {
-              "ok": true,
-              "duration": 5.4,
-              "y0": 42.0,
-              "y1": 42.1696,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
@@ -6011,7 +6009,7 @@
               "ok": true,
               "duration": 5.4,
               "y0": 42.0,
-              "y1": 41.5634,
+              "y1": 48.4844,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,

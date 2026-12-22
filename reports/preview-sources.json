@@ -27,6 +27,10 @@
   "video": "9fb370259d10",
   "ogp": "9fb370259d10"
  },
+ "bloom": {
+  "ogp": "dceaeb556cbf",
+  "video": "dceaeb556cbf"
+ },
  "bubbles": {
   "video": "b65f85839694",
   "ogp": "b65f85839694"
@@ -82,10 +86,6 @@
  "dla": {
   "ogp": "f8d4c2b4c4d4",
   "video": "f8d4c2b4c4d4"
- },
- "dripstone": {
-  "video": "727a25009d2b",
-  "ogp": "727a25009d2b"
  },
  "droste": {
   "video": "06a25333139e",
@@ -184,8 +184,8 @@
   "ogp": "77bf51b0aa6e"
  },
  "hose": {
-  "video": "065596b796e1",
-  "ogp": "065596b796e1"
+  "video": "b7438e49fbb6",
+  "ogp": "b7438e49fbb6"
  },
  "huddle": {
   "video": "6214db135e35",
