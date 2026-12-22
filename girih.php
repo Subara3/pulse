@@ -205,7 +205,6 @@ require_once __DIR__ . '/includes/floating-nav.php';
         var fp = gmax > 0.12 ? glowFill[gmax > 0.66 ? 2 : gmax > 0.36 ? 1 : 0] : fillDeep;
         fp.moveTo(mx[0], my[0]);
         for (k = 0; k < n; k++) { fp.lineTo(qx[k], qy[k]); fp.lineTo(mx[(k + 1) % n], my[(k + 1) % n]); }
-        fp.closePath();
       }
       for (k = 0; k < n; k++) {
         if (!qok[k]) continue;

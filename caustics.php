@@ -38,7 +38,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
   var press = { x: 0, y: 0, s: 0, r2: 1, amp: 0 };
   var depth = 0.5, swell = 0.45, calmT = 0;
   /* 波ごとの列・行の三角関数表 */
-  var cosA, sinA, cosB, sinB;
+  var csA, X1, X2, Y1, Y2, near = [];
   var NWAVE = 5, RD = 1.1;
   var ctx = P.fit(canvas, function (w, h) { W = w; H = h; alloc(); });
 
@@ -60,8 +60,8 @@ require_once __DIR__ . '/includes/floating-nav.php';
     /* 落ちる位置を筋ごとに少しずらす。格子目のうなりが出ない */
     jit = new Float32Array(RW * RH * 2);
     for (var q = 0; q < jit.length; q++) jit[q] = (Math.random() - 0.5) * 0.4;
-    cosA = new Float32Array(NWAVE * RW); sinA = new Float32Array(NWAVE * RW);
-    cosB = new Float32Array(NWAVE * RH); sinB = new Float32Array(NWAVE * RH);
+    csA = new Float32Array(NWAVE * RW * 2);
+    X1 = new Float32Array(NWAVE); X2 = new Float32Array(NWAVE); Y1 = new Float32Array(NWAVE); Y2 = new Float32Array(NWAVE);
     waves.length = 0;
     /* 向きと波長の違う波。長い波ほどゆっくり進む */
     var base = GW / 3.2;
@@ -72,7 +72,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     }
     for (n = 0; n < NWAVE; n++) {
       var wv = waves[n];
-      for (i = 0; i < RW; i++) { cosA[n * RW + i] = Math.cos(wv.kx * rx[i]); sinA[n * RW + i] = Math.sin(wv.kx * rx[i]); }
+      for (i = 0; i < RW; i++) { csA[(i * NWAVE + n) * 2] = Math.cos(wv.kx * rx[i]); csA[(i * NWAVE + n) * 2 + 1] = Math.sin(wv.kx * rx[i]); }
     }
   }
 
@@ -83,46 +83,49 @@ require_once __DIR__ . '/includes/floating-nav.php';
     field[k + GW] += v * (1 - fx) * fy; field[k + GW + 1] += v * fx * fy;
   }
 
-  function trace(t) {
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function trace(t) { return traceIn(t, acc, mineAcc, rx, ry, RW, RH, csA, X1, X2, Y1, Y2, jit, near, NWAVE, GW, GH); }
+  function traceIn(t, acc, mineAcc, rx, ry, RW, RH, csA, X1, X2, Y1, Y2, jit, near, NWAVE, GW, GH) {
     acc.fill(0); mineAcc.fill(0);
     var n, i, j, wv;
     var s = (0.25 + swell * 1.1) * (1 - calmT * 0.85);
-    for (n = 0; n < NWAVE; n++) {
-      wv = waves[n];
-      for (j = 0; j < RH; j++) {
-        var b = wv.ky * ry[j] - wv.w * t + wv.ph;
-        cosB[n * RH + j] = Math.cos(b); sinB[n * RH + j] = Math.sin(b);
-      }
-    }
     /* 底までの深さ。深いほど光が強く寄って、網の線が細く鋭くなる */
     var D = (0.25 + depth * 0.75) * 0.95;
-    var nr = ripples.length;
+    var nr = ripples.length, r, rp, dy, q2, press2 = press.r2 * 9;
     for (j = 0; j < RH; j++) {
-      var y = ry[j];
+      var y = ry[j], o = 0;
+      /* cos(a + b) = cos a cos b − sin a sin b。b は行ごとに決まるので、傾きの係数まで先に掛けておく */
+      for (n = 0; n < NWAVE; n++) {
+        wv = waves[n];
+        var b = wv.ky * y - wv.w * t + wv.ph, cb = Math.cos(b) * wv.amp * s, sb = Math.sin(b) * wv.amp * s;
+        X1[n] = cb * wv.kx; X2[n] = sb * wv.kx; Y1[n] = cb * wv.ky; Y2[n] = sb * wv.ky;
+      }
+      /* この行に届く輪だけを見る */
+      var nn = 0;
+      for (r = 0; r < nr; r++) { dy = y - ripples[r].y; if (dy * dy <= ripples[r].out2) near[nn++] = ripples[r]; }
+      var pressed = press.s > 0.01 && (y - press.y) * (y - press.y) < press2;
       for (i = 0; i < RW; i++) {
         var x = rx[i], gx = 0, gy = 0;
-        for (n = 0; n < NWAVE; n++) {
-          wv = waves[n];
-          /* cos(a + b) = cos a cos b − sin a sin b */
-          var c = cosA[n * RW + i] * cosB[n * RH + j] - sinA[n * RW + i] * sinB[n * RH + j];
-          var g = wv.amp * c * s;
-          gx += g * wv.kx; gy += g * wv.ky;
+        for (n = 0; n < NWAVE; n++, o += 2) {
+          var c = csA[o], sn = csA[o + 1];
+          gx += c * X1[n] - sn * X2[n]; gy += c * Y1[n] - sn * Y2[n];
         }
         var mx = 0, my = 0;
-        for (var r = 0; r < nr; r++) {
-          var rp = ripples[r];
-          var dx = x - rp.x, dy = y - rp.y, d2 = dx * dx + dy * dy;
+        for (r = 0; r < nn; r++) {
+          rp = near[r];
+          var dx = x - rp.x; dy = y - rp.y;
+          var d2 = dx * dx + dy * dy;
           if (d2 > rp.out2 || d2 < rp.in2) continue;
           var d = Math.sqrt(d2) + 1e-3, q = (d - rp.front) / rp.width;
           var e = Math.exp(-q * q) * rp.a;
           var gr = e * Math.cos(d * rp.k - rp.ph) * rp.k;
           mx += gr * dx / d; my += gr * dy / d;
         }
-        var q2 = (j * RW + i) * 2;
+        q2 = (j * RW + i) * 2;
         /* 指で押さえている所は水面がくぼみ、まわりに光の輪が寄る */
-        if (press.s > 0.01) {
+        if (pressed) {
           var fx = x - press.x, fy = y - press.y, f2 = fx * fx + fy * fy;
-          if (f2 < press.r2 * 9) {
+          if (f2 < press2) {
             var fe = press.s * press.amp * Math.exp(-f2 / press.r2) * 2 / press.r2;
             mx -= fe * fx; my -= fe * fy;
           }
@@ -151,7 +154,9 @@ require_once __DIR__ . '/includes/floating-nav.php';
   }
 
   var BG = P.bg, ST = P.steel, LN = P.line, AC = P.accent, DP = P.deep;
-  function shade() {
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function shade() { return shadeIn(acc, mineAcc, img, GW, GH, BG, ST, LN, AC, DP); }
+  function shadeIn(acc, mineAcc, img, GW, GH, BG, ST, LN, AC, DP) {
     var d = img.data, mean = RD * RD;
     blur(acc); blur(mineAcc);
     for (var k = 0; k < GW * GH; k++) {
@@ -243,7 +248,8 @@ require_once __DIR__ . '/includes/floating-nav.php';
     if (calmT > 0) calmT = Math.max(0, calmT - dt / 9);
     ageRipples(dt);
     /* 光の網はゆっくりしか動かないので、計算は 2 フレームに 1 回で足りる */
-    if ((tick++ & 1) === 0) { trace(clock); shade(); }
+    /* 光を落とすのと色を塗るのを交互に行い、1 フレームの重さを半分にする */
+    if ((tick++ & 1) === 0) trace(clock); else shade();
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

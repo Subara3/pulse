@@ -246,7 +246,8 @@ require_once __DIR__ . '/includes/floating-nav.php';
   function hex(p, x, y, r) {
     p.moveTo(x + HX[0] * r, y + HY[0] * r);
     for (var v = 1; v < 6; v++) p.lineTo(x + HX[v] * r, y + HY[v] * r);
-    p.closePath();
+    /* closePath() は長いパスに何千回も使うと極端に遅い。最初の辺をもう一度なぞって角を閉じる */
+    p.lineTo(x + HX[0] * r, y + HY[0] * r); p.lineTo(x + HX[1] * r, y + HY[1] * r);
   }
   /* 建ちきって静かな部屋と地は別の canvas に数フレームおきに描き、毎フレームは動いている部屋とミツバチだけを描く */
   var layer = document.createElement('canvas'), lctx = layer.getContext('2d'), DPR = 1, frameNo = 0;

@@ -342,8 +342,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
         ctx.moveTo(x + c - s, y + s + c);
         ctx.lineTo(x - c - s, y - s + c);
         ctx.lineTo(x - c + s, y - s - c);
-        ctx.lineTo(x + c + s, y + s - c);
-        ctx.closePath();
+        ctx.lineTo(x + c + s, y + s - c);   /* 塗るだけなので閉じなくてよい。closePath() は長いパスで極端に遅い */
       }
       ctx.fill();
     }

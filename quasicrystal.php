@@ -27,13 +27,14 @@ require_once __DIR__ . '/includes/floating-nav.php';
   var canvas = document.getElementById('canvas');
   var W = 0, H = 0, ctx;
 
-  /* 平面波 N 本の和。cos(k·x) と sin(k·x) は格子ごとに先に計算しておき、
-     毎フレームは位相を回すだけにする */
-  var S = 2.5, NX, NY, N = 7, CSN, VIG, F, img, buf, bctx;
+  /* 平面波 N 本の和。位相はどの波も同じだけ進むので、Σcos(k·x) と Σsin(k·x) を格子ごとに
+     先に足しておけば、毎フレームは 2 つの和を混ぜるだけで済む */
+  var S = 2.5, NX, NY, N = 7, SC, SS, VIG, F, img, buf, bctx;
   var look = 'lines', pace = 0.35, phase = 0;
   var ripples = [];
 
   function alloc() {
+    S = Math.max(2.5, Math.sqrt(W * H / 500000));   /* とても大きな画面では格子の数に上限を置く */
     NX = Math.ceil(W / S) + 2; NY = Math.ceil(H / S) + 2;
     F = new Float32Array(NX * NY);
     img = new ImageData(NX, NY);
@@ -43,57 +44,60 @@ require_once __DIR__ . '/includes/floating-nav.php';
     waves();
   }
   function waves() {
-    /* 画素ごとに [cos, sin] を N 組並べて持つ */
-    CSN = new Float32Array(NX * NY * N * 2);
+    SC = new Float32Array(NX * NY); SS = new Float32Array(NX * NY);
     VIG = new Float32Array(NX * NY);
     var k = 2 * Math.PI / (44 / S);
     var cx = NX / 2, cy = NY / 2, R2 = cx * cx + cy * cy;
     var kx = [], ky = [];
     for (var n = 0; n < N; n++) { var a = Math.PI * n / N; kx.push(Math.cos(a) * k); ky.push(Math.sin(a) * k); }
     for (var j = 0; j < NY; j++) for (var i = 0; i < NX; i++) {
-      var p = j * NX + i, o = p * N * 2, dx = i - cx, dy = j - cy;
+      var p = j * NX + i, dx = i - cx, dy = j - cy, c = 0, s = 0;
       for (n = 0; n < N; n++) {
         var th = kx[n] * dx + ky[n] * dy;
-        CSN[o + n * 2] = Math.cos(th); CSN[o + n * 2 + 1] = Math.sin(th);
+        c += Math.cos(th); s += Math.sin(th);
       }
+      SC[p] = c; SS[p] = s;
       VIG[p] = 1 - 0.6 * (dx * dx + dy * dy) / R2;
     }
   }
-  function sumAt(o, c, s) {
-    var v = 0, e = o + N * 2;
-    for (var q = o; q < e; q += 2) v += CSN[q] * c - CSN[q + 1] * s;
-    return v;
-  }
+  /* 輪の中心からの距離 → ずらした位相の cos / sin と色づき。0.125 格子ごと */
+  var RC = new Float32Array(289), RSN = new Float32Array(289), RT = new Float32Array(289);
 
-  function field() {
-    var len = NX * NY, cp = Math.cos(phase), sp = Math.sin(phase), n2 = N * 2;
-    for (var k = 0, o = 0; k < len; k++, o += n2) {
-      var v = 0, e = o + n2;
-      for (var q = o; q < e; q += 2) v += CSN[q] * cp - CSN[q + 1] * sp;
-      F[k] = v;
-    }
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function field() { return fieldIn(SC, SS, F, TINT, NX, NY, RC, RSN, RT); }
+  function fieldIn(SC, SS, F, TINT, NX, NY, RC, RSN, RT) {
+    var len = NX * NY, cp = Math.cos(phase), sp = Math.sin(phase);
+    for (var k = 0; k < len; k++) F[k] = SC[k] * cp - SS[k] * sp;
     if (!ripples.length) return;
     /* 輪の通るところだけ、位相を少しずらして計算し直す */
     for (var r = 0; r < ripples.length; r++) {
       var rp = ripples[r], gx = rp.x / S, gy = rp.y / S, R = rp.r / S, wdt = 12;
       var x0 = Math.max(0, Math.floor(gx - R - wdt * 3)), x1 = Math.min(NX - 1, Math.ceil(gx + R + wdt * 3));
       var y0 = Math.max(0, Math.floor(gy - R - wdt * 3)), y1 = Math.min(NY - 1, Math.ceil(gy + R + wdt * 3));
+      for (var q = 0; q < 289; q++) {
+        var d = q / 8, del = rp.a * Math.exp(-d * d / (wdt * wdt));
+        RC[q] = Math.cos(phase + del); RSN[q] = Math.sin(phase + del);
+        RT[q] = Math.abs(del) < 0.02 ? -1 : Math.min(1, Math.abs(del) * 0.75);
+      }
+      var R2 = R * R, far = (R + wdt * 3) * (R + wdt * 3);
       for (var j = y0; j < y1; j++) for (var i = x0; i < x1; i++) {
         /* 輪の内側はまるごと位相をずらし、外側へなだらかに戻す */
-        var d = Math.max(0, Math.hypot(i - gx, j - gy) - R);
-        if (d > wdt * 3) continue;
-        var del = rp.a * Math.exp(-d * d / (wdt * wdt));
-        if (Math.abs(del) < 0.02) continue;
+        var ex = i - gx, ey = j - gy, d2 = ex * ex + ey * ey;
+        if (d2 > far) continue;
+        q = d2 <= R2 ? 0 : ((Math.sqrt(d2) - R) * 8 + 0.5) | 0;
+        if (RT[q] < 0) continue;
         var kk = j * NX + i;
-        F[kk] = sumAt(kk * n2, Math.cos(phase + del), Math.sin(phase + del));
-        TINT[kk] = Math.max(TINT[kk], Math.min(1, Math.abs(del) * 0.75));
+        F[kk] = SC[kk] * RC[q] - SS[kk] * RSN[q];
+        if (TINT[kk] < RT[q]) TINT[kk] = RT[q];
       }
     }
   }
   var TINT = null;
 
   var BG = P.bg, DEEP = P.deep, LN = P.line, ST = P.steel, AC = P.accent;
-  function shade() {
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function shade() { return shadeIn(F, TINT, VIG, NX, NY, img, look, N, BG, DEEP, LN, ST, AC); }
+  function shadeIn(F, TINT, VIG, NX, NY, img, look, N, BG, DEEP, LN, ST, AC) {
     var d = img.data;
     var inv = 1 / N;
     for (var j = 0; j < NY; j++) {
@@ -135,6 +139,9 @@ require_once __DIR__ . '/includes/floating-nav.php';
     }
     bctx.putImageData(img, 0, 0);
   }
+  /* 色づきを引く。触ってしばらくのあいだだけ動かす */
+  var tinted = 0;
+  function cool(T, d) { for (var k = 0, n = T.length; k < n; k++) if (T[k] > 0) T[k] = Math.max(0, T[k] - d); }
   function blit() {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
@@ -195,7 +202,8 @@ require_once __DIR__ . '/includes/floating-nav.php';
       if (rp.a < 0.05) ripples.splice(n, 1);
     }
     /* 色づきは少しずつ引いていく */
-    for (var k = 0; k < TINT.length; k++) if (TINT[k] > 0) TINT[k] = Math.max(0, TINT[k] - dt * 0.7);
+    if (ripples.length) tinted = 1.6;
+    if (tinted > 0) { tinted -= dt; cool(TINT, dt * 0.7); }
     /* 模様の動きはゆっくりなので、場の計算は 1 フレームおきで足りる */
     odd = !odd;
     if (odd) { field(); shade(); }

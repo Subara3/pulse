@@ -145,7 +145,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
       for (var i = 0; i < kids.length; i++) visit(kids[i]);
     }
   }
-  function tri(t) { ctx.moveTo(t[1], t[2]); ctx.lineTo(t[3], t[4]); ctx.lineTo(t[5], t[6]); ctx.closePath(); }
+  function tri(t) { ctx.moveTo(t[1], t[2]); ctx.lineTo(t[3], t[4]); ctx.lineTo(t[5], t[6]); }   /* 塗るだけなので閉じなくてよい。closePath() は長いパスで遅い */
   function legs(t) { ctx.moveTo(t[5], t[6]); ctx.lineTo(t[1], t[2]); ctx.lineTo(t[3], t[4]); }
 
   function draw() {

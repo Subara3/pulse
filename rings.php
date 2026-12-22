@@ -107,8 +107,11 @@ require_once __DIR__ . '/includes/floating-nav.php';
       o.x = o.rr * Math.cos(o.a); o.y = o.rr * Math.sin(o.a);
     }
   }
-  function step(dt) {
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function step(dt) { return stepIn(dt, th, dl, du, lit, ringA, ringOm, moons, NP); }
+  function stepIn(dt, th, dl, du, lit, ringA, ringOm, moons, NP) {
     var M = moons.length, m;
+    for (m = 0; m < M; m++) moons[m].cut = Math.asin(Math.min(1, (moons[m].reach + 0.2) / moons[m].rr)) + 0.002;
     for (var r = 0; r < NR; r++) {
       var A = ringA[r], om = ringOm[r], k2 = om * om, c = 0.06, dth = om * dt;
       var near = false;
@@ -119,18 +122,21 @@ require_once __DIR__ . '/includes/floating-nav.php';
         th[i] = t;
         var acc = -k2 * dl[i] - c * du[i];
         if (near) {
-          var R = A + dl[i], cs = Math.cos(t), sn = Math.sin(t), x = R * cs, y = R * sn;
+          var cs = 2, sn = 0, x = 0, y = 0;
           for (m = 0; m < M; m++) {
             var o = moons[m];
             if (o.w <= 0) continue;
+            /* 月から見て角度が離れた粒は、距離を測るまでもなく届かない */
+            var da = t - o.a;
+            da -= Math.round(da / 6.2832) * 6.2832;
+            if (da > o.cut || da < -o.cut) continue;
+            if (cs === 2) { var R = A + dl[i]; cs = Math.cos(t); sn = Math.sin(t); x = R * cs; y = R * sn; }
             var dx = o.x - x, dy = o.y - y, d2 = dx * dx + dy * dy, lim = o.reach + 0.2;
             if (d2 > lim * lim) continue;
             var radial = dx * cs + dy * sn;            /* 月へ向かう向きの、半径方向の成分 */
-            var g = GM * o.mu * o.w / Math.pow(d2 + 0.0144, 1.5);
+            var g = GM * o.mu * o.w / ((d2 + 0.0144) * Math.sqrt(d2 + 0.0144));
             acc += g * radial;
             /* 月のまわりの円には粒が入れない。輪は円の縁に沿ってよけ、月が去ると揺れながら戻る */
-            var da = t - o.a;
-            da -= Math.round(da / 6.2832) * 6.2832;
             var sA = A * da, q = A - o.rr, rc = o.reach * Math.min(1, o.w * 1.5);
             if (sA < rc && sA > -rc && q < rc && q > -rc) {
               var hh = Math.sqrt(rc * rc - sA * sA);
@@ -165,7 +171,9 @@ require_once __DIR__ . '/includes/floating-nav.php';
   /* ---------------------------------------------------------- 描く */
   var SUN = [-0.62, -0.78];   /* 環の平面での日の向き（奥・左から） */
   var XS = new Float32Array(N), YS = new Float32Array(N), SH = new Uint8Array(N);
-  function project() {
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function project() { return projectIn(th, dl, ringA, XS, YS, SH, cx, cy, S, k, NP); }
+  function projectIn(th, dl, ringA, XS, YS, SH, cx, cy, S, k, NP) {
     for (var r = 0; r < NR; r++) {
       var A = ringA[r];
       for (var j = 0, i = r * NP; j < NP; j++, i++) {
@@ -176,7 +184,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
       }
     }
   }
-  function lines() {
+  function lines(back) {
     ctx.lineWidth = 1;
     for (var r = 0; r < NR; r++) {
       var w = ringW[r];
@@ -184,16 +192,21 @@ require_once __DIR__ . '/includes/floating-nav.php';
       ctx.beginPath();
       var i0 = r * NP;
       /* 粒は角度の順に並んだまま回るので、配列の順につなげば輪になる */
-      var start = 0, best = 99;
+      var start = 0, best = 99, was = false;
       for (var j = 0; j < NP; j++) if (th[i0 + j] < best) { best = th[i0 + j]; start = j; }
       for (var n = 0; n <= NP; n++) {
         var i = i0 + (start + n) % NP;
-        if (n === 0) ctx.moveTo(XS[i], YS[i]); else ctx.lineTo(XS[i], YS[i]);
+        /* 切り取られて見えない側は線を引かない */
+        var y = YS[i], off = back ? y > cy + 3 : y < cy - 3;
+        if (n === 0 || (off && was)) ctx.moveTo(XS[i], y); else ctx.lineTo(XS[i], y);
+        was = off;
       }
       ctx.stroke();
     }
   }
-  function dots() {
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function dots(back) { return dotsIn(back, XS, YS, SH, lit, clump, ringW, cy, NP); }
+  function dotsIn(back, XS, YS, SH, lit, clump, ringW, cy, NP) {
     var lv = [[P.line, 0.85, 1.9], [P.line, 0.45, 1.3], [P.steel, 0.35, 1.3], [P.accent, 0.9, 2.2]];
     for (var p = 0; p < lv.length; p++) {
       ctx.fillStyle = P.rgba(lv[p][0], lv[p][1]);
@@ -202,6 +215,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
       for (var r = 0; r < NR; r++) {
         if (ringW[r] < 0.12 && p < 3) continue;
         for (var j = 0, i = r * NP; j < NP; j++, i++) {
+          if (back ? YS[i] > cy + 3 : YS[i] < cy - 3) continue;
           var cls = lit[i] > 0.15 ? 3 : SH[i] ? 2 : clump[i] === 2 ? 0 : clump[i] === 1 ? 1 : -1;
           if (cls === p) ctx.rect(XS[i] - h, YS[i] - h, s, s);
         }
@@ -269,7 +283,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     ctx.beginPath();
     if (back) ctx.rect(-10, -10, VW + 20, cy + 10); else ctx.rect(-10, cy, VW + 20, VH - cy + 10);
     ctx.clip();
-    lines(); dots(); drawMoons(back);
+    lines(back); dots(back); drawMoons(back);
     ctx.restore();
   }
   function draw() {

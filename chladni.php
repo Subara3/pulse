@@ -37,8 +37,12 @@ require_once __DIR__ . '/includes/floating-nav.php';
   var S = 0, X0 = 0, Y0 = 0;
   var blendTime = 5;
   var vbuf = document.createElement('canvas'); vbuf.width = vbuf.height = 96;
+  var plateKey = -2;
   var vctx = vbuf.getContext('2d'), vimg = new ImageData(96, 96);
   var cur = 6, prev = 0, blend = 1, shake = 0.5, cycle = true, sinceSwitch = 0;
+  /* 砂の数だけ三角関数を呼ぶと重いので、1 周 16384 目盛りの表で引く */
+  var TN = 16384, TS = new Float32Array(TN), TC = new Float32Array(TN);
+  for (var ti = 0; ti < TN; ti++) { TS[ti] = Math.sin(ti / TN * Math.PI * 2); TC[ti] = Math.cos(ti / TN * Math.PI * 2); }
   var ctx = P.fit(canvas, function (w, h) { W = w; H = h; alloc(); });
 
   function alloc() {
@@ -61,11 +65,21 @@ require_once __DIR__ . '/includes/floating-nav.php';
     FX += w * PI * (-n * snx * cmy - s * m * smx * cny);
     FY += w * PI * (-m * cnx * smy - s * n * cmx * sny);
   }
+  /* 何十万回も回る計算なので、外側の変数は引数で受け取ってから使う（毎回読みに行くより数倍速い） */
+  function evalFast(md, x, y, w) { return evalFastIn(md, x, y, w, TS, TC, TN); }
+  function evalFastIn(md, x, y, w, TS, TC, TN) {
+    var n = md[0], m = md[1], s = md[2], PI = Math.PI, X = x * TN / 2, Y = y * TN / 2, K = TN - 1;
+    var a = (n * X + 0.5) & K, b = (m * Y + 0.5) & K, c = (m * X + 0.5) & K, d = (n * Y + 0.5) & K;
+    var cnx = TC[a], cmy = TC[b], cmx = TC[c], cny = TC[d];
+    F += w * (cnx * cmy + s * cmx * cny);
+    FX += w * PI * (-n * TS[a] * cmy - s * m * TS[c] * cny);
+    FY += w * PI * (-m * cnx * TS[b] - s * n * cmx * TS[d]);
+  }
   function field(x, y) {
     var e = blend * blend * (3 - 2 * blend);
     F = 0; FX = 0; FY = 0;
-    evalMode(MODES[cur], x, y, e * 0.5);
-    if (e < 1) evalMode(MODES[prev], x, y, (1 - e) * 0.5);
+    evalFast(MODES[cur], x, y, e * 0.5);
+    if (e < 1) evalFast(MODES[prev], x, y, (1 - e) * 0.5);
   }
 
   function move(dt) {
@@ -120,14 +134,17 @@ require_once __DIR__ . '/includes/floating-nav.php';
     ctx.fillRect(X0, Y0, S, S);
     /* 板の揺れの強さをうっすら塗る。強く揺れる所ほど明るく、砂の線はその暗い谷にできる */
     var vd = vimg.data, VN = 96, DPc = P.deep, STc = P.steel;
-    for (var vj = 0; vj < VN; vj++) {
+    /* 振動が切り替わっていないあいだは、前に塗ったものをそのまま使う */
+    var key = blend < 1 ? -1 : cur;
+    if (key < 0 || key !== plateKey) for (var vj = 0; vj < VN; vj++) {
       for (var vi = 0; vi < VN; vi++) {
         field((vi + 0.5) / VN, (vj + 0.5) / VN);
         var am = Math.min(1, Math.abs(F)), tt = am * am * 0.42, o = (vj * VN + vi) * 4;
         vd[o] = DPc[0] + (STc[0] - DPc[0]) * tt; vd[o + 1] = DPc[1] + (STc[1] - DPc[1]) * tt; vd[o + 2] = DPc[2] + (STc[2] - DPc[2]) * tt; vd[o + 3] = 255;
       }
     }
-    vctx.putImageData(vimg, 0, 0);
+    if (key < 0 || key !== plateKey) vctx.putImageData(vimg, 0, 0);
+    plateKey = key;
     ctx.imageSmoothingEnabled = true;
     ctx.drawImage(vbuf, X0, Y0, S, S);
     ctx.strokeStyle = P.rgba(P.line, 0.42);
