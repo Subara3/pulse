@@ -159,6 +159,8 @@ def main() -> int:
             errors.append(f'contents.json: {p}.php が存在しない')
         if p not in DOC_PAGES:
             pages.append(p)
+            if not str(c.get('name_ja', '')).strip():
+                errors.append(f'contents.json: {p} に name_ja（題名に付く日本語名）がない')
             for ext in ('mp4', 'jpg'):
                 if not os.path.exists(os.path.join(ROOT, 'img', 'previews', f'{p}.{ext}')):
                     warns.append(f'preview欠落: {p}.{ext}')

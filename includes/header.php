@@ -4,6 +4,14 @@
 // オプション: $ogType (デフォルト: 'website'), $ogImage
 
 if (!isset($ogType)) $ogType = 'website';
+// 作品ページの題名は「日本語名｜TITLE - PULSE」。日本語名は contents.json の name_ja（検索する人に中身が伝わるように）
+foreach (json_decode((string)file_get_contents(__DIR__ . '/../data/contents.json'), true) ?: [] as $_c) {
+    if ($_c['page'] === ($pageName ?? '') && !empty($_c['name_ja'])) {
+        $pageTitle = $_c['name_ja'] . '｜' . $pageTitle;
+        break;
+    }
+}
+unset($_c);
 // 作品ページは、その作品の絵（generate_previews.js が撮る img/ogp/{page}.jpg）を共有画像にする
 if (!isset($ogImage)) {
     $_ogRel = 'img/ogp/' . basename($pageName ?? '') . '.jpg';

@@ -7,6 +7,10 @@ DirectoryIndex index.php index.html
 RewriteEngine On
 RewriteBase /
 
+# http は https へ（301）
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
 # Sitemap: serve sitemap.php as sitemap.xml
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 

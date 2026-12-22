@@ -139,6 +139,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
 {
   "page": "{pagename}",
   "title": "{TITLE}",
+  "name_ja": "{何の絵かが分かる日本語名。例: 鳥の群れのシミュレーション}",
   "desc": "{日本語の説明文}",
   "desc_en": "{English description}",
   "icon": "fa-{icon}",
@@ -151,6 +152,8 @@ require_once __DIR__ . '/includes/floating-nav.php';
 }
 ```
 
+`name_ja` はページの題名の前に付く（header.php が「{name_ja}｜{TITLE} - PULSE」にする。`$pageTitle` には書かない）。
+検索で使われる呼び名があればそれを使い（クラドニ図形、ライフゲームなど）、なければ見えるものをそのまま短く書く。
 `category` / `category_en` は `group` から機械的に決まる（`includes/collections.php` の表を見る）。
 `added` が直近7日以内なら自動で NEW の札が付く。
 
