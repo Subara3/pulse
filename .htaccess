@@ -278,6 +278,8 @@ Redirect 301 /knight.php /maze.php
 Redirect 301 /sashiko.php /weave.php
 Redirect 301 /riffle.php /soroban.php
 Redirect 301 /anneal.php /network.php
+# 2026-12-22 BLOOM を足すときに育つものの 11 本目を避けて廃止
+Redirect 301 /dripstone.php /hive.php
 # ---- ここまで ----
 
 # Default charset
