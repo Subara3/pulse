@@ -721,6 +721,7 @@ pulse/
 ├── sitemap.php            ← 動的サイトマップ
 ├── waves.php              ← 基準ページ
 ├── {content}.php          ← 各作品ページ
+├── js/live-stage.js       ← トップの入口に本物の作品を重ね、触れるようにする（canvas の pointer イベントに渡す）
 ├── css/
 │   └── pulse.css          ← デザインシステム（トークン + 共通コンポーネント）
 ├── data/
