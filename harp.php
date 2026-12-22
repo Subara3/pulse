@@ -62,7 +62,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     /* 開いたときからいくつかの弦が鳴っている */
     for (var j = 0; j < n; j++) if (Math.random() < 0.35) pluck(j, 0.2 + Math.random() * 0.6, (Math.random() - 0.5) * gap * 1.2, false);
     gusts.length = 0;
-    gusts.push(newGust(true));
+    for (var g0 = 0; g0 < 3; g0++) { var G0 = newGust(true); G0.x = W * (0.18 + 0.32 * g0); gusts.push(G0); }
     held = -1;
   }
 
@@ -125,7 +125,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
           if (e > F) { F = e; m = G.m; }
         }
         var om = 2 * Math.PI * freq[i] * m;
-        var drive = F * wind * gap * 1.4 * gamma * om * Math.sin(om * T + phase[i]);
+        var drive = F * wind * gap * 2.6 * gamma * om * Math.sin(om * T + phase[i]);
         for (var k2 = 1; k2 < M; k2++) {
           var q = o + k2;
           var lap = Y[q - 1] - 2 * Y[q] + Y[q + 1];
@@ -184,6 +184,18 @@ require_once __DIR__ . '/includes/floating-nav.php';
           ctx.lineTo(ax[s] + (bx[s] - ax[s]) * t2 - ENV[o + k2], ay[s] + (by[s] - ay[s]) * t2);
         }
         ctx.fill();
+        /* 揺れの幅を細い弦の束で見せる。隣の束と重なったところに網目が出る */
+        ctx.strokeStyle = P.rgba(P.mix(P.line, P.accent, Math.min(1, gl)), 0.3 * Math.min(1, amp / (gap * 0.25)));
+        ctx.lineWidth = 0.7;
+        ctx.beginPath();
+        for (var f = -4; f <= 4; f++) {
+          if (!f) continue;
+          for (var k4 = 0; k4 <= M; k4 += 2) {
+            var t4 = k4 / M, x4 = ax[s] + (bx[s] - ax[s]) * t4 + ENV[o + k4] * f / 4, y4 = ay[s] + (by[s] - ay[s]) * t4;
+            if (k4) ctx.lineTo(x4, y4); else ctx.moveTo(x4, y4);
+          }
+        }
+        ctx.stroke();
       }
       /* 弦そのもの */
       ctx.strokeStyle = P.rgba(col, 0.62 + 0.3 * Math.min(1, amp / gap + gl));
@@ -287,8 +299,8 @@ require_once __DIR__ . '/includes/floating-nav.php';
       G.age += dt; G.x += G.vx * dt;
       if (G.age > G.life) gusts.splice(g, 1);
     }
-    gustAcc += dt * (0.15 + wind * 0.3);
-    if (gusts.length < 3 && gustAcc > 1) {
+    gustAcc += dt * (0.2 + wind * 0.5);
+    if (gusts.length < 5 && gustAcc > 1) {
       gustAcc = 0;
       gusts.push(newGust(false));
       if (wind > 0.05) SFX.play('ripple', 3000);

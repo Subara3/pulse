@@ -27,8 +27,8 @@ require_once __DIR__ . '/includes/floating-nav.php';
   var W = 0, H = 0, M = 1, ctx;
 
   /* 輪は 3 次元のドーナツ。少し上から見下ろすので、奥行き z は画面の下へずらして描く */
-  var TILT = 0.32, TAU = 2.4, DIS_T = 3.6, MAX_DEPTH = 3, PER_DROP = 2400;
-  var NP = 16000, NS = 1024;
+  var TILT = 0.32, TAU = 2.4, DIS_T = 3.6, MAX_DEPTH = 3, PER_DROP = 2600;
+  var NP = 26000, NS = 1024;
   var pRing = new Int16Array(NP), pPhi = new Float32Array(NP), pTh = new Float32Array(NP);
   var pR = new Float32Array(NP), pJit = new Float32Array(NP);
   var pSX = new Float32Array(NP), pSY = new Float32Array(NP), pAl = new Float32Array(NP), pAcc = new Uint8Array(NP);
@@ -73,10 +73,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
     var d = { acc: acc, age: 0, rings: 0, paths: [], endAge: -1 };
     var path = [x, y - M * 0.03];
     d.paths.push(path);
-    var r = makeRing(d, 0, x, y, 0, M * 0.05, H * 0.14, 3.0 + Math.random() * 0.6, path);
+    var r = makeRing(d, 0, x, y, 0, M * 0.085, H * 0.14, 3.0 + Math.random() * 0.6, path);
     if (!r) return null;
     drops.push(d);
-    var need = PER_DROP, got = 0, guard = 0;
+    var need = M < 500 ? 1500 : PER_DROP, got = 0, guard = 0;
     while (got < need && guard++ < 4) {
       for (var k = 0; k < NP && got < need; k++) {
         if (!isFree(k)) continue;
@@ -123,6 +123,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
       pRing[k] = c2.id; pPhi[k] = Math.atan2(dz, dx);
       pTh[k] = Math.atan2(dy, rho - c2.R); pR[k] = Math.hypot(dy, rho - c2.R);
     }
+    p.path.gone = true;
     freeRing(p);
     SFX.play('ripple', 2600);
   }
@@ -172,7 +173,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
       var v = r.v0 * Math.exp(-r.age / TAU) * (r.dis > 0 ? 0.3 : 1);
       r.X += r.ux * dt; r.Z += r.uz * dt; r.Y += (v + r.uy) * dt;
       r.R = r.R0 * (1 + 0.6 * Math.min(1, r.age / r.life)) * (r.dis > 0 ? 1 + r.dis * 0.15 : 1);
-      r.a = r.R * 0.32;
+      r.a = r.R * 0.32; r.path.R = r.R;
       r.bunch = r.depth < MAX_DEPTH ? Math.max(0, Math.min(1, (r.age / r.life - 0.5) / 0.5)) : 0;
       var sx = r.X, sy = r.Y + r.Z * TILT, pa = r.path;
       if (Math.hypot(sx - pa[pa.length - 2], sy - pa[pa.length - 1]) > 5 && pa.length < 400) pa.push(sx, sy);
@@ -206,7 +207,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
       var target = r.a * (0.2 + 0.8 * j) * (r.dis > 0 ? 1 + r.dis * 0.9 : 1);
       pR[k] += (target - pR[k]) * Math.min(1, dt * 1.6);
       if (r.bunch > 0) pPhi[k] -= Math.sin(r.n * (pPhi[k] - r.phi0)) * r.bunch * dt * 1.4;
-      pPhi[k] += (j - 0.5) * dt * 0.12;
+      pPhi[k] += (j - 0.5) * dt * (r.depth ? 1.6 : 0.12);   /* 分かれた直後の片寄りを、輪のまわりへならしていく */
       var w = worldOf(k, r);
       pSX[k] = w[0]; pSY[k] = w[1] + w[2] * TILT;
       var near = 0.5 + 0.5 * Math.sin(pPhi[k]);
@@ -243,6 +244,28 @@ require_once __DIR__ . '/includes/floating-nav.php';
     ctx.fill();
   }
 
+  /* 輪の輪郭を細い線で重ねる。分かれる前には、かたまりのところが下へ垂れる */
+  var HOOPS = [[1, 0], [0.78, -0.16], [1.22, -0.16], [0.86, 0.2], [1.14, 0.2]];
+  function drawHoops() {
+    ctx.lineWidth = 0.9;
+    for (var s = 0; s < NS; s++) {
+      var r = slots[s];
+      if (!r) continue;
+      var al = (r.depth === 0 ? Math.min(1, r.age / 0.5) : Math.min(1, 0.35 + r.age)) * (r.dis > 0 ? Math.max(0, 1 - r.dis / DIS_T * 1.6) : 1);
+      if (al <= 0.02) continue;
+      var N = r.R > 24 ? 36 : r.R > 10 ? 22 : 14, H5 = r.R > 10 ? 5 : 3;
+      ctx.strokeStyle = r.drop.acc && r.drop.age < 7 ? P.rgba(P.accent, 0.6 * al) : P.rgba(P.line, 0.42 * al);
+      ctx.beginPath();
+      for (var q = 0; q < H5; q++) for (var i = 0; i <= N; i++) {
+        var ph = i / N * 6.2832, R = r.R * HOOPS[q][0];
+        var x = r.X + R * Math.cos(ph);
+        var y = r.Y + r.R * HOOPS[q][1] + (r.Z + R * Math.sin(ph)) * TILT + r.R * 0.125 * r.bunch * (1 + Math.cos(r.n * (ph - r.phi0)));
+        if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+      }
+      ctx.stroke();
+    }
+  }
+
   /* 輪の中心が通った道。しずくから枝分かれした房の骨になる */
   function drawPaths() {
     ctx.lineWidth = 1;
@@ -252,14 +275,23 @@ require_once __DIR__ . '/includes/floating-nav.php';
       var fade = d.endAge < 0 ? 1 : Math.max(0, 1 - (d.age - d.endAge) / DIS_T);
       fade *= Math.min(1, d.age / 0.6);
       if (fade <= 0) continue;
-      ctx.strokeStyle = d.acc && d.age < 7 ? P.rgba(P.accent, 0.45 * fade) : P.rgba(P.line, 0.15 * fade);
+      ctx.strokeStyle = d.acc && d.age < 7 ? P.rgba(P.accent, 0.42 * fade) : P.rgba(P.line, 0.19 * fade);
       ctx.beginPath();
       for (var q = 0; q < d.paths.length; q++) {
         var pa = d.paths[q];
-        /* 折れ目が角張らないよう、点と点の中点をつないで丸める */
-        ctx.moveTo(pa[0], pa[1]);
-        for (var i = 2; i < pa.length - 2; i += 2) ctx.quadraticCurveTo(pa[i], pa[i + 1], (pa[i] + pa[i + 2]) / 2, (pa[i + 1] + pa[i + 3]) / 2);
-        if (pa.length > 2) ctx.lineTo(pa[pa.length - 2], pa[pa.length - 1]);
+        /* 輪が引いてくる幕。上は 1 本に細く、下は輪の幅まで開く。5 本の線で輪郭と厚みを出す */
+        if (pa.gone) pa.R *= 0.965;                     /* 輪が分かれたあとは、幕が閉じて 1 本のすじになる */
+        var nP = pa.length / 2, Rq = pa.R || 0, NQ = 14, vx = 0, vy = 0;
+        for (var f = -2; f <= 2; f++) {
+          if (Rq < 1.5 && f) continue;
+          for (var i = 0; i <= NQ; i++) {
+            var u = i / NQ, w = f / 2 * Rq * u * u * u, i2 = Math.round(u * (nP - 1)) * 2;
+            var nx = pa[i2] + w, ny = pa[i2 + 1];
+            if (i) ctx.quadraticCurveTo(vx, vy, (vx + nx) / 2, (vy + ny) / 2); else ctx.moveTo(nx, ny);
+            vx = nx; vy = ny;
+          }
+          ctx.lineTo(vx, vy);
+        }
       }
       ctx.stroke();
     }
@@ -341,6 +373,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     drawWater();
     drawPaths();
     drawParticles();
+    drawHoops();
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

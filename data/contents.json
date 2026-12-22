@@ -874,7 +874,7 @@
   {
     "page": "flutter",
     "title": "FLUTTER",
-    "desc": "細長い紙片が何十枚も、左右に揺れたりくるくる回ったりしながら落ちてくる。通った跡には、少し前の向きが細い線で点々と残る。押すとそこから風が吹いて紙片が舞い上がり、同じ向きで放たれた水色の紙片が数枚、すぐにばらばらの道に分かれて落ちていく。なぞると指の向きに紙片が流される。",
+    "desc": "四角い紙片が何十枚も、左右に揺れたりくるくる回ったりしながら落ちてくる。通った跡には、少し前の向きが細い線で点々と残る。押すとそこから風が吹いて紙片が舞い上がり、同じ向きで放たれた水色の紙片が数枚、すぐにばらばらの道に分かれて落ちていく。なぞると指の向きに紙片が流される。",
     "desc_en": "Dozens of thin paper slips fall down the screen, some swaying from side to side, others spinning over and over. Each leaves a row of faint lines behind it, showing which way it pointed a moment ago. Press and a gust lifts the slips around your finger, and a few cyan slips are released together facing the same way, then quickly split onto different paths. Drag and the slips are carried along with your finger.",
     "icon": "fa-feather",
     "group": "chaos",
@@ -1017,7 +1017,7 @@
   {
     "page": "smoke",
     "title": "SMOKE",
-    "desc": "画面の下に並んだ線香から、細い煙が何本も立ちのぼる。下のほうではまっすぐ上がるが、高くなるとゆらぎ始め、隣り合っていた煙の筋がばらばらに分かれて渦を巻く。押すとそこから水色の煙が出てまわりの煙が押しのけられ、なぞると煙が指の動いた向きに流される。",
+    "desc": "画面の下に並んだ線香から、煙が帯になって何本も立ちのぼる。下のほうではまっすぐ上がるが、高くなるとゆらぎ始め、隣り合っていた煙の筋がばらばらに分かれて渦を巻く。押すとそこから水色の煙が出てまわりの煙が押しのけられ、なぞると煙が指の動いた向きに流される。",
     "desc_en": "Thin threads of smoke rise from a row of incense sticks. Low down they climb straight, but higher up they start to waver, and strands that rose side by side split apart and curl into eddies. Press to release cyan smoke and push the nearby smoke aside; drag to sweep the smoke along with your finger.",
     "icon": "fa-smog",
     "group": "chaos",
