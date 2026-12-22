@@ -1329,14 +1329,14 @@
     "page": "hose",
     "title": "HOSE",
     "name_ja": "水の勢いで暴れるホース",
-    "desc": "上から吊るした何本ものホースが、先から噴き出す水の勢いで勝手に揺れ出して暴れ、水が弧を描いて下の池に落ちる。押すといちばん近いホースの先をつかんで水が水色になり、なぞるとそのホースを振り回せて、放すとまた勝手に暴れ出す。",
-    "desc_en": "Several hoses hang from above, and the push of the water spraying from their tips sets them swinging and thrashing on their own, throwing arcs of water down into a pool. Press to grab the tip of the nearest hose and turn its water cyan, drag to swing it around, and let go to watch it start thrashing again by itself.",
+    "desc": "上の管から下がった何本ものホースが、噴き出す水の勢いでひとりでに揺れて暴れる。水は薄い膜の幕になって弧を描き、下の池に落ちる。押すといちばん近いホースの先が指のほうへ引かれて水が水色になり、なぞるとホースを振り回せて、放すとまた暴れ出す。",
+    "desc_en": "Hoses hanging from a pipe overhead whip about on their own, driven by the water rushing out of them. The water spreads into thin sheets that arc down into the pool below. Press and the nearest nozzle is pulled to your finger and its water turns cyan; drag to swing the hose around, and let go to set it thrashing again.",
     "icon": "fa-faucet",
     "group": "chaos",
     "category": "予測できないもの",
     "category_en": "CHAOS",
-    "meta": "水の勢いで暴れるホース",
-    "meta_en": "Hoses thrashing from their own spray",
+    "meta": "水の幕を振りまくホース",
+    "meta_en": "Hoses throwing sheets of water",
     "added": "2026-11-21"
   },
   {
