@@ -48,7 +48,7 @@ BANNED_MARKUP = [
     (re.compile(r"SFX\.play\(\s*'(success|fail|correct|complete)'"), '勝ち負けの音（success / fail / correct / complete）'),
 ]
 
-DOC_PAGES = {'index', 'contents', 'about', 'sitemap', 'random'}
+DOC_PAGES = {'index', 'contents', 'about', 'sitemap', 'random', 'ambient'}
 
 # 許容色相（度）。青焼き: 藍 #0d2238 (210) と シアン #5fd0ff (199) と 鋼色 #6f8aa3 (209)
 HUE_MIN, HUE_MAX = 190.0, 222.0

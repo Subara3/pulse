@@ -29,6 +29,7 @@ $_footCollections = array_slice(array_keys($PULSE_COLLECTIONS), 0, 6);
         <ul>
           <li><a href="index.php">ホーム</a></li>
           <li><a href="contents.php">作品をさがす（全<?php echo $_workCount; ?>本）</a></li>
+          <li><a href="ambient.php">流す（作品が順に入れ替わります）</a></li>
           <li><a href="about.php">PULSE について</a></li>
           <li><a href="random.php">ランダムに1本</a></li>
         </ul>

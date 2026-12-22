@@ -53,6 +53,7 @@ $_h = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
     <span class="fn-sep fn-wide" aria-hidden="true"></span>
     <button class="float-btn fn-wide" type="button" data-act="fav" aria-pressed="false" title="お気に入り" aria-label="お気に入りに入れる"><i class="fa-regular fa-star" aria-hidden="true"></i></button>
     <button class="float-btn fn-wide" type="button" data-act="share" title="この状態を共有" aria-label="この状態のリンクを共有"><i class="fa-solid fa-link" aria-hidden="true"></i></button>
+    <a class="float-btn fn-wide" href="ambient.php?from=<?php echo $_h($_navSelf); ?>" title="ここから流す" aria-label="この作品から順に流す"><i class="fa-solid fa-play" aria-hidden="true"></i></a>
     <button class="float-btn fn-wide" type="button" data-act="random" title="ランダムに次の1本" aria-label="ランダムに次の1本"><i class="fa-solid fa-shuffle" aria-hidden="true"></i></button>
     <button class="float-btn" type="button" id="floatMenuBtn" title="同じコレクションの作品" aria-label="同じコレクションの作品" aria-expanded="false" aria-controls="floatSubmenu"><i class="fa-solid fa-grip" aria-hidden="true"></i></button>
   </div>
@@ -77,6 +78,7 @@ $_h = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
     <?php endif; ?>
 
     <div class="fp-foot">
+      <a href="ambient.php?from=<?php echo $_h($_navSelf); ?>">ここから流す</a>
       <a href="contents.php">さがす</a>
       <a href="about.php">PULSE について</a>
     </div>

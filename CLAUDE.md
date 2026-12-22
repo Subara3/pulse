@@ -716,6 +716,7 @@ pulse/
 ├── index.php              ← トップ（今日の1本 / 12コレクション）
 ├── contents.php           ← 一覧（検索 + コレクション絞り込み）
 ├── about.php              ← 約束・決めごと
+├── ambient.php              ← 流す（作品を ?preview=1 で重ねて順に映す。動きは js/ambient.js。?g= / ?fav=1 / ?from=）
 ├── random.php             ← ランダム1本へリダイレクト（?g=chaos で絞れる）
 ├── sitemap.php            ← 動的サイトマップ
 ├── waves.php              ← 基準ページ

@@ -78,7 +78,7 @@ if (!isset($ogImage)) {
 
 <?php
 // ページ別JSON-LD
-if (isset($pageName) && !in_array($pageName, ['index', 'about', 'contents'])) {
+if (isset($pageName) && !in_array($pageName, ['index', 'about', 'contents', 'ambient'])) {
     $schemaType = ($pageName === 'log') ? 'Article' : 'CreativeWork';
     $schema = [
         '@context' => 'https://schema.org',
@@ -123,7 +123,7 @@ if (isset($pageName) && !in_array($pageName, ['index', 'about', 'contents'])) {
 ?>
 
 <?php $isPreview = isset($_GET['preview']) && $_GET['preview'] === '1'; ?>
-<?php if (!$isPreview): ?>
+<?php if (!$isPreview && empty($noAds)): /* 「流す」では広告を出さない */ ?>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7086371722392050"
      crossorigin="anonymous"></script>

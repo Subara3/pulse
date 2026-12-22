@@ -8,6 +8,7 @@
  */
 $navItems = [
     ['page' => 'contents', 'href' => 'contents.php', 'label' => 'さがす'],
+    ['page' => 'ambient',    'href' => 'ambient.php',    'label' => '流す'],
     ['page' => 'about',    'href' => 'about.php',    'label' => 'PULSE について'],
 ];
 ?>

@@ -24,6 +24,12 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://pulse.subara3.com/ambient.php</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 <?php foreach ($contents as $c):
     $page = $c['page'];
     if ($page === 'index') continue;
