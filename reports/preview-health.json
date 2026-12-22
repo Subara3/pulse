@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-22T09:13:56.163403Z",
+  "generatedAt": "2026-12-22T09:35:05.916544Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=stale-only. 19/113 pages need rendering.\nogp fourier\nok fourier\nogp sandpile\nok sandpile\nogp erosion\nok erosion\nogp flutter\nok flutter\nogp smoke\nok smoke\nogp cumulus\nok cumulus\nogp treering\nok treering\nogp skate\nok skate\nogp balloons\nok balloons\nogp canopy\nok canopy\nogp mosaic\nok mosaic\nogp topple\nok topple\nogp rake\nok rake\nogp frond\nok frond\nogp ink\nok ink\nogp roots\nok roots\nogp soroban\nok soroban\nogp hinge\nok hinge\nogp harp\nok harp\n\nDone. success=19, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=stale-only. 0/113 pages need rendering.\nNo target pages to render.\n",
       "stderrTail": ""
     },
     {
