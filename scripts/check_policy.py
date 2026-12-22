@@ -184,7 +184,8 @@ def main() -> int:
                 body = open(src, encoding='utf-8').read()
                 if 'pointerdown' in body and not POINTER_CMP.search(body):
                     errors.append(f'{p}.php: pointerdown があるのに pointerId を比べていない（CLAUDE.md「触ると応える」）')
-        if c['added'] < RULES_SINCE:
+        # 見るのは、いちばん新しい日付の作品だけ。古い作品を廃止すると並びが詰まり、過去の作品まで被り扱いになるため
+        if c['added'] < RULES_SINCE or c['added'] < dated[-1]['added']:
             continue
         recent = [d['group'] for d in dated[max(0, i - 7):i]]
         if c['group'] in recent:

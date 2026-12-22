@@ -433,20 +433,6 @@
     "updated": "2026-10-10"
   },
   {
-    "page": "anneal",
-    "title": "ANNEAL",
-    "desc": "散らばった点が1本の線で順に結ばれている。線は最初は大きく乱れているが、時間とともに交差がほどけて短い輪にまとまる。押したところの点は指から押しのけられて線が結び直され、離すと点はゆっくり元の位置へ戻る。",
-    "desc_en": "A single line visits every scattered dot. It starts as a wild tangle, then its crossings come undone over time until it settles into a short loop. Touch to add a dot; the line loosens a little and reconnects.",
-    "icon": "fa-route",
-    "category": "探すもの",
-    "category_en": "SEARCH",
-    "meta": "時間とともに線が整う",
-    "meta_en": "Watch the route settle",
-    "added": "2026-04-01",
-    "group": "mind",
-    "updated": "2026-10-10"
-  },
-  {
     "page": "lenia",
     "title": "LENIA",
     "desc": "点の集まりでできた丸い形がいくつか、後ろに薄い跡を残しながらゆっくり進んでいく。ぶつかると混ざったり消えたりする。押したところに新しい形が1つ置かれ、なぞった跡には点の筋が残る。",
@@ -1016,19 +1002,6 @@
     "added": "2026-10-28"
   },
   {
-    "page": "siteswap",
-    "title": "SITESWAP",
-    "desc": "左右の手が交互に玉を投げ上げ、玉は高さの違う放物線を描いて反対の手や同じ手に落ちる。投げる高さの並びと玉の数はしばらくごとに替わり、通った跡の線が何本も重なって、高さの違う山形が並ぶ。押すと近くの放物線が指のほうへ曲がって水色に光り、次に投げる玉はその高さまで上がる。なぞると曲がった放物線が指についてくる。",
-    "desc_en": "Two hands take turns tossing balls upward, and each ball follows an arc of its own height into the other hand or back into the same one. The sequence of heights and the number of balls change every so often, and the lines left behind pile up into rows of arches of different heights. Press and the nearby arcs bend toward your finger and glow cyan, and the next balls are thrown up to that height. Drag and the bent arcs follow your finger.",
-    "icon": "fa-baseball",
-    "group": "number",
-    "category": "数えるもの",
-    "category_en": "NUMBER",
-    "meta": "投げる高さの並びで描かれる放物線",
-    "meta_en": "Arcs drawn by a sequence of throw heights",
-    "added": "2026-10-29"
-  },
-  {
     "page": "tendril",
     "title": "TENDRIL",
     "desc": "画面の端からつるが伸びてきて、ところどころで葉を開き、細い巻きひげを渦の形に巻いていく。古いつるは薄れて消え、また新しいつるが伸びてくる。押すとそこから水色のつるが何本も伸びて、まわりのつるが指のほうへ寄る。なぞると指の跡に沿ってつるが伸び、葉と巻きひげがついていく。",
@@ -1263,19 +1236,6 @@
     "added": "2026-11-18"
   },
   {
-    "page": "knight",
-    "title": "KNIGHT",
-    "desc": "画面いっぱいの盤の上を点が縦2マス横1マスずつ跳んで、まだ通っていないマスをたどっていく。行き止まりでは跡を消しながら引き返して、跳んだ跡の直線が重なって網目になる。押すとそこのマスから新しい道が速く伸び、なぞると点が指のほうへ跳んでついてくる。",
-    "desc_en": "A dot hops across a board that fills the screen, two squares one way and one the other, visiting only squares it has not been to, backing up and erasing its trail at dead ends, until the straight lines of its hops overlap into a web. Press to start a fresh path that spreads quickly from that square; drag and the dot hops after your finger.",
-    "icon": "fa-chess-knight",
-    "group": "mind",
-    "category": "探すもの",
-    "category_en": "SEARCH",
-    "meta": "空いたマスを跳んでたどる桂馬の道",
-    "meta_en": "A knight's path through unvisited squares",
-    "added": "2026-11-19"
-  },
-  {
     "page": "halo",
     "title": "HALO",
     "desc": "凍った空気に細かな氷の粒が漂ってきらめき、太陽のまわりに大きな光の輪と、左右に明るい点が浮かぶ。押すとそこから水色の氷の粒が舞い上がって輪の上できらめき、なぞると粒が指についてきて、太陽を押さえて動かすと輪もついてくる。",
@@ -1313,19 +1273,6 @@
     "meta": "年ごとの幅が並んだ年輪",
     "meta_en": "A year-by-year sequence of ring widths",
     "added": "2026-11-22"
-  },
-  {
-    "page": "sashiko",
-    "title": "SASHIKO",
-    "desc": "藍の布に白い糸の短い縫い目が縦横に並び、段ごとに縫い目を1目ずらすかどうかで、つながった線が四角や十字の輪を描く。針が1段ずつ縫い直すたびに模様が組み変わり、押すとそこを通る縦と横の段が水色の糸で縫い直され、なぞると指が横切った段が次々に縫い直される。",
-    "desc_en": "Short white stitches run across indigo cloth in rows and columns, and whether each row is shifted by one stitch decides how they join into squares and crosses. A needle re-stitches one row at a time so the pattern keeps changing; press to re-stitch the row and column through your finger in cyan, and drag to re-stitch every row you cross.",
-    "icon": "fa-border-all",
-    "group": "lattice",
-    "category": "格子のもの",
-    "category_en": "LATTICE",
-    "meta": "1段ずつ縫い直される刺し子",
-    "meta_en": "Sashiko stitches re-sewn row by row",
-    "added": "2026-11-23"
   },
   {
     "page": "skein",
@@ -1417,32 +1364,6 @@
     "meta": "曲線に沿って並ぶ石の列",
     "meta_en": "Rows of stones following curves",
     "added": "2026-12-04"
-  },
-  {
-    "page": "tack",
-    "title": "TACK",
-    "desc": "風の吹く海を小さな帆船が何隻も走り、風上にある目印へは向きを左右に切り替えながらジグザグに進んで、通った跡にV字の航跡が重なる。押すとそこに水色のブイが浮かんで近くの船が向かい、なぞるとブイが指についてきて、船が向きを切り替えながら追いかける。",
-    "desc_en": "Small sailboats cross a windy sea, zigzagging back and forth to reach marks that lie upwind, their V-shaped wakes overlapping behind them. Press to drop a cyan buoy that nearby boats head for; drag and the buoy follows your finger while the boats tack after it.",
-    "icon": "fa-sailboat",
-    "group": "mind",
-    "category": "探すもの",
-    "category_en": "SEARCH",
-    "meta": "風上へジグザグに進む帆船",
-    "meta_en": "Sailboats zigzagging upwind",
-    "added": "2026-12-05"
-  },
-  {
-    "page": "riffle",
-    "title": "RIFFLE",
-    "desc": "暗い色から白まで順に重ねたカードの束が、上下2つに分けられて1枚ずつ交互に差し込まれる。くり返すたびに濃淡が細い縞に崩れて、何回目かでぴったり元の並びに戻る。押すとそこのカードが水色になって束が指のところで開き、なぞるとカードが指のほうへ引き出される。",
-    "desc_en": "A deck stacked in order from dark to white is split in two and interleaved one card at a time, its shading breaking into finer stripes with each shuffle until, after a few rounds, it returns exactly to its original order. Press and the cards there turn cyan as the deck opens at your finger; drag and the cards slide out toward it.",
-    "icon": "fa-layer-group",
-    "group": "number",
-    "category": "数えるもの",
-    "category_en": "NUMBER",
-    "meta": "交互に差すと元に戻るカードの束",
-    "meta_en": "A deck that returns to order by riffling",
-    "added": "2026-12-06"
   },
   {
     "page": "stadium",

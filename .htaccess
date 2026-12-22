@@ -267,6 +267,13 @@ Redirect 301 /string.php /rose.php
 Redirect 301 /particlelife.php /flock.php
 # 2026-12-19 STAR TRAIL を足すときに光るもの 11 本目を避けて廃止（左半分が空き、教材の見た目が強い。slit に寄せていたページも caustics へ）
 Redirect 301 /slit.php /caustics.php
+# 2026-12 の見直し: 待っても触っても絵が弱い 6 本を廃止
+Redirect 301 /tack.php /flutter.php
+Redirect 301 /siteswap.php /harmonograph.php
+Redirect 301 /knight.php /maze.php
+Redirect 301 /sashiko.php /weave.php
+Redirect 301 /riffle.php /soroban.php
+Redirect 301 /anneal.php /network.php
 # ---- ここまで ----
 
 # Default charset
