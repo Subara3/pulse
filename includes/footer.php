@@ -48,7 +48,6 @@ $_footCollections = array_slice(array_keys($PULSE_COLLECTIONS), 0, 6);
         <h4>ほかのサイト</h4>
         <ul>
           <li><a href="https://subara3.com/" target="_blank" rel="noopener">栖王ヴァルハラ３丁目</a></li>
-          <li><a href="https://books.subara3.com/" target="_blank" rel="noopener">Kindleセールの本棚</a></li>
           <li><a href="https://steam.subara3.com/" target="_blank" rel="noopener">Steamの本棚</a></li>
           <li><a href="https://snowdebgm.subara3.com/" target="_blank" rel="noopener">SNOWDE BGM</a></li>
         </ul>
