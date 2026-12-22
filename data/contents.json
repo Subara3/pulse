@@ -58,7 +58,7 @@
   {
     "page": "fourier",
     "title": "FOURIER",
-    "desc": "大小の円が円の上で回り、先端の点が花のような図形を描いては次の形へ移っていく。押すと図形がその点へ引き寄せられて輪郭が光り、指で線を描くと円の列がその線をなぞり直す。",
+    "desc": "大小の円が円の上で回り、先端の点が花のような図形を描く。図形は小さくなりながら少しずつ回って何重にも重なり、しばらくすると次の形へ移っていく。押すと図形がその点へ引き寄せられて輪郭が光り、指で線を描くと円の列がその線をなぞり直す。",
     "desc_en": "Circles spin on circles, and the last point traces a flower-like figure that slowly turns into the next one. Draw a line with your finger and the chain of circles traces it back.",
     "icon": "fa-circle-notch",
     "category": "数えるもの",
@@ -128,7 +128,7 @@
   {
     "page": "sandpile",
     "title": "SANDPILE",
-    "desc": "中心に砂粒が1粒ずつ落ち、4粒たまったマスは隣の4マスに1粒ずつ崩れて、高さの境目を線で描いた模様が円く広がり、画面の上下に届くと横へ伸びて画面を埋めていく。押すとそこに砂がまとめて落ちて、まわりに水色の小さな模様の円が広がり、なぞると指の跡に沿って砂が落ちて模様がつながる。",
+    "desc": "中心に砂粒が1粒ずつ落ち、4粒たまったマスは隣の4マスに1粒ずつ崩れる。高さの境目を線で描いた模様が円く広がり、画面の上下に届くと横へ伸びて画面を埋めていく。押すとそこに砂がまとめて落ちて、まわりに水色の小さな模様の円が広がり、なぞると指の跡に沿って砂が落ちて模様がつながる。",
     "desc_en": "Grains fall one by one onto the centre and any square holding four spills a grain to each neighbour, so a round pattern drawn along the boundaries between heights grows outward, then spreads sideways across the screen once it reaches the top and bottom. Press and a heap of sand drops there, opening a small cyan pattern of its own; drag and sand falls along your path, joining the patterns together.",
     "icon": "fa-mountain",
     "category": "格子のもの",
@@ -491,7 +491,7 @@
   {
     "page": "erosion",
     "title": "EROSION",
-    "desc": "島の地形を等高線で描いている。川が少しずつ谷を削り、上流へ枝分かれしながら伸びていく。押したりなぞったりするとそこに雨が降り、その水が通る川筋が海まで水色に光って、水の粒が谷を下っていく。",
+    "desc": "等高線で描いた島を、川が少しずつ谷を削り、上流へ枝分かれしながら伸びていく。押したりなぞったりするとそこに雨が降り、その水が通る川筋が海まで水色に光って、水の粒が谷を下っていく。",
     "desc_en": "An island drawn in contour lines, where rivers slowly carve their valleys and branch further upstream. Trace across it to make rain fall there; the drops run down the valleys to the sea and that river swells.",
     "icon": "fa-cloud-rain",
     "category": "育つもの",
@@ -1122,7 +1122,7 @@
   {
     "page": "cumulus",
     "title": "CUMULUS",
-    "desc": "平らな底の上に丸いふくらみが盛り上がり、その縁にまた小さなふくらみが重なって、積雲が何層もゆっくりわき上がりながら横へ流れていく。ふくらみは少しずつしぼんで消え、別のところからまたわいてくる。押すとそこのふくらみから小さなふくらみが指のほうへ次々に盛り上がって水色に光り、なぞると指の跡に沿って雲がわく。",
+    "desc": "平らな底の上に丸いふくらみが盛り上がる。その縁にまた小さなふくらみが重なって、積雲が何層もゆっくりわき上がりながら横へ流れていく。ふくらみは少しずつしぼんで消え、別のところからまたわいてくる。押すとそこのふくらみから小さなふくらみが指のほうへ次々に盛り上がって水色に光り、なぞると指の跡に沿って雲がわく。",
     "desc_en": "Round bulges swell up from flat bases, smaller bulges pile onto their rims, and layer after layer of cumulus clouds slowly billow upward while drifting sideways. The bulges gradually shrink away and new ones rise somewhere else. Press and small bulges swell out of the cloud toward your finger one after another, glowing cyan; drag and clouds rise along your path.",
     "icon": "fa-cloud",
     "group": "fractal",
@@ -1265,7 +1265,7 @@
   {
     "page": "knight",
     "title": "KNIGHT",
-    "desc": "画面いっぱいの盤の上を点が縦2マス横1マスずつ跳んで、まだ通っていないマスをたどり、行き止まりでは跡を消しながら引き返して、跳んだ跡の直線が重なって網目になる。押すとそこのマスから新しい道が速く伸び、なぞると点が指のほうへ跳んでついてくる。",
+    "desc": "画面いっぱいの盤の上を点が縦2マス横1マスずつ跳んで、まだ通っていないマスをたどっていく。行き止まりでは跡を消しながら引き返して、跳んだ跡の直線が重なって網目になる。押すとそこのマスから新しい道が速く伸び、なぞると点が指のほうへ跳んでついてくる。",
     "desc_en": "A dot hops across a board that fills the screen, two squares one way and one the other, visiting only squares it has not been to, backing up and erasing its trail at dead ends, until the straight lines of its hops overlap into a web. Press to start a fresh path that spreads quickly from that square; drag and the dot hops after your finger.",
     "icon": "fa-chess-knight",
     "group": "mind",
@@ -1304,7 +1304,7 @@
   {
     "page": "treering",
     "title": "TREE RING",
-    "desc": "丸太の断面に年輪が外側へ1本ずつ増え、よく育った年は広く、育たなかった年は狭い縞になって、ときどき枝の節のまわりで年輪がふくらむ。押すとそこに水色の節ができて外側の年輪が盛り上がり、なぞると年輪が指の動いた向きに引きずられる。",
+    "desc": "丸太の断面に年輪が外側へ1本ずつ増えていく。よく育った年は広く、育たなかった年は狭い縞になって、ときどき枝の節のまわりで年輪がふくらむ。押すとそこに水色の節ができて外側の年輪が盛り上がり、なぞると年輪が指の動いた向きに引きずられる。",
     "desc_en": "On the cut end of a log, a new growth ring is added at the edge one year at a time, wide in good years and narrow in poor ones, and the rings bulge around the knots that branches leave. Press and a cyan knot appears there and the rings outside it swell; drag and the rings are pulled the way your finger moves.",
     "icon": "fa-tree",
     "group": "number",
@@ -1343,7 +1343,7 @@
   {
     "page": "skate",
     "title": "SKATE",
-    "desc": "氷のリンクの上をスケーターが何人も滑り、大きな弧や8の字や渦巻きを描いて、刃の跡が細い線になって氷に重なり、ときどき通る整氷車がその跡を帯の形に消していく。押すとそこにスケーターが現れてその場で小さく回り、まわりのスケーターが水色になって指のまわりを回り出し、なぞると押したスケーターが指についてきて水色の刃の跡を残す。",
+    "desc": "氷のリンクの上をスケーターが何人も滑り、大きな弧や8の字や渦巻きを描く。刃の跡が細い線になって氷に重なり、ときどき通る整氷車がその跡を帯の形に消していく。押すとそこにスケーターが現れてその場で小さく回り、まわりのスケーターが水色になって指のまわりを回り出し、なぞると押したスケーターが指についてきて水色の刃の跡を残す。",
     "desc_en": "Skaters glide across an ice rink in wide arcs, figure-eights and spirals, their blade marks piling up as thin lines on the ice until a resurfacer passes and wipes them away in a band. Press and a skater appears there and spins in place while nearby skaters turn cyan and circle your finger; drag and that skater follows, cutting cyan marks along your path.",
     "icon": "fa-person-skating",
     "group": "curve",
@@ -1369,7 +1369,7 @@
   {
     "page": "balloons",
     "title": "BALLOONS",
-    "desc": "地面の杭に糸で結ばれた何十もの風船が浮かんで、風が吹くたびに束ごと傾いてとなりとぶつかり、ときどき糸がほどけた1つが空へ昇って、杭のところで新しい風船がふくらむ。押すといちばん近い風船が指のほうへ引かれて水色に光り、まわりの風船は押しのけられ、なぞると風船が指についてくる。",
+    "desc": "地面の杭に糸で結ばれた何十もの風船が浮かんでいる。風が吹くたびに束ごと傾いてとなりとぶつかり、ときどき糸がほどけた1つが空へ昇って、杭のところで新しい風船がふくらむ。押すといちばん近い風船が指のほうへ引かれて水色に光り、まわりの風船は押しのけられ、なぞると風船が指についてくる。",
     "desc_en": "Dozens of balloons tied by strings to stakes in the ground float overhead, whole bunches tipping and bumping in each gust, and now and then one comes loose and drifts off into the sky while a new one inflates at the stake. Press and the nearest balloon is pulled toward your finger and glows cyan while the others are pushed aside; drag and the balloons follow.",
     "icon": "fa-cloud",
     "group": "force",
@@ -1395,7 +1395,7 @@
   {
     "page": "canopy",
     "title": "CANOPY",
-    "desc": "木の下から見上げると、画面の縁から伸びた幹が2本ずつに何度も分かれて細い枝になって空を覆い、風で揺れながらゆっくり育っては薄れて、別の場所からまた伸びてくる。押すとまわりの枝が指をよけて広がり水色に光り、なぞると枝の分かれ目が指についてきて、離すと揺れながら元に戻る。",
+    "desc": "木の下から見上げると、画面の縁から伸びた幹が2本ずつに何度も分かれて細い枝になって空を覆っている。風で揺れながらゆっくり育っては薄れて、別の場所からまた伸びてくる。押すとまわりの枝が指をよけて広がり水色に光り、なぞると枝の分かれ目が指についてきて、離すと揺れながら元に戻る。",
     "desc_en": "Looking up from under the trees, trunks reach in from the screen edges and split in two again and again into fine twigs that cover the sky, swaying in the wind as trees slowly grow, fade, and return somewhere else. Press and the branches around your finger bend away and glow cyan; drag and the opening follows you, and the branches swing back when you let go.",
     "icon": "fa-tree",
     "group": "fractal",
@@ -1408,7 +1408,7 @@
   {
     "page": "mosaic",
     "title": "MOSAIC",
-    "desc": "小さな四角い石が、いくつかの曲線に沿って何列にも並んで床を埋め、曲線がゆっくり動くと石の列も一緒に曲がり、ところどころで丸い列の模様が並べ直される。押すとまわりの石が水色に光って指を囲む輪の列に並び直し、なぞると指の跡に沿って石の列ができる。",
+    "desc": "小さな四角い石が、いくつかの曲線に沿って何列にも並んで床を埋めている。曲線がゆっくり動くと石の列も一緒に曲がり、ところどころで丸い列の模様が並べ直される。押すとまわりの石が水色に光って指を囲む輪の列に並び直し、なぞると指の跡に沿って石の列ができる。",
     "desc_en": "Small square stones fill the floor in rows that follow a few curves, and as the curves slowly shift the rows bend with them while round patches of rows are laid again here and there. Press and the stones around your finger glow cyan and rearrange into rings around it; drag and a row of stones forms along your path.",
     "icon": "fa-border-all",
     "group": "tile",
@@ -1434,7 +1434,7 @@
   {
     "page": "riffle",
     "title": "RIFFLE",
-    "desc": "暗い色から白まで順に重ねたカードの束が、上下2つに分けられて1枚ずつ交互に差し込まれ、くり返すたびに濃淡が細い縞に崩れて、何回目かでぴったり元の並びに戻る。押すとそこのカードが水色になって束が指のところで開き、なぞるとカードが指のほうへ引き出される。",
+    "desc": "暗い色から白まで順に重ねたカードの束が、上下2つに分けられて1枚ずつ交互に差し込まれる。くり返すたびに濃淡が細い縞に崩れて、何回目かでぴったり元の並びに戻る。押すとそこのカードが水色になって束が指のところで開き、なぞるとカードが指のほうへ引き出される。",
     "desc_en": "A deck stacked in order from dark to white is split in two and interleaved one card at a time, its shading breaking into finer stripes with each shuffle until, after a few rounds, it returns exactly to its original order. Press and the cards there turn cyan as the deck opens at your finger; drag and the cards slide out toward it.",
     "icon": "fa-layer-group",
     "group": "number",
@@ -1460,7 +1460,7 @@
   {
     "page": "topple",
     "title": "TOPPLE",
-    "desc": "格子に並んだドミノが、となりに倒されては次を倒して、倒れた列が曲がりくねった筋になって広がり、しばらくするとまた1枚ずつ起き上がる。押すとまわりのドミノが水色になって起き上がり、指から外へ向かって一斉に倒れ、なぞると指の動いた向きにドミノが倒れていく。",
+    "desc": "格子に並んだドミノが、となりに倒されては次を倒していく。倒れた列が曲がりくねった筋になって広がり、しばらくするとまた1枚ずつ起き上がる。押すとまわりのドミノが水色になって起き上がり、指から外へ向かって一斉に倒れ、なぞると指の動いた向きにドミノが倒れていく。",
     "desc_en": "Dominoes stand on a grid, each one knocked over by its neighbour and knocking over the next, so the fallen rows spread in long curving streaks, then stand back up one by one. Press to set the dominoes around your finger upright in cyan and topple them outward all at once; drag to make them fall in the direction your finger moves.",
     "icon": "fa-grip-vertical",
     "group": "lattice",
@@ -1486,7 +1486,7 @@
   {
     "page": "rake",
     "title": "RAKE",
-    "desc": "白い砂に平行な筋が引かれ、石のまわりでは筋が何重もの輪になってよけていて、熊手がゆっくり往復しながら、通ったあとの筋をまっすぐや波の形に引き直していく。押すとそこに石が置かれて水色の輪ができ、まわりの筋がよけて曲がり、なぞると石が指についてきて筋もいっしょに曲がる。",
+    "desc": "白い砂に平行な筋が引かれ、石のまわりでは筋が何重もの輪になってよけている。熊手がゆっくり往復しながら、通ったあとの筋をまっすぐや波の形に引き直していく。押すとそこに石が置かれて水色の輪ができ、まわりの筋がよけて曲がり、なぞると石が指についてきて筋もいっしょに曲がる。",
     "desc_en": "Parallel lines are raked into white sand and wrap around each stone in rings, while a rake sweeps slowly back and forth, redrawing the lines straight or wavy as it passes. Press to set a stone there with cyan rings and the nearby lines bend away; drag and the stone follows your finger, the lines bending with it.",
     "icon": "fa-water",
     "group": "curve",
@@ -1499,7 +1499,7 @@
   {
     "page": "frond",
     "title": "FROND",
-    "desc": "渦巻きに巻いたシダの芽が何本も伸び、葉の1枚1枚もまた小さく巻いたまま、根元から先へ少しずつほどけて開き、開ききると薄れて同じ場所からまた巻いた芽が出る。押すとまわりの葉が水色になって巻き戻り、なぞると指の跡に沿って葉が巻いて、しばらくするとまたほどける。",
+    "desc": "渦巻きに巻いたシダの芽が何本も伸びる。葉の1枚1枚もまた小さく巻いたまま、根元から先へ少しずつほどけて開き、開ききると薄れて同じ場所からまた巻いた芽が出る。押すとまわりの葉が水色になって巻き戻り、なぞると指の跡に沿って葉が巻いて、しばらくするとまたほどける。",
     "desc_en": "Fern buds rise in tight spirals, each leaf on them a smaller curl of its own, and they slowly unroll from base to tip, fade once fully open, and a new curled bud rises in the same spot. Press and the leaves around your finger turn cyan and roll back up; drag and the leaves curl along your path, then slowly unroll again.",
     "icon": "fa-leaf",
     "group": "fractal",
@@ -1512,7 +1512,7 @@
   {
     "page": "ink",
     "title": "INK",
-    "desc": "水の中にインクのしずくが落ちて輪になって沈み、遅くなった輪は3つか4つの小さな輪に分かれ、それがまた分かれて、枝分かれした房になって薄れていく。押すとそこに水色のしずくが落ちてまわりの輪が押しのけられ、なぞると水が指の向きに流れて輪がついてくる。",
+    "desc": "水の中にインクのしずくが落ちて輪になって沈む。遅くなった輪は3つか4つの小さな輪に分かれ、それがまた分かれて、枝分かれした房になって薄れていく。押すとそこに水色のしずくが落ちてまわりの輪が押しのけられ、なぞると水が指の向きに流れて輪がついてくる。",
     "desc_en": "Drops of ink sink through still water as rings, and each ring slows down and breaks into three or four smaller rings that break up again, until the drop hangs as a branching tassel and fades. Press to drop a cyan bead of ink that pushes nearby rings aside; drag and the water flows with your finger, carrying the rings along.",
     "icon": "fa-droplet",
     "group": "flow",
@@ -1525,7 +1525,7 @@
   {
     "page": "roots",
     "title": "ROOTS",
-    "desc": "地面の草から土の中へ根が枝分かれしながら伸び、湿ったところへ向かって曲がり、吸って乾いたらまた別の湿ったところを探して伸びていく。押すとそこに水がしみこんで水色に光り、近くの根から新しい根がそこへ向かって伸び、なぞると根の先が指についてくる。",
+    "desc": "地面の草から土の中へ根が枝分かれしながら伸びる。湿ったところへ向かって曲がり、吸って乾いたらまた別の湿ったところを探して伸びていく。押すとそこに水がしみこんで水色に光り、近くの根から新しい根がそこへ向かって伸び、なぞると根の先が指についてくる。",
     "desc_en": "Roots grow down into the soil from small plants at the surface, branching and bending toward damp patches, and once they have dried a patch they reach for the next one. Press to soak a spot with cyan water and new roots grow toward it from nearby; drag and the root tips follow your finger.",
     "icon": "fa-seedling",
     "group": "mind",
@@ -1538,7 +1538,7 @@
   {
     "page": "soroban",
     "title": "SOROBAN",
-    "desc": "何段も並んだそろばんの玉がひとりでに上下に滑り、1つずつ数えたり、倍にしたり、前の2つを足したりして、繰り上がるたびに玉の動きが左の桁へ走っていく。押すとその桁に玉が足されて水色に光って繰り上がりが左へ伝わり、なぞると指が通った桁に次々と玉が足される。",
+    "desc": "何段も並んだそろばんの玉がひとりでに上下に滑る。1つずつ数えたり、倍にしたり、前の2つを足したりして、繰り上がるたびに玉の動きが左の桁へ走っていく。押すとその桁に玉が足されて水色に光って繰り上がりが左へ伝わり、なぞると指が通った桁に次々と玉が足される。",
     "desc_en": "Rows of abacus beads slide up and down on their own, counting by one, doubling, or adding the previous two numbers, and each carry sends a ripple of moving beads toward the left. Press a rod and beads are added there, glowing cyan as the carry runs left; drag across the rods and each one you pass gains a bead.",
     "icon": "fa-calculator",
     "group": "number",
@@ -1564,7 +1564,7 @@
   {
     "page": "hinge",
     "title": "HINGE",
-    "desc": "角どうしでつながった四角い板が画面いっぱいに並び、となりと逆向きに回って、板のあいだのひし形の穴が開いたり閉じたりし、開く波や輪が板の上をゆっくり渡っていく。押すとまわりの板が水色になって大きく開き、そこから輪が広がって、なぞると開いた穴が指についてくる。",
+    "desc": "角どうしでつながった四角い板が画面いっぱいに並ぶ。となりと逆向きに回って、板のあいだのひし形の穴が開いたり閉じたりし、開く波や輪が板の上をゆっくり渡っていく。押すとまわりの板が水色になって大きく開き、そこから輪が広がって、なぞると開いた穴が指についてくる。",
     "desc_en": "Square plates joined at their corners fill the screen and turn the opposite way to their neighbours, so diamond-shaped holes between them open and close as slow waves and rings cross the sheet. Press to turn the plates around your finger cyan and open them wide, sending a ring outward; drag and the opened holes follow your finger.",
     "icon": "fa-border-all",
     "group": "lattice",

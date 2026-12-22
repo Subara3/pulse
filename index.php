@@ -10,7 +10,7 @@ $pageName = 'index';
 $workCount = count($works);
 $pageTitle = 'PULSE — 数式で動く絵' . $workCount . '本｜水面・群れ・フラクタル・反応拡散ほか';
 $pageDesc = '雨の水面、鳥の群れ、マンデルブロ集合、反応拡散、ペンローズタイル。'
-    . '数式どおりに動く絵を' . $workCount . '本集めました。クリックやドラッグで動きが変わります。毎日1本ずつ追加しています。';
+    . '数式で動く絵' . $workCount . '本。触ると変わる。';
 $pageCanonical = 'https://pulse.subara3.com/';
 
 /* ---- 日付まわり ------------------------------------------------------- */
@@ -37,7 +37,7 @@ foreach (array_slice($channelPool, 0, 24) as $c) {
     $channels[] = [
         'p' => $c['page'],
         't' => $c['title'],
-        'd' => pulseClip(strip_tags($c['desc']), 64),
+        'd' => pulseClip(pulseLead($c['desc']), 64),
         'g' => $PULSE_COLLECTIONS[$c['group']]['name'] ?? '',
         'mp4' => $mp4,
         'jpg' => pulsePreview($c['page'], 'jpg'),
@@ -206,8 +206,8 @@ require_once __DIR__ . '/includes/nav.php';
     <?php endif; ?>
 
     <div class="stage-intro">
-      <h1>数式で動く絵を<b><?php echo $workCount; ?>本</b>置いています。</h1>
-      <p id="stageHint">クリックやドラッグで動きが変わります。</p>
+      <h1>数式で動く絵、<b><?php echo $workCount; ?>本</b>。</h1>
+      <p id="stageHint">クリックやドラッグで変わる。</p>
       <a class="stage-down" href="#rooms"><?php echo count($rooms); ?>のコレクションを見る <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
     </div>
   </div>
@@ -254,13 +254,13 @@ require_once __DIR__ . '/includes/nav.php';
     <section class="after">
       <div id="feedback">
         <h2>見たいものを教えてください</h2>
-        <p class="after-sub">「こういう現象を見たい」「あのページのここが分かりにくい」、どちらも歓迎です。</p>
+        <p class="after-sub">こういうのが見たい、ここが分かりにくい、どちらでも。</p>
         <form class="fb" id="feedbackForm">
           <textarea id="feedbackMessage" required aria-label="見たいもの・気になったこと"
             placeholder="例：オーロラのような動きが見たい / WAVES の雨をもっと静かにしたい"></textarea>
           <div class="fb-row">
             <button type="submit" class="btn btn--primary" id="feedbackSubmit">送る</button>
-            <span class="fb-note">返信はできませんが、全部読んでいます。</span>
+            <span class="fb-note">返事は出せませんが、目を通しています。</span>
           </div>
           <p class="fb-ok" id="feedbackSuccess">受け取りました。ありがとうございます。</p>
         </form>

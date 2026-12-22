@@ -5,7 +5,7 @@ recordPageView('treering');
 
 $pageName = 'treering';
 $pageTitle = 'TREE RING - PULSE';
-$pageDesc = '丸太の断面に年輪が外側へ1本ずつ増え、よく育った年は広く、育たなかった年は狭い縞になって、ときどき枝の節のまわりで年輪がふくらむ。押すとそこに水色の節ができて外側の年輪が盛り上がり、なぞると年輪が指の動いた向きに引きずられる。';
+$pageDesc = '丸太の断面に年輪が外側へ1本ずつ増えていく。よく育った年は広く、育たなかった年は狭い縞になって、ときどき枝の節のまわりで年輪がふくらむ。押すとそこに水色の節ができて外側の年輪が盛り上がり、なぞると年輪が指の動いた向きに引きずられる。';
 $pageCanonical = 'https://pulse.subara3.com/treering.php';
 $extraStyle = '';
 

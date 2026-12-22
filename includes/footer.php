@@ -19,8 +19,7 @@ $_footCollections = array_slice(array_keys($PULSE_COLLECTIONS), 0, 6);
       <div class="foot-col">
         <a href="index.php" class="wordmark" style="font-size:1.15rem"><span class="dot" aria-hidden="true"></span>PULSE</a>
         <p class="dim" style="margin-top:.9rem;font-size:.8rem;line-height:1.9">
-          数式どおりに動く絵を集めたサイトです。<br>
-          いまは <?php echo $_workCount; ?> 本あります。
+          式どおりに動く絵、<?php echo $_workCount; ?>本。
         </p>
       </div>
 

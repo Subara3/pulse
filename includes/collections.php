@@ -10,76 +10,84 @@ $PULSE_COLLECTIONS = [
     'chaos' => [
         'name' => '予測できないもの',
         'en' => 'CHAOS',
-        'promise' => 'はじめのわずかな違いで、その後の動きがまったく変わります。',
+        'promise' => '最初のズレが尾を引く。',
         'icon' => 'fa-hurricane',
     ],
     'grow' => [
         'name' => '育つもの',
         'en' => 'GROWTH',
-        'promise' => '形を決めて与えなくても、少しずつ形ができていきます。',
+        'promise' => '決めなくても育つ。',
         'icon' => 'fa-seedling',
     ],
     'flow' => [
         'name' => '流れるもの',
         'en' => 'FLOW',
-        'promise' => '水や空気の流れ、波の広がりを描いています。',
+        'promise' => '水や空気、波の広がり。',
         'icon' => 'fa-water',
     ],
     'swarm' => [
         'name' => '群れるもの',
         'en' => 'SWARM',
-        'promise' => '一つひとつは近くの仲間に合わせるだけで、全体がそろって動きます。',
+        'promise' => '近くの相手を見るだけでそろう。',
         'icon' => 'fa-crow',
     ],
     'lattice' => [
         'name' => '格子のもの',
         'en' => 'LATTICE',
-        'promise' => 'マス目ごとの簡単な規則だけで、模様ができていきます。',
+        'promise' => 'マス目の決まりごとから模様が出る。',
         'icon' => 'fa-border-all',
     ],
     'number' => [
         'name' => '数えるもの',
         'en' => 'NUMBER',
-        'promise' => '数の並びを点や線にすると、形が見えてきます。',
+        'promise' => '数の並びを点で打つと形になる。',
         'icon' => 'fa-hashtag',
     ],
     'curve' => [
         'name' => '描くもの',
         'en' => 'CURVE',
-        'promise' => '式をそのまま線にして描いています。',
+        'promise' => '式をそのまま線にする。',
         'icon' => 'fa-bezier-curve',
     ],
     'fractal' => [
         'name' => '繰り返すもの',
         'en' => 'FRACTAL',
-        'promise' => '拡大しても、同じような形がずっと続きます。',
+        'promise' => '寄っても同じ顔が出る。',
         'icon' => 'fa-snowflake',
     ],
     'light' => [
         'name' => '光るもの',
         'en' => 'LIGHT',
-        'promise' => '光が曲がったり重なったりして、明るい縞ができます。',
+        'promise' => '曲がりや重なりで縞ができる。',
         'icon' => 'fa-lightbulb',
     ],
     'force' => [
         'name' => '引き合うもの',
         'en' => 'FORCE',
-        'promise' => '重力や電気の力を、線や動きにして描いています。',
+        'promise' => '重力や電気の引っ張り合い。',
         'icon' => 'fa-magnet',
     ],
     'tile' => [
         'name' => '敷き詰めるもの',
         'en' => 'TILING',
-        'promise' => 'すき間なく平面を埋める並べ方です。',
+        'promise' => 'すき間なく埋める。',
         'icon' => 'fa-shapes',
     ],
     'mind' => [
         'name' => '探すもの',
         'en' => 'SEARCH',
-        'promise' => '迷路や網の中で、道を探していく様子を描いています。',
+        'promise' => '迷路や網をたどる。',
         'icon' => 'fa-compass',
     ],
 ];
+
+/** 説明文の最初の 1 文。一覧やトップでは「何が起きているか」だけを出し、触り方までは書かない */
+function pulseLead(string $desc): string
+{
+    $s = trim(strip_tags($desc));
+    $p = mb_strpos($s, '。');
+    return $p === false ? $s : mb_substr($s, 0, $p + 1);
+}
 
 /** コレクションキー → 表示名 */
 function pulseCollectionName(string $key): string

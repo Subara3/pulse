@@ -5,7 +5,7 @@ recordPageView('fourier');
 
 $pageName = 'fourier';
 $pageTitle = 'FOURIER - PULSE';
-$pageDesc = '大小の円が円の上で回り、先端の点が花のような図形を描いては次の形へ移っていく。押すと図形がその点へ引き寄せられて輪郭が光り、指で線を描くと円の列がその線をなぞり直す。';
+$pageDesc = '大小の円が円の上で回り、先端の点が花のような図形を描く。図形は小さくなりながら少しずつ回って何重にも重なり、しばらくすると次の形へ移っていく。押すと図形がその点へ引き寄せられて輪郭が光り、指で線を描くと円の列がその線をなぞり直す。';
 $pageCanonical = 'https://pulse.subara3.com/fourier.php';
 $extraStyle = '';
 
@@ -101,10 +101,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
   var trail = [], phase = 0, keep = 0.92;
   var LN = P.line, AC = P.accent, ST = P.steel;
   var look = 'arms';
-  var draftA = 1;
+  var draftA = 1, echoT = Math.random() * 30;
   function fitTo(x0, x1, y0, y1) {
     var w = Math.max(0.05, x1 - x0), h = Math.max(0.05, y1 - y0);
-    var tgt = Math.min(H * 0.68 / h, W * 0.84 / w);
+    var tgt = Math.min(H * 0.8 / h, W * 0.86 / w);
     var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
     var k = view.init ? 0.02 : 1;
     view.init = true;
@@ -145,9 +145,21 @@ require_once __DIR__ . '/includes/floating-nav.php';
       if (j === 0) draft.moveTo(w0[0], w0[1]); else draft.lineTo(w0[0], w0[1]);
     }
     fitTo(bx0, bx1, by0, by1);
+    /* 同じ図形を、少しずつ小さく、少しずつ回して重ねる。ねじれはゆっくり行き来する */
+    var tw = 0.16 * Math.sin(echoT * 0.21) + 0.05 * Math.sin(echoT * 0.083 + 1);
+    var EN = 22;
+    for (var g = EN; g >= 1; g--) {
+      var sc = Math.pow(0.905, g);
+      ctx.save();
+      ctx.translate(CX, CY); ctx.rotate(tw * g); ctx.scale(sc, sc); ctx.translate(-CX, -CY);
+      ctx.lineWidth = 1 / sc;
+      ctx.strokeStyle = P.rgba(g % 4 === 0 ? LN : ST, (g % 4 === 0 ? 0.5 : 0.42) * (1 - g / (EN + 8)));
+      ctx.stroke(draft);
+      ctx.restore();
+    }
     if (draftA > 0.02) {
       /* 図形の内側をごく淡く塗り、輪郭の下書きを添える */
-      ctx.fillStyle = P.rgba(LN, 0.13 * draftA);
+      ctx.fillStyle = P.rgba(LN, 0.06 * draftA);
       ctx.fill(draft, 'evenodd');
       ctx.lineWidth = 1;
       ctx.strokeStyle = P.rgba(ST, 0.3 * draftA);
@@ -183,10 +195,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
       }
       x = w1[0]; y = w1[1];
       ctx.lineWidth = 0.6;
-      ctx.strokeStyle = P.rgba(ST, 0.17);
+      ctx.strokeStyle = P.rgba(ST, 0.4);
       ctx.stroke(circ);
       ctx.lineWidth = 0.8;
-      ctx.strokeStyle = P.rgba(LN, 0.26);
+      ctx.strokeStyle = P.rgba(LN, 0.5);
       ctx.stroke(arm);
       tipX = x; tipY = y;
     } else if (L) { var w2 = wp(sx(trail[L - 1][0]), sy(trail[L - 1][1])); tipX = w2[0]; tipY = w2[1]; }
@@ -254,9 +266,17 @@ require_once __DIR__ . '/includes/floating-nav.php';
     var span = 0;
     for (var i = 1; i < pts.length; i++) span += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
     if (pts.length > 8 && span > 80) {
-      /* 閉じていない線は、行って戻る一筆として扱う（端と端を直線で結ばない） */
+      /* 閉じていない線は、行って戻る一筆として扱う */
       var gap = Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]);
-      if (gap > span * 0.2) pts = pts.concat(pts.slice(1, -1).reverse());
+      /* 戻りは横へふくらませる。まっすぐな線でも、葉のような閉じた形になる */
+      if (gap > span * 0.2) {
+        var A0 = pts[0], B0 = pts[pts.length - 1], nx = -(B0[1] - A0[1]) * 0.42, ny = (B0[0] - A0[0]) * 0.42, back = [];
+        for (var j = pts.length - 2; j > 0; j--) {
+          var bl = Math.sin(Math.PI * j / (pts.length - 1));
+          back.push([pts[j][0] + nx * bl, pts[j][1] + ny * bl]);
+        }
+        pts = pts.concat(back);
+      }
       var c = fromStroke(pts);
       startMorph(c[0], c[1], 0.9);
       trail = []; ghostA = 0.6; s = 0;
@@ -304,6 +324,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     var dt = Math.max(0, Math.min(0.05, (now - lastT) / 1000));
     lastT = now;
     s = (s + dt * speed) % 1;
+    echoT += dt;
     pk.a = pkHold ? Math.min(1, pk.a + dt * 7) : pk.a * Math.exp(-dt * 1.5);
     phase += dt * speed;
 
