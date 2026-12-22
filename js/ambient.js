@@ -119,6 +119,8 @@
   function wire(win) {
     var d = win.document, down = null;
     if (window.SFX && !window.SFX.stub) win.SFX = window.SFX;
+    /* 触った場所を音に伝える（音の左右と高さに使う）。作品が音を鳴らすより先に受け取る */
+    if (window.PulseAudio) ['pointerdown', 'pointermove'].forEach(function (k) { win.addEventListener(k, PulseAudio.touch, { passive: true, capture: true }); });
     d.addEventListener('pointerdown', function (e) {
       down = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
       held = true; touchedAt = performance.now();

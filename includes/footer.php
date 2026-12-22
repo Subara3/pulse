@@ -58,7 +58,7 @@ $_footCollections = array_slice(array_keys($PULSE_COLLECTIONS), 0, 6);
 
     <div class="foot-bottom">
       <span>&copy; 2026 PULSE</span>
-      <span>週に 2 本くらい増えます</span>
+      <span>毎日 1 本ずつ増えます</span>
     </div>
   </div>
 </footer>

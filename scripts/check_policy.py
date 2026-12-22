@@ -18,7 +18,6 @@ from __future__ import annotations
 
 import argparse
 import colorsys
-import datetime
 import glob
 import json
 import os
@@ -68,8 +67,8 @@ ALLOW_COLOR_FILE = os.path.join(ROOT, 'scripts', 'palette_allowlist.json')
 
 # CLAUDE.md「題材の決め方」を機械的に守らせる。直近 7 件の重なりは、この日以降に added したエントリが対象
 RULES_SINCE = '2026-10-11'
-# 新作は週（月〜日）に 2 本まで。残りの日は今ある作品を磨く（CLAUDE.md「毎日の更新手順」0）
-MAX_NEW_PER_WEEK, WEEKLY_SINCE = 2, '2026-12-22'
+# 新作は 1 日 1 本まで（CLAUDE.md「毎日の更新手順」0）
+ONE_PER_DAY_SINCE = '2026-12-22'
 DESC_LEN_SINCE = '2026-11-14'  # 説明文の文の数を数え始める日
 POINTER_ID_SINCE = '2026-11-14'  # pointerId の検査を始める日（CodeRabbit が #15〜#19 で5日続けて指摘。未対応だった14ページは #44 で直した）
 # pointerId を「比べている」か。setPointerCapture(e.pointerId) だけでは、別の指の move / up を見分けていない
@@ -194,14 +193,13 @@ def main() -> int:
         if c['group'] in recent:
             errors.append(f'contents.json: {p} の group {c["group"]} は直近7件と被っている（CLAUDE.md「題材の決め方」2）')
 
-    # 新作は週に 2 本まで
-    weeks = {}
+    # 新作は 1 日 1 本まで
+    days = {}
     for c in dated:
-        weeks.setdefault(datetime.date.fromisoformat(c['added']).isocalendar()[:2], []).append(c)
-    for cs in weeks.values():
-        if len(cs) > MAX_NEW_PER_WEEK and cs[-1]['added'] >= WEEKLY_SINCE:
-            errors.append(f'contents.json: {cs[-1]["added"]} の週の新作が {len(cs)} 本ある（上限 {MAX_NEW_PER_WEEK}）。'
-                          '今日は新作をやめて、今ある作品を磨く（CLAUDE.md「毎日の更新手順」0）')
+        days.setdefault(c['added'], []).append(c['page'])
+    for day, added in days.items():
+        if day >= ONE_PER_DAY_SINCE and len(added) > 1:
+            errors.append(f'contents.json: {day} の新作が {len(added)} 本ある（{", ".join(added)}）。1 日 1 本まで（CLAUDE.md「毎日の更新手順」0）')
 
     # 1 コレクション 10 本まで（CLAUDE.md「題材の決め方」5）
     per_group = {}

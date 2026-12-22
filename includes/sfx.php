@@ -10,7 +10,9 @@
  *
  *  - 音階はマイナー・ペンタトニック。どの音が同時に鳴っても濁らない。
  *  - コードは 4 つを約 7 秒ずつ巡回する。鳴る音は必ずその時のコード構成音。
- *  - 発音時刻は 1/16 グリッドにスナップする。連打してもリズムになる。
+ *  - 触った直後の 1 音はすぐ鳴る。続けて鳴る音だけ 1/16 グリッドにそろえ、連打をリズムにする。
+ *  - 音色は TIMBRE の 5 種類。どれもサイン波の倍音の重ね方だけで作る（鈴・木・ガラス・しずく・やわらかい音）。
+ *  - 触った場所が左右と高さになる。触っていないときに鳴る音は、小さく遠くから聞こえる。
  *  - キー（基音）はページ名から決まる。ページごとに響きが違い、再訪しても同じ。
  *  - 常時鳴り続ける低音のドローンは置かない（重低音のうなりが不快だったので 2026-11 に廃止）。
  *    代わりに、遠くで鳴る単音がときどき入る。
@@ -88,43 +90,67 @@ window.PulseAudio = (function () {
   /* マイナー・ペンタトニック */
   var SCALE = [0, 3, 5, 7, 10];
 
-  /* コード進行（基音からの度数 + 構成音）。7.2 秒 = 1 コード。 */
-  var PROG = [
-    { deg: 0,  tones: [0, 3, 7, 10, 14] },   // i7
-    { deg: 8,  tones: [0, 4, 7, 11, 14] },   // VI maj7
-    { deg: 3,  tones: [0, 4, 7, 11, 14] },   // III maj7
-    { deg: 10, tones: [0, 4, 7, 10, 14] }    // VII 7
+  /* コード進行（基音からの度数 + 構成音）。7.2 秒 = 1 コード。進行は 3 通りあり、ページ名で決まる */
+  var m7 = [0, 3, 7, 10, 14], M7 = [0, 4, 7, 11, 14], m7s = [0, 3, 7, 10, 12], d7 = [0, 4, 7, 10, 14];
+  var PROGS = [
+    [[0, m7], [8, M7], [3, M7], [10, d7]],     // i - VI - III - VII
+    [[0, m7], [5, m7], [8, M7], [7, m7s]],     // i - iv - VI - v
+    [[8, M7], [10, d7], [0, m7], [3, M7]]      // VI - VII - i - III
   ];
+  var PROG = PROGS[(H >>> 8) % PROGS.length].map(function (c) { return { deg: c[0], tones: c[1] }; });
   var BAR = 7.2;          // 1 コードの長さ（秒）
   var GRID = 0.15;        // 発音のクオンタイズ幅（1/16 相当）
+
+  /* 音色。[周波数の倍率, 強さ, 長さの倍率] を重ねる。上の倍音ほど早く消えるので、耳に刺さらない */
+  var TIMBRE = {
+    soft:  [[1, 1, 1], [2, 0.10, 0.5]],
+    bell:  [[1, 1, 1], [2, 0.26, 0.7], [3.01, 0.10, 0.4], [5.42, 0.035, 0.16]],
+    wood:  [[1, 1, 1], [3.93, 0.20, 0.22], [9.2, 0.04, 0.08]],
+    glass: [[1, 1, 1], [2.76, 0.22, 0.45], [5.4, 0.06, 0.2]],
+    drop:  [[1, 1, 1], [2, 0.14, 0.4]]
+  };
+
+  /* 最後に触った場所。音の左右と高さに使う */
+  var touch = { x: 0.5, y: 0.5, t: -1e9 };
+  function track(e) {
+    if (e.type === 'pointermove' && e.buttons === 0 && e.pointerType === 'mouse') return;
+    touch.x = e.clientX / (window.innerWidth || 1);
+    touch.y = e.clientY / (window.innerHeight || 1);
+    touch.t = performance.now();
+  }
+  ['pointerdown', 'pointermove'].forEach(function (k) { window.addEventListener(k, track, { passive: true, capture: true }); });
+  function touching() { return performance.now() - touch.t < 450; }
+  /* 上のほうを触ると 1 オクターブ高い */
+  function lift() { return touching() && touch.y < 0.33 ? 1 : 0; }
 
   /* ------------------------------------------------------ オーディオ資源 */
   var ctx = null;
   var master = null, tone = null, dryBus = null, fxSend = null;
-  var delayNode = null, delayFb = null, delayLp = null, convolver = null;
+  var farBus = null, convolver = null;
   var padGain = null, padOscs = [], padGains = [], padLfo = null;
   var built = false, padRunning = false;
 
   var MASTER_VOL = 0.72;   /* 全体音量 */
-  var MAX_VOICES = 20;
+  var MAX_VOICES = 18;
   /* これより低い音は、同じ音名のままオクターブを上げる。低い帯域のうなりを出さない */
   var FLOOR_HZ = 165;
-  var voices = 0;
+  var voices = 0, lastAt = 0;
   var recentSlots = [];   // 同一グリッド・同一音程の重複を潰す
 
   function ready() { return ctx && built && choice === 'on'; }
 
   /* リバーブ用のインパルス応答をその場で作る（外部ファイルを持たない方針） */
   function makeImpulse(seconds, decay) {
-    var rate = ctx.sampleRate;
-    var len = Math.floor(rate * seconds);
+    var rate = ctx.sampleRate, len = Math.floor(rate * seconds), pre = Math.floor(rate * 0.018);
     var buf = ctx.createBuffer(2, len, rate);
-    var l = buf.getChannelData(0), r = buf.getChannelData(1);
-    var inv = 1 / len;
-    for (var i = 0; i < len; i++) {
-      var env = Math.pow(1 - i * inv, decay);
-      l[i] = (Math.random() * 2 - 1) * env;
-      r[i] = (Math.random() * 2 - 1) * env;
+    for (var c = 0; c < 2; c++) {
+      var d = buf.getChannelData(c), lp = 0;
+      for (var i = pre; i < len; i++) {
+        var u = (i - pre) / (len - pre);
+        /* 残響は後ろほど高い音から消える。ざらつきが減って、広い部屋の響きになる */
+        lp += ((Math.random() * 2 - 1) - lp) * (0.5 - 0.42 * Math.sqrt(u));
+        d[i] = lp * Math.pow(1 - u, decay);
+      }
     }
     return buf;
   }
@@ -151,7 +177,7 @@ window.PulseAudio = (function () {
     /* チルに寄せるための全体ローパス */
     tone = ctx.createBiquadFilter();
     tone.type = 'lowpass';
-    tone.frequency.value = 2600;
+    tone.frequency.value = 4800;
     tone.Q.value = 0.6;
     tone.connect(comp);
 
@@ -159,23 +185,18 @@ window.PulseAudio = (function () {
     dryBus.gain.value = 0.9;
     dryBus.connect(tone);
 
-    /* ディレイ（付点8分あたり）。音符の隙間を埋める。 */
+    /* 触っていないときの音が通る道。直接の音を小さくして、響きだけを残す */
+    farBus = ctx.createGain();
+    farBus.gain.value = 0.32;
+    farBus.connect(tone);
+
+    /* ディレイ。左 → 右 → 左 と行き来しながら消えていく */
     fxSend = ctx.createGain();
     fxSend.gain.value = 0.5;
-
-    delayNode = ctx.createDelay(1.5);
-    delayNode.delayTime.value = 0.36;
-    delayFb = ctx.createGain();
-    delayFb.gain.value = 0.34;
-    delayLp = ctx.createBiquadFilter();
-    delayLp.type = 'lowpass';
-    delayLp.frequency.value = 1700;
-
-    fxSend.connect(delayNode);
-    delayNode.connect(delayLp);
-    delayLp.connect(delayFb);
-    delayFb.connect(delayNode);
-    delayLp.connect(tone);
+    var a = echo(0.36, -0.65), b = echo(0.36, 0.65), back = ctx.createGain();
+    back.gain.value = 0.3;
+    fxSend.connect(a.input); a.output.connect(b.input);
+    b.output.connect(back); back.connect(a.input);
 
     /* リバーブ。インパルス応答の生成は数十 ms かかり、そのままだと
        最初のクリックのフレームを落とす（描画ループを持つページに響く）。
@@ -191,12 +212,25 @@ window.PulseAudio = (function () {
     built = true;
   }
 
+  function echo(time, pan) {
+    var d = ctx.createDelay(1.5), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+    d.delayTime.value = time;
+    lp.type = 'lowpass'; lp.frequency.value = 2000;
+    g.gain.value = 0.5;
+    d.connect(lp); lp.connect(g);
+    if (ctx.createStereoPanner) {
+      var p = ctx.createStereoPanner(); p.pan.value = pan;
+      g.connect(p); p.connect(tone);
+    } else g.connect(tone);
+    return { input: d, output: lp };
+  }
+
   function buildReverb() {
     if (!ctx || convolver) return;
     convolver = ctx.createConvolver();
-    convolver.buffer = makeImpulse(2.2, 2.4);
+    convolver.buffer = makeImpulse(3.4, 2.6);
     var revGain = ctx.createGain();
-    revGain.gain.value = 0.55;
+    revGain.gain.value = 0.7;
     fxSend.connect(convolver);
     convolver.connect(revGain);
     revGain.connect(tone);
@@ -238,73 +272,74 @@ window.PulseAudio = (function () {
 
   /* ------------------------------------------------------------------ 発音 */
   /**
-   * サイン波 1 音。opts:
+   * 1 音。サイン波をいくつか重ねて作る。opts:
    *   vol      音量（既定 0.07）
    *   dur      減衰までの秒数（既定 1.3）
    *   attack   立ち上がり秒（既定 0.012）
    *   at       発音時刻のオフセット秒（既定 0）
-   *   shimmer  オクターブ上を薄く重ねる（既定 false）
+   *   voice    音色（TIMBRE の名前。既定 soft。shimmer: true なら bell）
    *   glide    終端の周波数比（例 0.5 で 1 オクターブ下へ）
-   *   quantize false でグリッドにスナップしない
-   *   pan      -1..1
+   *   bend     出だしの周波数比。すぐ本来の高さへ寄る（例 0.6 でしずくの「ぽちゃん」）
+   *   quantize false でグリッドにそろえない
+   *   pan      -1..1（既定は触った場所。触っていなければ、ばらける）
+   *   far      true で遠くから聞こえる（既定は、触っていないとき true）
    */
   function note(semi, opts) {
     if (!ready()) return;
     opts = opts || {};
     if (voices >= MAX_VOICES) return;
 
-    var now = ctx.currentTime;
-    var at = now + (opts.at || 0);
-    if (opts.quantize !== false) at = snap(at) + (opts.at || 0);
-    if (at < now) at = now;
+    var now = ctx.currentTime, off = opts.at || 0, at = now + off;
+    /* 間があいた後の 1 音はすぐ鳴らす。続けて鳴る音だけをグリッドにそろえる */
+    if (opts.quantize !== false && at - lastAt < 0.4) at = snap(at);
     if (!slotFree(at, semi)) return;
+    if (at > lastAt) lastAt = at;
 
+    var near = touching();
+    var far = opts.far == null ? !near : opts.far;
     var dur = opts.dur == null ? 1.3 : opts.dur;
-    var vol = opts.vol == null ? 0.07 : opts.vol;
+    /* 毎回少しだけ強さを変える。機械的な連打に聞こえない */
+    var vol = (opts.vol == null ? 0.07 : opts.vol) * (0.86 + Math.random() * 0.24);
     var atk = opts.attack == null ? 0.012 : opts.attack;
     var f = freqOf(semi);
-    while (f < FLOOR_HZ) f *= 2;
+    while (f * (opts.bend || 1) < FLOOR_HZ) f *= 2;
     if (f > 12000) return;
+    /* 高い音ほど耳につくので、少し弱める */
+    if (f > 700) vol *= Math.pow(700 / f, 0.45);
 
-    var osc = ctx.createOscillator();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(f, at);
-    if (opts.glide) {
-      osc.frequency.exponentialRampToValueAtTime(Math.max(20, f * opts.glide), at + dur * 0.85);
+    var bus = ctx.createGain(), out = bus;
+    var pan = opts.pan != null ? opts.pan : near ? (touch.x * 2 - 1) * 0.75 : (Math.random() * 2 - 1) * 0.6;
+    if (ctx.createStereoPanner) {
+      out = ctx.createStereoPanner();
+      out.pan.value = Math.max(-1, Math.min(1, pan));
+      bus.connect(out);
     }
-
-    var g = ctx.createGain();
-    g.gain.setValueAtTime(0.0001, at);
-    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), at + atk);
-    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
-
-    osc.connect(g);
-
-    var out = g;
-    if (opts.pan != null && ctx.createStereoPanner) {
-      var p = ctx.createStereoPanner();
-      p.pan.value = Math.max(-1, Math.min(1, opts.pan));
-      g.connect(p);
-      out = p;
-    }
-    out.connect(dryBus);
+    out.connect(far ? farBus : dryBus);
     out.connect(fxSend);
 
+    var parts = TIMBRE[opts.voice || (opts.shimmer ? 'bell' : 'soft')] || TIMBRE.soft;
+    if (dur > 1.5) parts = parts.concat([[1.0017, 0.35, 1]]);   /* わずかにずれた音を重ねて、ゆっくり揺らす */
     voices++;
-    osc.start(at);
-    osc.stop(at + dur + 0.06);
-    osc.onended = function () {
-      voices--;
-      try { osc.disconnect(); g.disconnect(); if (out !== g) out.disconnect(); } catch (e) {}
-    };
-
-    /* きらめき（オクターブ上を薄く）。ベル系だけに付ける。 */
-    if (opts.shimmer && voices < MAX_VOICES) {
-      note(semi + 12, {
-        vol: vol * 0.33, dur: dur * 0.8, attack: atk,
-        at: opts.at || 0, quantize: false, pan: opts.pan
-      });
+    var last = null;
+    for (var i = 0; i < parts.length; i++) {
+      var fq = f * parts[i][0], d = Math.max(0.05, dur * parts[i][2]);
+      if (fq > 9000) continue;
+      var osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(fq * (opts.bend || 1), at);
+      if (opts.bend) osc.frequency.exponentialRampToValueAtTime(fq, at + 0.07);
+      if (opts.glide) osc.frequency.exponentialRampToValueAtTime(Math.max(20, fq * opts.glide), at + d * 0.85);
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol * parts[i][1]), at + Math.min(atk, d * 0.5));
+      g.gain.exponentialRampToValueAtTime(0.0001, at + d);
+      osc.connect(g); g.connect(bus);
+      osc.start(at); osc.stop(at + d + 0.06);
+      if (!last) last = osc;
     }
+    last.onended = function () {
+      voices--;
+      try { bus.disconnect(); if (out !== bus) out.disconnect(); } catch (e) {}
+    };
   }
 
   function arp(semis, spacing, opts) {
@@ -314,7 +349,7 @@ window.PulseAudio = (function () {
       var o = {};
       for (var k in opts) if (Object.prototype.hasOwnProperty.call(opts, k)) o[k] = opts[k];
       o.at = (opts.at || 0) + i * sp;
-      o.quantize = (i === 0 && opts.quantize !== false);
+      o.quantize = false;
       note(semis[i], o);
     }
   }
@@ -332,12 +367,25 @@ window.PulseAudio = (function () {
       setTimeout(function () {
         if (ready() && padRunning && document.visibilityState === 'visible') {
           note(chordSemi(2 + Math.floor(Math.random() * 3), 2), {
-            vol: 0.05, dur: 3.4, attack: 0.08, shimmer: true,
+            vol: 0.05, dur: 3.4, attack: 0.08, voice: 'bell', far: true,
             pan: (Math.random() * 2 - 1) * 0.6
           });
         }
         chime();
       }, wait);
+    })();
+
+    /* ときどき、今のコードの和音が 3 つ、息をするようにふくらんで消える。間は必ずあける（鳴りっぱなしにしない）。
+       低いうなりにならないよう、中くらいの高さだけを使う */
+    (function breath() {
+      setTimeout(function () {
+        if (ready() && padRunning && document.visibilityState === 'visible') {
+          for (var i = 0; i < 3; i++) {
+            note(chordSemi(i, 2), { vol: 0.02, dur: 6.5, attack: 2.6 + i * 0.3, far: true, quantize: false, pan: (i - 1) * 0.7 });
+          }
+        }
+        breath();
+      }, 9000 + Math.random() * 9000);
     })();
   }
 
@@ -436,7 +484,10 @@ window.PulseAudio = (function () {
     ready: ready,
     /* 調整・検証用 */
     context: function () { return ctx; },
-    buses: function () { return { master: master, dry: dryBus, fx: fxSend, pad: padGain }; },
+    buses: function () { return { master: master, dry: dryBus, fx: fxSend, far: farBus, pad: padGain }; },
+    lift: lift,
+    /* 別の枠（iframe）の中で起きた操作を伝える。ambient.js が使う */
+    touch: track,
     setVolume: function (v) { if (ctx) master.gain.setTargetAtTime(Math.max(0.0001, v), ctx.currentTime, 0.2); }
   };
 })();
@@ -466,42 +517,42 @@ window.SFX = (function () {
 
     /* 生成。上の方で澄んだ音が 1 つ灯る */
     spawn: function () {
-      PA.note(PA.chordSemi(nextDegree(2), 2), { vol: 0.09, dur: 2.0, attack: 0.008, shimmer: true, pan: (Math.random() * 2 - 1) * 0.5 });
+      PA.note(PA.chordSemi(nextDegree(2), 1 + PA.lift()), { vol: 0.12, dur: 2.2, attack: 0.008, voice: 'bell' });
     },
 
     /* 消滅。5 度から根音へ落ちる */
     pop: function () {
-      PA.note(PA.chordSemi(2, 1), { vol: 0.085, dur: 0.9, glide: 0.66, attack: 0.006 });
+      PA.note(PA.chordSemi(2, 1 + PA.lift()), { vol: 0.1, dur: 0.7, glide: 0.66, attack: 0.005, voice: 'drop' });
     },
 
-    /* 衝突。低い位置で短く鳴る */
+    /* 衝突。木を軽くたたいたように短く鳴る */
     collide: function () {
-      PA.note(PA.chordSemi(0, 0), { vol: 0.095, dur: 0.55, attack: 0.004 });
+      PA.note(PA.chordSemi(nextDegree(2), 1), { vol: 0.1, dur: 0.5, attack: 0.003, voice: 'wood' });
     },
 
-    /* 波紋。高い鈴。ディレイに長く残る */
+    /* 波紋。下から跳ね上がる、しずくの音 */
     ripple: function () {
-      PA.note(PA.chordSemi(nextDegree(3), 2), { vol: 0.085, dur: 2.6, attack: 0.006, shimmer: true, pan: (Math.random() * 2 - 1) * 0.7 });
+      PA.note(PA.chordSemi(nextDegree(3), 1 + PA.lift()), { vol: 0.12, dur: 2.4, attack: 0.005, bend: 0.62, voice: 'drop' });
     },
 
     /* 刻み。音楽の中の点。うるさくしない */
     tick: function () {
-      PA.note(PA.chordSemi(4, 2), { vol: 0.038, dur: 0.42, attack: 0.003 });
+      PA.note(PA.chordSemi(nextDegree(1), 2), { vol: 0.05, dur: 0.5, attack: 0.003, voice: 'glass' });
     },
 
     /* 切替。根音から 5 度へ */
     toggle: function () {
-      PA.arp([PA.chordSemi(0, 1), PA.chordSemi(2, 1)], 0.1, { vol: 0.085, dur: 1.2, attack: 0.008 });
+      PA.arp([PA.chordSemi(0, 1), PA.chordSemi(2, 1)], 0.1, { vol: 0.085, dur: 1.2, attack: 0.005, voice: 'glass' });
     },
 
     /* --- UI 向け --- */
 
     click: function () {
-      PA.note(PA.chordSemi(nextDegree(2), 1), { vol: 0.1, dur: 1.1, attack: 0.006, shimmer: true });
+      PA.note(PA.chordSemi(nextDegree(2), 1), { vol: 0.1, dur: 1.1, attack: 0.005, voice: 'glass' });
     },
 
     move: function () {
-      PA.note(PA.chordSemi(nextDegree(1), 0), { vol: 0.058, dur: 0.9, attack: 0.05 });
+      PA.note(PA.chordSemi(nextDegree(1), 1 + PA.lift()), { vol: 0.06, dur: 1.1, attack: 0.05, voice: 'soft' });
     },
 
     /* 成功。三和音を駆け上がる */
@@ -514,7 +565,7 @@ window.SFX = (function () {
     grow: function () {
       var s = [];
       for (var i = 0; i < 5; i++) s.push(PA.scaleSemi(i + 5, 0));
-      PA.arp(s, 0.09, { vol: 0.075, dur: 1.4, attack: 0.008 });
+      PA.arp(s, 0.09, { vol: 0.075, dur: 1.4, attack: 0.012, voice: 'bell' });
     },
 
     /* 失敗。同じ音階のまま降りる。刺さない */
@@ -593,7 +644,7 @@ window.SFX = (function () {
     if (t - lastTouch < 60) return;
     lastTouch = t;
     noteAt(e.clientX, e.clientY, {
-      vol: 0.09, dur: 1.8, attack: 0.008, shimmer: true,
+      vol: 0.1, dur: 1.8, attack: 0.006, voice: 'bell',
       pan: (e.clientX / (window.innerWidth || 1)) * 1.4 - 0.7
     });
   }, { passive: true });
