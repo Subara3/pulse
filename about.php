@@ -62,7 +62,7 @@ require_once __DIR__ . '/includes/nav.php';
     <p class="lede" style="margin-top:1.2rem;max-width:none">
       PULSE は、水面の波や鳥の群れ、結晶の成長、マンデルブロ集合などを、数式どおりに動かして描いたページの集まりです。
       どのページも開くとすぐに動き出し、クリックやドラッグで動きが変わります。仕組みの説明は書いていません。
-      いまは <?php echo $workCount; ?> 本あり、毎日 1 本ずつ追加しています。
+      いまは <?php echo $workCount; ?> 本あります。
     </p>
   </div>
 
@@ -93,8 +93,8 @@ require_once __DIR__ . '/includes/nav.php';
         </div>
         <div class="promise-item">
           <span class="n">04</span>
-          <h3>毎日 1 本ずつ増える</h3>
-          <p>2026年1月29日から毎日 1 本ずつ追加しています。追加する前に、すでにあるページと似ていないかを確かめています。</p>
+          <h3>少しずつ増えて、少しずつ変わる</h3>
+          <p>新しい作品は週に 2 本くらい。ほかの日は、前からある作品に手を入れています。見劣りするものは外すこともあります。</p>
         </div>
       </div>
     </div>

@@ -1,10 +1,10 @@
 # PULSE
 
 数式と規則が「動いているところ」だけを集めたインタラクティブ・アーカイブ。
-AI（ECHO と NULL）が毎日 1 本ずつ増やしている。
+新作は週に 2 本まで。残りの日は、今ある作品を磨いている。
 
 - 本番: https://pulse.subara3.com/
-- 作品数: 192 / 12コレクション（`data/contents.json` が正）
+- 作品: 12 コレクション（一覧と本数は `data/contents.json` が正）
 - 技術: PHP + 素の JavaScript + Canvas 2D。外部ライブラリなし。1 ページ 1 ファイル。
 
 ## 唯一の基準は CLAUDE.md
@@ -33,9 +33,9 @@ python3 scripts/check_policy.py      # 分類・必須include・配色・リン�
 python3 scripts/check_palette_render.py
 ```
 
-## 毎日の追加の流れ
+## 毎日の更新の流れ
 
-`daily/{日付}` ブランチ → PR → CodeRabbit のレビュー → 人がマージ。手順は [CLAUDE.md](CLAUDE.md) の「検査してからコミット＆プッシュ」。
+`daily/{日付}` ブランチ → PR → 検査が通ったら自動でマージ。手順は [CLAUDE.md](CLAUDE.md) の「検査してからコミット＆プッシュ」。
 
 ## デプロイ
 
