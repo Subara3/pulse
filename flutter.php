@@ -5,7 +5,7 @@ recordPageView('flutter');
 
 $pageName = 'flutter';
 $pageTitle = 'FLUTTER - PULSE';
-$pageDesc = '細長い紙片が何十枚も、左右に揺れたりくるくる回ったりしながら落ちてくる。通った跡には、少し前の向きが細い線で点々と残る。押すとそこから風が吹いて紙片が舞い上がり、同じ向きで放たれた水色の紙片が数枚、すぐにばらばらの道に分かれて落ちていく。なぞると指の向きに紙片が流される。';
+$pageDesc = '四角い紙片が何十枚も、左右に揺れたりくるくる回ったりしながら落ちてくる。通った跡には、少し前の向きが細い線で点々と残る。押すとそこから風が吹いて紙片が舞い上がり、同じ向きで放たれた水色の紙片が数枚、すぐにばらばらの道に分かれて落ちていく。なぞると指の向きに紙片が流される。';
 $pageCanonical = 'https://pulse.subara3.com/flutter.php';
 $extraStyle = '';
 
@@ -30,7 +30,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
   /* 紙片は横から見た細い板。長さの半分を 1、重力を 1 とした単位で解き、TS 倍の速さで画面に出す。
      板の向きに沿った抵抗は小さく、面に当たる抵抗は大きい（滑空する）。
      面を流れに向ける回転力と、回転が生む横向きの力で、揺れ落ちたり回り落ちたりする */
-  var TS = 6, KN = 1.2, KT = 0.08, CR = 0.5, KW = 0.6, SUB = 0.02;
+  var TS = 3.9, KN = 1.2, KT = 0.08, CR = 0.5, KW = 0.6, SUB = 0.02;
   var SNAP = 28, SNAP_DT = 0.11;
   var plates = [], gusts = [];
   var N = 60, BASE = 12;
@@ -42,6 +42,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     p = p || {};
     p.z = rnd(0.45, 1);
     p.L = BASE * p.z * rnd(0.8, 1.2);
+    p.az = rnd(0, 6.283); p.aw = rnd(-0.35, 0.35);
     p.I = rnd(0.25, 1.0);
     p.cp = rnd(0.6, 2.0);
     p.x = rnd(-0.1, 1.1) * W;
@@ -55,11 +56,11 @@ require_once __DIR__ . '/includes/floating-nav.php';
   }
 
   function targetN() {
-    return Math.round(Math.max(24, Math.min(130, W * H / 9000)) * (0.3 + countK * 1.4));
+    return Math.round(Math.max(36, Math.min(130, W * H / 7500)) * (0.3 + countK * 1.4));
   }
 
   function build() {
-    BASE = Math.max(9, Math.min(17, Math.min(W, H) * 0.02));
+    BASE = Math.max(15, Math.min(30, Math.min(W, H) * 0.034));
     N = targetN();
     plates = []; gusts = [];
     for (var i = 0; i < N; i++) {
@@ -113,6 +114,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
       p.th += p.w * h;
       p.x += p.vx * h * p.L; p.y += p.vy * h * p.L;
     }
+    p.az += p.aw * dt;
     p.g = Math.max(0, p.g - dt * (p.extra ? 0.16 : 0.5));
     /* 少し前の向きを一定の間隔で残す（ストロボ写真のように） */
     p.st += dt;
@@ -129,7 +131,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     var L = BASE * rnd(1.0, 1.15);
     for (var i = 0; i < n; i++) {
       var p = makePlate(null, y);
-      p.x = x; p.y = y; p.z = 1; p.L = L; p.I = I; p.cp = cp;
+      p.x = x; p.y = y; p.z = 1; p.L = L; p.I = I; p.az = 0.7; p.aw = 0.2; p.cp = cp;
       p.th = th + (i - 2) * 0.1; p.w = (1.5 + (i - 2) * 0.12) * sg; p.vx = 0; p.vy = -0.5;
       p.g = 1; p.extra = true; p.sn = 0;
       plates.push(p);
@@ -197,12 +199,20 @@ require_once __DIR__ . '/includes/floating-nav.php';
         }
       }
     }
-    /* 紙片そのもの。奥のものほど細く暗い */
+    /* 紙片そのもの。手前から奥へ伸びる幅を足して、面のある四角い紙にする。
+       面がこちらを向くほど明るく、奥のものほど暗い */
+    ctx.lineJoin = 'round';
     for (var n = 0; n < plates.length; n++) {
       var r = plates[n];
-      ctx.strokeStyle = P.rgba(P.mix(LN, AC, r.g), 0.35 + 0.65 * r.z);
-      ctx.lineWidth = 0.8 + 1.6 * r.z;
-      ctx.beginPath(); seg(r.x, r.y, r.th, r.L); ctx.stroke();
+      var ex = Math.cos(r.th) * r.L, ey = Math.sin(r.th) * r.L;
+      var dx = Math.cos(r.az) * r.L * 0.75, dy = (0.35 + 0.25 * Math.sin(r.az)) * r.L;
+      var face = Math.min(1, Math.abs(ex * dy - ey * dx) / (r.L * r.L * 0.7));
+      var col = P.mix(LN, AC, r.g);
+      ctx.beginPath();
+      ctx.moveTo(r.x - ex - dx, r.y - ey - dy); ctx.lineTo(r.x + ex - dx, r.y + ey - dy);
+      ctx.lineTo(r.x + ex + dx, r.y + ey + dy); ctx.lineTo(r.x - ex + dx, r.y - ey + dy); ctx.closePath();
+      ctx.fillStyle = P.rgba(P.mix(P.bg, col, 0.12 + 0.62 * face * r.z), 0.92); ctx.fill();
+      ctx.strokeStyle = P.rgba(col, 0.3 + 0.65 * r.z); ctx.lineWidth = 0.7 + 0.6 * r.z; ctx.stroke();
     }
   }
 

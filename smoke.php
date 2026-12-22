@@ -5,7 +5,7 @@ recordPageView('smoke');
 
 $pageName = 'smoke';
 $pageTitle = 'SMOKE - PULSE';
-$pageDesc = '画面の下に並んだ線香から、細い煙が何本も立ちのぼる。下のほうではまっすぐ上がるが、高くなるとゆらぎ始め、隣り合っていた煙の筋がばらばらに分かれて渦を巻く。押すとそこから水色の煙が出てまわりの煙が押しのけられ、なぞると煙が指の動いた向きに流される。';
+$pageDesc = '画面の下に並んだ線香から、煙が帯になって何本も立ちのぼる。下のほうではまっすぐ上がるが、高くなるとゆらぎ始め、隣り合っていた煙の筋がばらばらに分かれて渦を巻く。押すとそこから水色の煙が出てまわりの煙が押しのけられ、なぞると煙が指の動いた向きに流される。';
 $pageCanonical = 'https://pulse.subara3.com/smoke.php';
 $extraStyle = '';
 
@@ -30,7 +30,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
   /* 煙は「流れ線（streakline）」で描く。線香の先から一定間隔で粒を放ち、
      放った順に粒を結ぶと、それが煙の筋になる。流れ場は上昇流に、高さとともに強くなる
      渦の場（流れ関数の微分なので湧き出しがない）を重ねたもの。 */
-  var CAP = 420, NL = 5;
+  var CAP = 420, NL = 7;
   var lines = [];          /* {x,y,a: Float32Array, s, n, sx, sy, off, acc, emit, accent, on} */
   var sticks = [];
   var waves = [];
@@ -40,26 +40,26 @@ require_once __DIR__ . '/includes/floating-nav.php';
 
   function makeLine(sx, sy, off, accent) {
     return { x: new Float32Array(CAP), y: new Float32Array(CAP), a: new Float32Array(CAP),
-             s: 0, n: 0, sx: sx, sy: sy, off: off, acc: Math.random() * 0.1,
-             emit: accent ? 0.035 : 0.055, accent: accent, on: true };
+             s: 0, n: 0, sx: sx, sy: sy, off: off, acc: 0,
+             emit: accent ? 0.035 : 0.075, accent: accent, on: true };
   }
 
   function build() {
     S = Math.sqrt(W * H);
     U = Math.max(28, Math.min(70, H / 15));
     Y0 = H * (H > W ? 0.9 : 0.86);
-    var n = many ? Math.max(5, Math.min(8, Math.round(W / 170))) : Math.max(3, Math.min(6, Math.round(W / 300)));
+    var n = many ? Math.max(5, Math.min(8, Math.round(W / 170))) : Math.max(3, Math.min(7, Math.round(W / 240)));
     sticks = []; lines = [];
     for (var i = 0; i < n; i++) {
       var x = W * (i + 0.5) / n + (Math.random() - 0.5) * W / n * 0.3;
       var y = Y0 + (Math.random() - 0.5) * H * 0.04;
       sticks.push({ x: x, y: y, ph: Math.random() * 6.28 });
-      for (var k = 0; k < NL; k++) lines.push(makeLine(x, y, (k - (NL - 1) / 2) * 1.8, false));
+      for (var k = 0; k < NL; k++) lines.push(makeLine(x, y, (k - (NL - 1) / 2) * 0.9, false));
     }
     /* 渦の場: 波長の違う 6 本の波。上昇流と同じ速さで上へ運ばれる */
     waves = [];
     for (var j = 0; j < 6; j++) {
-      var lam = S * (0.07 + 0.33 * Math.pow(j / 5, 1.3));
+      var lam = S * (0.12 + 0.3 * Math.pow(j / 5, 1.3));
       var ang = Math.random() * Math.PI;
       var kk = 2 * Math.PI / lam;
       waves.push({ p: Math.cos(ang) * kk, q: Math.sin(ang) * kk, w: (Math.random() - 0.5) * 0.6,
@@ -145,7 +145,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
           var idx = (L.s + L.n) % CAP;
           if (L.n === CAP) L.s = (L.s + 1) % CAP; else L.n++;
           /* ほんのわずかな揺らぎ。これが高いところで別々の道になる */
-          L.x[idx] = L.sx + L.off + (Math.random() - 0.5) * 0.3;
+          L.x[idx] = L.sx + L.off + (Math.random() - 0.5) * 0.12;
           L.y[idx] = L.sy - 2;
           L.a[idx] = 0;
         }
@@ -153,6 +153,8 @@ require_once __DIR__ . '/includes/floating-nav.php';
       for (n = 0; n < L.n; n++) {
         var k = (L.s + n) % CAP;
         vel(L.x[k], L.y[k]);
+        /* 煙は昇りながら横へ広がる */
+        if (L.a[k] < 5) vu += L.off * (L.accent ? 0.7 : 1.7);
         L.x[k] += vu * dt; L.y[k] += vv * dt; L.a[k] += dt;
       }
       while (L.n > 0 && (L.a[L.s] > LIFE || L.y[L.s] < -30)) { L.s = (L.s + 1) % CAP; L.n--; }
@@ -181,28 +183,53 @@ require_once __DIR__ . '/includes/floating-nav.php';
     }
   }
 
+  /* 隣り合う筋のあいだに薄い膜を張る。よじれて重なったところほど明るくなり、煙の厚みに見える */
+  function drawVeil() {
+    for (var l = 0; l + 1 < lines.length; l++) {
+      var A = lines[l], B = lines[l + 1];
+      if (A.accent !== B.accent || Math.abs(A.sx - B.sx) > 1 || Math.abs(A.sy - B.sy) > 1) continue;
+      var n = Math.min(A.n, B.n) - 1, col = A.accent ? P.accent : P.line;
+      while (n > 0) {
+        var m = Math.max(0, n - 10), age = A.a[(A.s + A.n - Math.min(A.n, B.n) + ((n + m) >> 1)) % CAP];
+        var a = (A.accent ? 0.26 : 0.2) * Math.min(1, age * 1.2) * Math.pow(Math.max(0, 1 - age / (LIFE * 0.8)), 1.5), any = false;
+        ctx.beginPath();
+        for (var i = n; i > m; i--) {
+          var a0 = (A.s + A.n - Math.min(A.n, B.n) + i) % CAP, a1 = (a0 + CAP - 1) % CAP;
+          var b0 = (B.s + B.n - Math.min(A.n, B.n) + i) % CAP, b1 = (b0 + CAP - 1) % CAP;
+          var wx = A.x[a0] - B.x[b0], wy = A.y[a0] - B.y[b0], gx = A.x[a0] - A.x[a1], gy = A.y[a0] - A.y[a1];
+          if (wx * wx + wy * wy > 1600 || gx * gx + gy * gy > 500) continue;   /* 裂けたところには張らない */
+          ctx.moveTo(A.x[a0], A.y[a0]); ctx.lineTo(A.x[a1], A.y[a1]); ctx.lineTo(B.x[b1], B.y[b1]); ctx.lineTo(B.x[b0], B.y[b0]);
+          any = true;
+        }
+        if (any && a > 0.004) { ctx.fillStyle = P.rgba(col, a); ctx.fill('nonzero'); }
+        n = m;
+      }
+    }
+  }
+
   function drawLines() {
     ctx.lineWidth = 1;
     ctx.lineJoin = 'round';
     for (var l = 0; l < lines.length; l++) {
       var L = lines[l], col = L.accent ? P.accent : P.line, base = L.accent ? 0.8 : 0.5;
       if (L.n < 2) continue;
-      var n = L.n - 1, k = (L.s + n) % CAP, px = L.x[k], py = L.y[k];
+      var n = L.n - 1, k = (L.s + n) % CAP, px = L.x[k], py = L.y[k], qx = px, qy = py;
       while (n > 0) {
         var m = Math.max(0, n - 6), mid = (L.s + ((n + m) >> 1)) % CAP;
         var age = L.a[mid], h = (Y0 - L.y[mid]) / H;
         var a = base * Math.min(1, age * 2) * Math.pow(Math.max(0, 1 - age / LIFE), 1.3)
               * (1 - 0.35 * Math.max(0, Math.min(1, h))) * Math.min(1, (L.y[mid] + 30) / 90);
-        ctx.beginPath(); ctx.moveTo(px, py);
+        ctx.beginPath(); ctx.moveTo(qx, qy);
         var len = 0;
         for (var i = n - 1; i >= m; i--) {
           k = (L.s + i) % CAP;
           var x = L.x[k], y = L.y[k], dx = x - px, dy = y - py, d2 = dx * dx + dy * dy;
-          if (d2 > 19600) { ctx.moveTo(x, y); len += 140; } else { ctx.lineTo(x, y); len += Math.sqrt(d2); }
+          if (d2 > 19600) { ctx.moveTo(x, y); qx = x; qy = y; len += 140; }
+          else { qx = (px + x) / 2; qy = (py + y) / 2; ctx.quadraticCurveTo(px, py, qx, qy); len += Math.sqrt(d2); }   /* 粒の中点をつないで角を丸める */
           px = x; py = y;
         }
         /* 引き伸ばされて粒の間が空いたところは、薄くほどけていく */
-        var gap = len / Math.max(1, n - m), st = gap < 7 ? 1 : Math.max(0, 1 - (gap - 7) / 40);
+        var gap = len / Math.max(1, n - m), st = gap < 10 ? 1 : Math.max(0, 1 - (gap - 10) / 50);
         a *= L.accent ? 0.15 + 0.85 * st : st * st;
         if (a > 0.01) { ctx.strokeStyle = P.rgba(col, a); ctx.stroke(); }
         n = m;
@@ -280,6 +307,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     P.fill(ctx, W, H);
     P.grid(ctx, W, H, { alpha: 0.7 });
     drawSticks();
+    drawVeil();
     drawLines();
     requestAnimationFrame(frame);
   }

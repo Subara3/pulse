@@ -54,6 +54,22 @@
 /* Canvas ページでは左下にナビのプレート（高さ約 48px）がいるので、その上に出す */
 .pa-prompt.pa-prompt--canvas { left: 1.25rem; bottom: calc(1.25rem + 58px + var(--pulse-ad-h, 0px)); }
 
+/* 文書ページ（トップなど）では細い 1 行にして右下に出す。
+   トップだけは下に説明やボタンがあるので、ヘッダーのすぐ下に出す */
+.pa-prompt:not(.pa-prompt--canvas) {
+  left: auto; right: 1.25rem; top: auto; bottom: calc(1.25rem + var(--pulse-ad-h, 0px));
+  width: auto; max-width: calc(100vw - 2rem);
+  display: flex; align-items: center; gap: 0.9rem;
+  padding: 0.5rem 0.55rem 0.5rem 0.95rem;
+}
+.pa-prompt.pa-prompt--top { top: 5rem; bottom: auto; }
+.pa-prompt[hidden] { display: none !important; }
+.pa-prompt:not(.pa-prompt--canvas) .pa-prompt-head,
+.pa-prompt:not(.pa-prompt--canvas) .pa-lead { display: none; }
+.pa-prompt:not(.pa-prompt--canvas) .pa-title { margin: 0; font-size: 0.8rem; white-space: nowrap; }
+.pa-prompt:not(.pa-prompt--canvas) .pa-actions { margin: 0; gap: 0.35rem; }
+.pa-prompt:not(.pa-prompt--canvas) .pa-btn { flex: none; padding: 0.42rem 0.7rem; white-space: nowrap; }
+
 @keyframes paIn  { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
 @keyframes paOut { from { opacity: 1 } to { opacity: 0; transform: translateY(8px); visibility: hidden } }
 
@@ -185,7 +201,8 @@
 
 @media (max-width: 768px) {
   /* 右端の操作ボタン列（歯車・floating-nav）に被らないよう、右に 4.5rem 空ける */
-  .pa-prompt { left: 1rem; bottom: calc(1rem + var(--pulse-ad-h, 0px)); width: min(330px, calc(100vw - 5.5rem)); }
+  .pa-prompt:not(.pa-prompt--canvas) { right: 1rem; gap: 0.6rem; }
+  .pa-prompt.pa-prompt--top { top: 4.75rem; }
   .pa-prompt.pa-prompt--canvas {
     left: 0.75rem;
     bottom: calc(0.75rem + 56px + var(--pulse-ad-h, 0px));
@@ -212,6 +229,7 @@
     try { sessionStorage.setItem('pulse_audio_prompted', '1'); } catch (e) {}
     var place = function () {
       if (document.getElementById('floatingNav')) prompt.classList.add('pa-prompt--canvas');
+      else if (document.getElementById('stage')) prompt.classList.add('pa-prompt--top');
       prompt.hidden = false;
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place);
