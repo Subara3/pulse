@@ -19,7 +19,7 @@ RewriteRule ^(?:en/)?index\.html$ / [R=301,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^(?:en/)?([a-z0-9_-]+)\.html$ /$1.php [R=301,L]
 # サーバーに残る en/ フォルダでは上の RewriteRule が効かないので、mod_alias でも送る
-RedirectMatch 301 ^/en/index\.html$ /
+RedirectMatch 301 ^/en/(?:index\.(?:html|php))?$ /
 RedirectMatch 301 ^/en/(?!index\.html$)([a-z0-9_-]+)\.html$ /$1.php
 
 
