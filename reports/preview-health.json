@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-22T20:37:52.088959Z",
+  "generatedAt": "2026-12-23T20:20:01.974895Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=stale-only. 2/113 pages need rendering.\nogp hose\nok hose\nogp bloom\nok bloom\n\nDone. success=2, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=stale-only. 2/114 pages need rendering.\nogp waterwheel\nok waterwheel\nogp octopus\nok octopus\n\nDone. success=2, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
       "name": "check_and_fix_preview_flash",
       "ok": true,
       "result": {
-        "checked": 114,
+        "checked": 115,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -2399,6 +2399,40 @@
             }
           },
           {
+            "file": "octopus.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                44.0713,
+                46.1681,
+                48.1877,
+                50.5216,
+                53.1695,
+                55.5648,
+                56.0819,
+                56.8713,
+                57.0717,
+                57.0591
+              ],
+              "end": [
+                49.6674,
+                48.6315,
+                46.9614,
+                45.5207,
+                43.8375,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 57.0717,
+              "end_max": 49.6674,
+              "start_med": 53.1695,
+              "end_med": 43.8375
+            }
+          },
+          {
             "file": "origami.mp4",
             "initial": {
               "ok": true,
@@ -3798,32 +3832,32 @@
               "ok": true,
               "start": [
                 42.0,
-                42.3636,
-                42.9765,
-                43.3486,
-                43.5301,
-                43.9202,
-                44.1812,
-                44.1255,
-                44.1594,
-                44.1216,
-                44.1512
+                45.1652,
+                48.3861,
+                51.8766,
+                54.8518,
+                58.4168,
+                61.4843,
+                61.7561,
+                61.9066,
+                61.7764,
+                61.7084
               ],
               "end": [
-                43.4985,
-                43.3575,
-                43.1562,
-                42.7265,
-                42.4036,
+                54.1739,
+                52.1951,
+                49.6319,
+                47.1374,
+                44.7566,
                 42.0,
                 42.0,
                 42.0,
                 42.0
               ],
-              "start_max": 44.1812,
-              "end_max": 43.4985,
-              "start_med": 43.9202,
-              "end_med": 42.4036
+              "start_max": 61.9066,
+              "end_max": 54.1739,
+              "start_med": 58.4168,
+              "end_med": 44.7566
             }
           },
           {
@@ -3901,8 +3935,8 @@
       "name": "check_preview_dark_static",
       "ok": true,
       "result": {
-        "checked": 114,
-        "flagged_count": 27,
+        "checked": 115,
+        "flagged_count": 26,
         "flagged_pages": [
           "aurora",
           "bubbles",
@@ -3929,8 +3963,7 @@
           "smoke",
           "startrail",
           "survey",
-          "waterfall",
-          "waterwheel"
+          "waterfall"
         ],
         "results": [
           {
@@ -4774,6 +4807,18 @@
             "motion": 8.042
           },
           {
+            "file": "octopus.mp4",
+            "ok": true,
+            "too_dark": false,
+            "too_static": false,
+            "luma": [
+              47.72,
+              46.35,
+              45.12
+            ],
+            "motion": 24.72
+          },
+          {
             "file": "origami.mp4",
             "ok": true,
             "too_dark": false,
@@ -5267,15 +5312,15 @@
           },
           {
             "file": "waterwheel.mp4",
-            "ok": false,
-            "too_dark": true,
+            "ok": true,
+            "too_dark": false,
             "too_static": false,
             "luma": [
-              32.63,
-              32.67,
-              32.69
+              53.17,
+              52.86,
+              53.13
             ],
-            "motion": 4.184
+            "motion": 22.231
           },
           {
             "file": "waves.mp4",
@@ -5308,7 +5353,7 @@
       "name": "auto_fix_preview_loop",
       "ok": true,
       "result": {
-        "checked": 114,
+        "checked": 115,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -6364,6 +6409,21 @@
             }
           },
           {
+            "file": "octopus.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 50.5216,
+              "y2": 42.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
             "file": "origami.mp4",
             "initial": {
               "ok": true,
@@ -6984,7 +7044,7 @@
               "ok": true,
               "duration": 5.4,
               "y0": 42.0,
-              "y1": 43.5301,
+              "y1": 54.8518,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
