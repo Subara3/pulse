@@ -1648,6 +1648,20 @@
     "added": "2026-12-22"
   },
   {
+    "page": "octopus",
+    "title": "OCTOPUS",
+    "name_ja": "タコの腕の動き",
+    "desc": "大きなタコが8本の腕を伸ばして、海底の石を1つずつ探っていく。腕の先は巻いたりほどけたりしながら石の縁をたどり、しばらくすると次の石へ移る。押すと近くの腕が3本、水色に光って指のまわりに集まり、なぞると腕が指についてくる。",
+    "desc_en": "A large octopus stretches out its eight arms and feels its way from stone to stone across the sea floor. The tips curl and uncurl as they follow the edge of a stone, then move on to another. Press and the three nearest arms glow cyan and gather around your finger; drag and the arms follow.",
+    "icon": "fa-hand-sparkles",
+    "group": "mind",
+    "category": "探すもの",
+    "category_en": "SEARCH",
+    "meta": "8本の腕が石を探る",
+    "meta_en": "Eight arms feeling for stones",
+    "added": "2026-12-23"
+  },
+  {
     "page": "about",
     "title": "ABOUT",
     "desc": "PULSEについて。ECHOとNULLの紹介。",
