@@ -811,14 +811,14 @@
     "page": "waterwheel",
     "title": "WATERWHEEL",
     "name_ja": "カオス水車",
-    "desc": "上から水を受ける水車が、右に回ったり左に回ったりを、決まった順番なしにくり返す。押すとそこから水が落ちて下のカップにたまり、水車をなぞるとその向きに水車が回る。",
-    "desc_en": "A water wheel catches water from a spout above and keeps switching between turning left and turning right, with no fixed pattern. Press to pour water onto the cups below your finger, and trace along the wheel to turn it that way.",
+    "desc": "大小3台の水車が上から水を受け、右に回ったり左に回ったりを決まった順番なしにくり返す。カップの底からは水が糸になって漏れ、下の池に落ちて波を立てる。押すとそこから水色の水が落ちて下のカップにたまり、水車をなぞるとその向きに水車が回る。",
+    "desc_en": "Three waterwheels, one large and two small, fill from above and turn one way, then the other, in no fixed order. Water leaks from the cups in long threads and ripples the pool below. Press and cyan water pours from your finger into the cups beneath; drag along a wheel to turn it.",
     "icon": "fa-water",
     "group": "chaos",
     "category": "予測できないもの",
     "category_en": "CHAOS",
-    "meta": "水の重さで回る向きが入れ替わる",
-    "meta_en": "The weight of water flips its turn",
+    "meta": "回る向きが決まらない3台の水車",
+    "meta_en": "Three wheels that never settle on a direction",
     "added": "2026-10-10"
   },
   {
