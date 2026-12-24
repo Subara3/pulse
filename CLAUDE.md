@@ -235,7 +235,7 @@ git push origin daily/{YYYY-MM-DD}
 
 1 日に 1 本だけ、時間をかけて磨く。少し線を濃くするような小さな手直しを何本も並べない。
 
-- **順番**: SURVEY → PERCH → SKATE。磨いたらこの行から消す。
+- **順番**: PERCH → SKATE。磨いたらこの行から消す。
   空になったら `img/previews/` の静止画を並べて見て、いちばん寂しい絵を選ぶ
 - 直近 14 日に磨いた作品は選ばない（`git log --grep '^improve:'` で見る）
 - 効いた直し方: 線を面にする（FLUTTER）、線のあいだに薄い膜を張る（SMOKE）、同じ形を少しずつ変えて何重にも重ねる（FOURIER）、

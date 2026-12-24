@@ -5,7 +5,7 @@ recordPageView('survey');
 
 $pageName = 'survey';
 $pageTitle = 'SURVEY - PULSE';
-$pageDesc = '暗い洞窟の中を小さな探査機が何台か進み、四方へ伸ばした細い光で壁を測って、測った壁を白い線で図面に描き足していく。まだ測っていないところへ向かって進むが、古い線は少しずつ薄れるので、探査は終わらない。押すとそこから輪が広がってまわりの壁が水色に浮かび、近くの探査機が向かってくる。なぞると指のまわりの壁が浮かび、探査機が1台ついてくる。';
+$pageDesc = '暗い洞窟の中を小さな探査機が何台か進み、灯りで照らした壁と岩の重なりが白い線の図面に描き足されていく。まだ測っていないところへ向かって進むが、古い線は少しずつ薄れるので、探査は終わらない。押すとそこから輪が広がってまわりの壁と床が水色に浮かび、近くの探査機が向かってくる。なぞると指のまわりが水色に浮かび、探査機が1台ついてくる。';
 $pageCanonical = 'https://pulse.subara3.com/survey.php';
 $extraStyle = '';
 
@@ -124,61 +124,128 @@ require_once __DIR__ . '/includes/floating-nav.php';
   }
 
   function buildMap(kind) {
-    var cs = Math.max(11, Math.min(24, Math.min(W, H) / 32));
+    var cs = Math.max(13, Math.min(24, Math.min(W, H) / 32));
     var nx = Math.ceil(W / cs) + 2, ny = Math.ceil(H / cs) + 2, N = nx * ny;
     var w = kind === 'rooms' ? genRooms(nx, ny) : genCave(nx, ny);
-    /* 等値線の元になる場。洞窟は少しなまして丸く、部屋は角をそのまま */
-    var F = new Float32Array(N);
-    for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) {
-      var k = j * nx + i;
-      if (kind === 'rooms') { F[k] = w[k]; continue; }
-      var s = (i > 0 ? w[k - 1] : 1) + (i < nx - 1 ? w[k + 1] : 1) + (j > 0 ? w[k - nx] : 1) + (j < ny - 1 ? w[k + nx] : 1);
-      F[k] = 0.6 * w[k] + 0.1 * s;
+    var floor = [], near = new Int32Array(N).fill(-1), q = new Int32Array(N), h = 0, t = 0, k;
+    for (k = 0; k < N; k++) if (!w[k]) floor.push(k);
+    /* 岩の中のマスに、いちばん近い壁のマスを覚えさせる。壁が測られると、その奥の線も一緒に浮かぶ */
+    for (k = 0; k < N; k++) {
+      if (!w[k]) { near[k] = k; continue; }
+      var x0 = k % nx, y0 = (k / nx) | 0;
+      if ((x0 > 0 && !w[k - 1]) || (x0 < nx - 1 && !w[k + 1]) || (y0 > 0 && !w[k - nx]) || (y0 < ny - 1 && !w[k + nx])) { near[k] = k; q[t++] = k; }
     }
-    /* マーチング・スクエア */
-    var sx = [], sy = [], ex = [], ey = [], sq = [];
-    function lerp(va, vb) { return (0.5 - va) / (vb - va); }
-    for (var y = 0; y < ny - 1; y++) for (var x = 0; x < nx - 1; x++) {
-      var a = F[y * nx + x], b = F[y * nx + x + 1], c = F[(y + 1) * nx + x + 1], d = F[(y + 1) * nx + x];
-      var cfg = (a > 0.5 ? 8 : 0) | (b > 0.5 ? 4 : 0) | (c > 0.5 ? 2 : 0) | (d > 0.5 ? 1 : 0);
-      if (cfg === 0 || cfg === 15) continue;
-      var cx = x + 0.5, cy = y + 0.5;
-      var T = [cx + lerp(a, b), cy], R = [cx + 1, cy + lerp(b, c)], B = [cx + lerp(d, c), cy + 1], L = [cx, cy + lerp(a, d)];
-      var segs;
-      switch (cfg) {
-        case 1: case 14: segs = [L, B]; break;
-        case 2: case 13: segs = [B, R]; break;
-        case 3: case 12: segs = [L, R]; break;
-        case 4: case 11: segs = [T, R]; break;
-        case 6: case 9: segs = [T, B]; break;
-        case 7: case 8: segs = [L, T]; break;
-        case 5: segs = (a + b + c + d) / 4 > 0.5 ? [L, B, T, R] : [L, T, B, R]; break;
-        case 10: segs = (a + b + c + d) / 4 > 0.5 ? [L, T, B, R] : [L, B, T, R]; break;
-      }
-      for (var n = 0; n < segs.length; n += 2) {
-        sx.push(segs[n][0]); sy.push(segs[n][1]); ex.push(segs[n + 1][0]); ey.push(segs[n + 1][1]); sq.push(y * nx + x);
-      }
+    while (h < t) {
+      k = q[h++];
+      var x1 = k % nx;
+      if (x1 > 0 && near[k - 1] < 0) { near[k - 1] = near[k]; q[t++] = k - 1; }
+      if (x1 < nx - 1 && near[k + 1] < 0) { near[k + 1] = near[k]; q[t++] = k + 1; }
+      if (k >= nx && near[k - nx] < 0) { near[k - nx] = near[k]; q[t++] = k - nx; }
+      if (k + nx < N && near[k + nx] < 0) { near[k + nx] = near[k]; q[t++] = k + nx; }
     }
-    /* 断面のハッチ: 床から 2 マス以内の壁だけ */
-    var near = new Uint8Array(N), hatch = [], floor = [];
-    for (var k3 = 0; k3 < N; k3++) if (!w[k3]) {
-      floor.push(k3);
-      var fx = k3 % nx, fy = (k3 / nx) | 0;
-      for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) {
-        var xx = fx + dx, yy = fy + dy;
-        if (xx >= 0 && yy >= 0 && xx < nx && yy < ny) near[yy * nx + xx] = 1;
-      }
-    }
-    for (var k4 = 0; k4 < N; k4++) if (w[k4] && near[k4] && F[k4] > 0.5) hatch.push(k4);
+    for (k = 0; k < N; k++) if (near[k] < 0) near[k] = k;
     if (!queue || queue.length < N) { queue = new Int32Array(N); parent = new Int32Array(N); }
-    return {
-      kind: kind, cs: cs, nx: nx, ny: ny, w: w, F: F,
-      ox: (W - nx * cs) / 2, oy: (H - ny * cs) / 2,
-      sx: new Float32Array(sx), sy: new Float32Array(sy), ex: new Float32Array(ex), ey: new Float32Array(ey),
-      sq: new Int32Array(sq), lev: new Uint8Array(sq.length),
-      hatch: new Int32Array(hatch), floor: new Int32Array(floor),
+    var m = {
+      kind: kind, cs: cs, nx: nx, ny: ny, w: w, near: near,
+      ox: (W - nx * cs) / 2, oy: (H - ny * cs) / 2, floor: new Int32Array(floor),
       seen: new Float32Array(N), glow: new Float32Array(N)
     };
+    m.mask = document.createElement('canvas'); m.mask.width = nx; m.mask.height = ny;
+    m.mctx = m.mask.getContext('2d'); m.mimg = new ImageData(nx, ny);
+    paintMap(m);
+    return m;
+  }
+
+  /* 壁からの距離（マス単位）。岩の中が正、床が負。1 マスを SUB 個に割って解く */
+  var SUB = 4;
+  function distances(m) {
+    var nx = m.nx, fx = nx * SUB, fy = m.ny * SUB, n = fx * fy, i, j, k;
+    var A = new Float32Array(n), B = new Float32Array(n), soft = m.kind !== 'rooms';
+    function blur(rad) {
+      for (var pass = 0; pass < 2; pass++) {
+        var st = pass ? fx : 1, len = pass ? fy : fx, cnt = pass ? fx : fy, hop = pass ? 1 : fx;
+        for (var c = 0; c < cnt; c++) for (var u = 0; u < len; u++) {
+          var sum = 0;
+          for (var v = -rad; v <= rad; v++) sum += A[c * hop + Math.max(0, Math.min(len - 1, u + v)) * st];
+          B[c * hop + u * st] = sum / (rad * 2 + 1);
+        }
+        var tmp = A; A = B; B = tmp;
+      }
+    }
+    for (j = 0; j < fy; j++) for (i = 0; i < fx; i++) A[j * fx + i] = m.w[((j / SUB) | 0) * nx + ((i / SUB) | 0)];
+    if (soft) { blur(2); blur(2); }
+    /* 岩と床の両側で、境目からの距離を 2 回のなぞりで広げる */
+    var D = new Float32Array(n), side = new Uint8Array(n);
+    for (k = 0; k < n; k++) side[k] = A[k] > 0.5 ? 1 : 0;
+    for (k = 0; k < n; k++) {
+      var x = k % fx;
+      D[k] = (x > 0 && side[k - 1] !== side[k]) || (x < fx - 1 && side[k + 1] !== side[k]) || (k >= fx && side[k - fx] !== side[k]) || (k + fx < n && side[k + fx] !== side[k]) ? 0.5 : 1e6;
+    }
+    for (j = 0; j < fy; j++) for (i = 0; i < fx; i++) {
+      k = j * fx + i;
+      if (i > 0) D[k] = Math.min(D[k], D[k - 1] + 1);
+      if (j > 0) { D[k] = Math.min(D[k], D[k - fx] + 1); if (i > 0) D[k] = Math.min(D[k], D[k - fx - 1] + 1.414); if (i < fx - 1) D[k] = Math.min(D[k], D[k - fx + 1] + 1.414); }
+    }
+    for (j = fy - 1; j >= 0; j--) for (i = fx - 1; i >= 0; i--) {
+      k = j * fx + i;
+      if (i < fx - 1) D[k] = Math.min(D[k], D[k + 1] + 1);
+      if (j < fy - 1) { D[k] = Math.min(D[k], D[k + fx] + 1); if (i > 0) D[k] = Math.min(D[k], D[k + fx - 1] + 1.414); if (i < fx - 1) D[k] = Math.min(D[k], D[k + fx + 1] + 1.414); }
+    }
+    for (k = 0; k < n; k++) A[k] = (side[k] ? D[k] : -D[k]) / SUB;
+    if (soft) { blur(2); blur(1); }
+    return A;
+  }
+
+  /* 地図の絵は最初に 1 回だけ、白いものと水色のものを描いておく。毎フレームは「測った濃さ」で切り抜くだけ */
+  function paintMap(m) {
+    var fx = m.nx * SUB, fy = m.ny * SUB, D = distances(m), n = fx * fy, k, a, l;
+    var small = document.createElement('canvas'); small.width = fx; small.height = fy;
+    var sc = small.getContext('2d'), im = new ImageData(fx, fy), s = canvas.width / W;
+    var levels = [0], step = 0.42;
+    while (levels.length < 12) { levels.push(levels[levels.length - 1] + step); step *= 1.13; }
+    /* マーチング・スクエア。段ごとに線を 1 本のパスにする */
+    var u = m.cs / SUB, paths = levels.map(function (lv) {
+      var path = new Path2D();
+      function pt(p, q, x0, y0, x1, y1) { var f = (lv - p) / (q - p); return [(x0 + (x1 - x0) * f + 0.5) * u + m.ox, (y0 + (y1 - y0) * f + 0.5) * u + m.oy]; }
+      for (var y = 0; y < fy - 1; y++) for (var x = 0; x < fx - 1; x++) {
+        var o = y * fx + x, A = D[o], B = D[o + 1], C = D[o + fx + 1], E = D[o + fx];
+        var c = (A > lv ? 8 : 0) | (B > lv ? 4 : 0) | (C > lv ? 2 : 0) | (E > lv ? 1 : 0);
+        if (c === 0 || c === 15) continue;
+        var pts = [];
+        if ((A > lv) !== (B > lv)) pts.push(pt(A, B, x, y, x + 1, y));
+        if ((B > lv) !== (C > lv)) pts.push(pt(B, C, x + 1, y, x + 1, y + 1));
+        if ((E > lv) !== (C > lv)) pts.push(pt(E, C, x, y + 1, x + 1, y + 1));
+        if ((A > lv) !== (E > lv)) pts.push(pt(A, E, x, y, x, y + 1));
+        for (var q = 0; q + 1 < pts.length; q += 2) { path.moveTo(pts[q][0], pts[q][1]); path.lineTo(pts[q + 1][0], pts[q + 1][1]); }
+      }
+      return path;
+    });
+    m.art = [P.line, P.accent].map(function (ink, hot) {
+      var c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height;
+      var g = c.getContext('2d'), rockA = P.mix(P.bg, hot ? ink : P.steel, hot ? 0.42 : 0.5), rockB = P.mix(P.deep, P.bg, 0.6);
+      var flA = P.mix(P.deep, P.bg, 0.3), flB = P.mix(P.bg, hot ? ink : P.steel, hot ? 0.3 : 0.26), px = im.data;
+      for (k = 0; k < n; k++) {
+        var d = D[k], col;
+        if (d > 0) { a = Math.max(0, 1 - d / 3.2); col = P.mix(rockB, rockA, a * a); }
+        else col = P.mix(flA, flB, Math.min(1, -d / 1.5));   /* 床は壁ぎわが影になる */
+        px[k * 4] = col[0]; px[k * 4 + 1] = col[1]; px[k * 4 + 2] = col[2]; px[k * 4 + 3] = 255;
+      }
+      sc.putImageData(im, 0, 0);
+      g.setTransform(s, 0, 0, s, 0, 0);
+      g.imageSmoothingQuality = 'low';
+      g.drawImage(small, m.ox, m.oy, m.nx * m.cs, m.ny * m.cs);
+      /* 床の方眼の点 */
+      var dot = Math.max(1.4, m.cs * 0.08);
+      g.fillStyle = P.rgba(hot ? ink : P.steel, 0.55);
+      for (k = 0; k < m.floor.length; k++) g.fillRect(m.ox + (m.floor[k] % m.nx + 0.5) * m.cs - dot / 2, m.oy + (((m.floor[k] / m.nx) | 0) + 0.5) * m.cs - dot / 2, dot, dot);
+      /* 壁の線と、岩の奥へ何重にも重なる線 */
+      for (l = levels.length - 1; l >= 0; l--) {
+        g.strokeStyle = P.rgba(ink, l ? 0.52 * Math.pow(0.8, l - 1) : 1);
+        g.lineWidth = l ? 1 : 2.4;
+        g.stroke(paths[l]);
+      }
+      return c;
+    });
   }
 
   /* ---------------------------------------------------------- 探査機 */
@@ -345,65 +412,34 @@ require_once __DIR__ . '/includes/floating-nav.php';
   }
 
   /* ---------------------------------------------------------- 描く */
-  var LV = 7;
+  var layer = document.createElement('canvas'), lctx = layer.getContext('2d');
+  /* 濃さの表 v を小さな絵にして引き伸ばし、地図の絵をその形に切り抜いて重ねる */
+  function reveal(m, v, art, base, alpha) {
+    var d = m.mimg.data, near = m.near, any = base > 0;
+    for (var k = 0; k < v.length; k++) {
+      var a = v[k], b = v[near[k]];
+      if (b > a) a = b;
+      if (a > 0.01) any = true;
+      a = Math.min(1, a * 1.25);
+      d[k * 4 + 3] = 255 * (base + (1 - base) * a);
+    }
+    if (!any) return;
+    m.mctx.putImageData(m.mimg, 0, 0);
+    if (layer.width !== canvas.width || layer.height !== canvas.height) { layer.width = canvas.width; layer.height = canvas.height; }
+    var s = canvas.width / W;
+    lctx.setTransform(1, 0, 0, 1, 0, 0);
+    lctx.globalCompositeOperation = 'copy';
+    lctx.imageSmoothingQuality = 'low';
+    lctx.drawImage(m.mask, m.ox * s, m.oy * s, m.nx * m.cs * s, m.ny * m.cs * s);
+    lctx.globalCompositeOperation = 'source-in';
+    lctx.drawImage(art, 0, 0);
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(layer, 0, 0, W, H);
+    ctx.globalAlpha = 1;
+  }
   function drawMap(m, mult) {
-    var cs = m.cs, ox = m.ox, oy = m.oy, nx = m.nx, seen = m.seen, glow = m.glow;
-    /* 断面ハッチ */
-    ctx.lineWidth = 1;
-    for (var lv = 1; lv <= 3; lv++) {
-      ctx.strokeStyle = P.rgba(P.steel, 0.09 * lv * mult);
-      ctx.beginPath();
-      for (var n = 0; n < m.hatch.length; n++) {
-        var k = m.hatch[n], s = seen[k];
-        if (Math.min(3, Math.ceil(s * 3 - 0.2)) !== lv) continue;
-        var x = ox + (k % nx + 0.5) * cs, y = oy + (((k / nx) | 0) + 0.5) * cs, hh = cs * 0.36;
-        ctx.moveTo(x - hh, y + hh); ctx.lineTo(x + hh, y - hh);
-      }
-      ctx.stroke();
-    }
-    /* 測った床の点 */
-    var dot = Math.max(1.2, cs * 0.09);
-    for (var lv2 = 1; lv2 <= 4; lv2++) {
-      ctx.fillStyle = P.rgba(P.steel, 0.16 * lv2 * mult);
-      ctx.beginPath();
-      for (var n2 = 0; n2 < m.floor.length; n2++) {
-        var k2 = m.floor[n2];
-        if (glow[k2] > 0.08 || Math.ceil(seen[k2] * 4) !== lv2) continue;
-        ctx.rect(ox + (k2 % nx + 0.5) * cs - dot / 2, oy + (((k2 / nx) | 0) + 0.5) * cs - dot / 2, dot, dot);
-      }
-      ctx.fill();
-    }
-    for (var lv3 = 1; lv3 <= 3; lv3++) {
-      ctx.fillStyle = P.rgba(P.accent, 0.28 * lv3 * mult);
-      ctx.beginPath();
-      for (var n3 = 0; n3 < m.floor.length; n3++) {
-        var k3 = m.floor[n3];
-        if (glow[k3] <= 0.08 || Math.min(3, Math.ceil(glow[k3] * 3)) !== lv3) continue;
-        ctx.rect(ox + (k3 % nx + 0.5) * cs - dot * 0.75, oy + (((k3 / nx) | 0) + 0.5) * cs - dot * 0.75, dot * 1.5, dot * 1.5);
-      }
-      ctx.fill();
-    }
-    /* 壁の輪郭。測った新しさで濃さを分け、触ったところは水色 */
-    var lev = m.lev, sq = m.sq;
-    for (var i = 0; i < sq.length; i++) {
-      var q = sq[i];
-      var s2 = Math.max(seen[q], seen[q + 1], seen[q + nx], seen[q + nx + 1]);
-      var g2 = Math.max(glow[q], glow[q + 1], glow[q + nx], glow[q + nx + 1]);
-      lev[i] = g2 > 0.08 ? 100 + Math.min(3, Math.ceil(g2 * 3)) : Math.min(LV, Math.ceil(s2 * LV));
-    }
-    function stroke(code, style, wdt) {
-      ctx.strokeStyle = style; ctx.lineWidth = wdt;
-      ctx.beginPath();
-      for (var j = 0; j < sq.length; j++) {
-        if (lev[j] !== code) continue;
-        ctx.moveTo(ox + m.sx[j] * cs, oy + m.sy[j] * cs);
-        ctx.lineTo(ox + m.ex[j] * cs, oy + m.ey[j] * cs);
-      }
-      ctx.stroke();
-    }
-    stroke(0, P.rgba(P.steel, 0.16 * mult), 1);
-    for (var l = 1; l <= LV; l++) stroke(l, P.rgba(P.line, (0.1 + 0.85 * Math.pow(l / LV, 1.4)) * mult), 1 + 0.6 * l / LV);
-    for (var g = 1; g <= 3; g++) stroke(100 + g, P.rgba(P.accent, (0.3 + 0.23 * g) * mult), 1.6);
+    reveal(m, m.seen, m.art[0], 0.16, mult);
+    reveal(m, m.glow, m.art[1], 0, mult);
   }
 
   function drawProbes() {
@@ -412,9 +448,9 @@ require_once __DIR__ . '/includes/floating-nav.php';
       var p = probes[n], px = ox + p.x * cs, py = oy + p.y * cs;
       /* 通った道 */
       if (p.trail.length > 4) {
-        ctx.strokeStyle = P.rgba(P.steel, 0.32);
-        ctx.lineWidth = 1;
-        ctx.setLineDash([2, 4]);
+        ctx.strokeStyle = P.rgba(P.line, 0.5);
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([2, 6]);
         ctx.beginPath();
         ctx.moveTo(ox + p.trail[0] * cs, oy + p.trail[1] * cs);
         for (var t = 2; t < p.trail.length; t += 2) ctx.lineTo(ox + p.trail[t] * cs, oy + p.trail[t + 1] * cs);
@@ -423,7 +459,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
         ctx.setLineDash([]);
       }
       /* 見えている範囲 */
-      ctx.fillStyle = P.rgba(P.line, 0.035);
+      var hot = p === leader || p.hold > 0, ink = hot ? P.accent : P.line, far = (5 + range * 10) * cs;
+      var lamp = ctx.createRadialGradient(px, py, 0, px, py, far);
+      lamp.addColorStop(0, P.rgba(ink, 0.42)); lamp.addColorStop(0.35, P.rgba(ink, 0.16)); lamp.addColorStop(1, P.rgba(ink, 0.03));
+      ctx.fillStyle = lamp;
       ctx.beginPath();
       for (var r = 0; r < NRAY; r++) {
         var a = r / NRAY * 6.2832, x = px + Math.cos(a) * p.hits[r] * cs, y = py + Math.sin(a) * p.hits[r] * cs;
@@ -438,19 +477,22 @@ require_once __DIR__ . '/includes/floating-nav.php';
         if (lag < 0) lag += 6.2832;
         if (lag > 1.1) continue;
         var f = 1 - lag / 1.1, hx = px + Math.cos(a2) * p.hits[r2] * cs, hy = py + Math.sin(a2) * p.hits[r2] * cs;
-        ctx.strokeStyle = P.rgba(P.line, 0.22 * f * f);
+        ctx.strokeStyle = P.rgba(P.line, 0.38 * f * f);
         ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(hx, hy); ctx.stroke();
         ctx.fillStyle = P.rgba(P.line, 0.85 * f);
-        ctx.fillRect(hx - 1.2, hy - 1.2, 2.4, 2.4);
+        ctx.fillRect(hx - 1.8, hy - 1.8, 3.6, 3.6);
       }
       /* 本体 */
-      var hot = p === leader || p.hold > 0;
-      ctx.strokeStyle = P.rgba(hot ? P.accent : P.line, 0.9);
-      ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.arc(px, py, 5, 0, 6.2832); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(px + Math.cos(p.dir) * 5, py + Math.sin(p.dir) * 5); ctx.lineTo(px + Math.cos(p.dir) * 10, py + Math.sin(p.dir) * 10); ctx.stroke();
-      ctx.fillStyle = P.rgba(P.line, 0.95);
-      ctx.beginPath(); ctx.arc(px, py, 1.8, 0, 6.2832); ctx.fill();
+      var b = Math.max(7, cs * 0.36), c0 = Math.cos(p.dir), s0 = Math.sin(p.dir);
+      ctx.save();
+      ctx.translate(px, py); ctx.rotate(p.dir);
+      /* 左右の履帯と丸い胴、前を向いた灯り */
+      ctx.fillStyle = P.rgba(P.deep, 0.95); ctx.strokeStyle = P.rgba(ink, 0.95); ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.rect(-b, -b * 1.05, b * 2, b * 0.5); ctx.rect(-b, b * 0.55, b * 2, b * 0.5); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, b * 0.72, 0, 6.2832); ctx.fill(); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = P.rgba(ink, 1);
+      ctx.beginPath(); ctx.arc(px + c0 * b * 0.3, py + s0 * b * 0.3, b * 0.32, 0, 6.2832); ctx.fill();
     }
   }
 
@@ -480,7 +522,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
   ctx = P.fit(canvas, function (w, h) { W = w; H = h; map = null; old = null; probes = []; newMap(); });
 
   /* ---------------------------------------------------------- 操作 */
-  var down = false, last = null, leadT = 0;
+  var down = false, finger = null, last = null, leadT = 0;   /* finger は操作を始めた指 */
   function toGrid(e) { return { x: (e.clientX - map.ox) / map.cs, y: (e.clientY - map.oy) / map.cs, sx: e.clientX, sy: e.clientY }; }
   function closest(g, skip) {
     var best = null, bd = 1e9;
@@ -492,10 +534,11 @@ require_once __DIR__ . '/includes/floating-nav.php';
     return best;
   }
   canvas.addEventListener('pointerdown', function (e) {
-    down = true;
+    if (finger !== null) return;
+    down = true; finger = e.pointerId;
     var g = toGrid(e);
     last = g;
-    revealAround(g.x, g.y, 2.2);
+    revealAround(g.x, g.y, 4);
     pings.push({ x: g.x, y: g.y, r: 0, t: 0, max: 7 + range * 8 });
     leader = closest(g, null);
     var goal = nearestFloor(map, g.x, g.y);
@@ -506,16 +549,17 @@ require_once __DIR__ . '/includes/floating-nav.php';
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', function (e) {
-    if (!down) return;
+    if (!down || e.pointerId !== finger) return;
     var g = toGrid(e), dist = Math.hypot(g.sx - last.sx, g.sy - last.sy);
     if (dist < 6) return;
     var n = Math.ceil(dist / 12);
-    for (var i = 1; i <= n; i++) revealAround(last.x + (g.x - last.x) * i / n, last.y + (g.y - last.y) * i / n, 3.2);
+    for (var i = 1; i <= n; i++) revealAround(last.x + (g.x - last.x) * i / n, last.y + (g.y - last.y) * i / n, 4);
     last = g;
     SFX.play('move', 140);
   });
-  function up() {
-    down = false;
+  function up(e) {
+    if (e.pointerId !== finger) return;
+    down = false; finger = null;
     if (leader) { leader.hold = 3; leader.replan = 3; }
     leader = null;
   }
