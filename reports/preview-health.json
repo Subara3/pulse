@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-23T20:20:01.974895Z",
+  "generatedAt": "2026-12-24T20:17:20.839237Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=stale-only. 2/114 pages need rendering.\nogp waterwheel\nok waterwheel\nogp octopus\nok octopus\n\nDone. success=2, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=stale-only. 2/115 pages need rendering.\nogp survey\nok survey\nogp musicbox\nok musicbox\n\nDone. success=2, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
       "name": "check_and_fix_preview_flash",
       "ok": true,
       "result": {
-        "checked": 115,
+        "checked": 116,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -2365,6 +2365,40 @@
             }
           },
           {
+            "file": "musicbox.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                48.3862,
+                54.9131,
+                60.9352,
+                67.3214,
+                74.1161,
+                80.258,
+                80.5038,
+                80.6378,
+                80.7757,
+                80.6402
+              ],
+              "end": [
+                65.8496,
+                61.5017,
+                56.6317,
+                51.8286,
+                47.2102,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 80.7757,
+              "end_max": 65.8496,
+              "start_med": 74.1161,
+              "end_med": 47.2102
+            }
+          },
+          {
             "file": "network.mp4",
             "initial": {
               "ok": true,
@@ -3526,32 +3560,32 @@
               "ok": true,
               "start": [
                 42.0,
-                42.602,
-                43.3333,
-                44.1082,
-                44.0497,
-                44.8274,
-                45.4528,
-                45.4453,
-                45.4175,
-                45.4172,
-                45.3877
+                45.5401,
+                49.4592,
+                52.9638,
+                56.5918,
+                59.952,
+                63.4167,
+                63.5586,
+                63.7037,
+                63.7863,
+                63.6465
               ],
               "end": [
-                44.2749,
-                43.9492,
-                43.6477,
-                43.1044,
-                42.6446,
+                55.4373,
+                52.5685,
+                50.2614,
+                47.526,
+                44.9656,
                 42.0,
                 42.0,
                 42.0,
                 42.0
               ],
-              "start_max": 45.4528,
-              "end_max": 44.2749,
-              "start_med": 44.8274,
-              "end_med": 42.6446
+              "start_max": 63.7863,
+              "end_max": 55.4373,
+              "start_med": 59.952,
+              "end_med": 44.9656
             }
           },
           {
@@ -3935,8 +3969,8 @@
       "name": "check_preview_dark_static",
       "ok": true,
       "result": {
-        "checked": 115,
-        "flagged_count": 26,
+        "checked": 116,
+        "flagged_count": 25,
         "flagged_pages": [
           "aurora",
           "bubbles",
@@ -3962,7 +3996,6 @@
           "skein",
           "smoke",
           "startrail",
-          "survey",
           "waterfall"
         ],
         "results": [
@@ -4795,6 +4828,18 @@
             "motion": 5.713
           },
           {
+            "file": "musicbox.mp4",
+            "ok": true,
+            "too_dark": false,
+            "too_static": false,
+            "luma": [
+              75.28,
+              75.74,
+              75.72
+            ],
+            "motion": 19.475
+          },
+          {
             "file": "network.mp4",
             "ok": false,
             "too_dark": true,
@@ -5204,15 +5249,15 @@
           },
           {
             "file": "survey.mp4",
-            "ok": false,
-            "too_dark": true,
+            "ok": true,
+            "too_dark": false,
             "too_static": false,
             "luma": [
-              34.14,
-              33.58,
-              33.66
+              55.47,
+              54.99,
+              55.1
             ],
-            "motion": 3.601
+            "motion": 8.508
           },
           {
             "file": "swarmalator.mp4",
@@ -5353,7 +5398,7 @@
       "name": "auto_fix_preview_loop",
       "ok": true,
       "result": {
-        "checked": 115,
+        "checked": 116,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -6394,6 +6439,21 @@
             }
           },
           {
+            "file": "musicbox.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 67.3214,
+              "y2": 42.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
             "file": "network.mp4",
             "initial": {
               "ok": true,
@@ -6909,7 +6969,7 @@
               "ok": true,
               "duration": 5.4,
               "y0": 42.0,
-              "y1": 44.0497,
+              "y1": 56.5918,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
