@@ -1662,6 +1662,20 @@
     "added": "2026-12-23"
   },
   {
+    "page": "musicbox",
+    "title": "MUSIC BOX",
+    "name_ja": "オルゴールの筒と櫛",
+    "desc": "オルゴールの大きな筒が回り、並んだ突起が下の櫛の歯を1本ずつはじいていく。突起の並びは1周ごとに替わり、列ごとに1本ずつ増える並び、斜めの列、弓なりの列が順に出てくる。押すとそこに水色の突起がまとめて立ち、なぞると指の跡に沿って突起が並んで、筒が回るとその形のまま櫛をはじく。",
+    "desc_en": "The large cylinder of a music box turns, and its pins pluck the teeth of the comb below one by one. The pins are arranged differently on every turn: one more pin per column, slanted rows, or curved rows. Press and a cluster of cyan pins rises under your finger; drag and pins line up along your path, then pluck the comb in that same shape as the cylinder turns.",
+    "icon": "fa-music",
+    "group": "number",
+    "category": "数えるもの",
+    "category_en": "NUMBER",
+    "meta": "1周ごとに並びが替わる突起",
+    "meta_en": "Pins rearranged on every turn",
+    "added": "2026-12-24"
+  },
+  {
     "page": "about",
     "title": "ABOUT",
     "desc": "PULSEについて。ECHOとNULLの紹介。",
