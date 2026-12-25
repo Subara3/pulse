@@ -5,7 +5,7 @@ recordPageView('perch');
 
 $pageName = 'perch';
 $pageTitle = 'PERCH - PULSE';
-$pageDesc = '何本も張られた電線に小鳥がとまってとなりと間をあけて並び、ときどき何羽かが続けて飛び立っては、空を回って別の電線に降りる。押すとまわりの鳥が水色になって飛び立ち電線が揺れて、なぞると鳥が指を追って飛び、離した近くの電線に降りる。';
+$pageDesc = '満月の町に電線が何本も渡り、小鳥が間をあけて並んでとまっている。ときどき何羽かが続けて飛び立ち、月の前を回って別の電線に降りる。押すとまわりの鳥が水色になって飛び立って電線が揺れ、なぞると鳥が指を追って飛び、離すと近くの電線に降りる。';
 $pageCanonical = 'https://pulse.subara3.com/perch.php';
 $extraStyle = '';
 
@@ -28,9 +28,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
 
   /* 電線は横に細かく刻んだ 1 次元の弦。電柱の位置で止め、鳥の重みと羽ばたきで揺れる */
   var DX = 6, M = 0, SPAN = 400, X0 = 0, U = 1;
+  var B = 2;               /* 鳥の大きさ。U は動きの広さ */
+  var back = null, clouds = [];
   var wires = [];          /* { y0, sag, u, v, load } */
   var poles = [];          /* x 座標 */
-  var arms = [];           /* 腕木の y */
   var birds = [];
   var groups = [];
   var amt = 0.5, wind = 0.45;
@@ -43,7 +44,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
   function restY(w, x) {
     var t = (x - X0) / SPAN;
     t = t - Math.floor(t);
-    return w.y0 + w.sag * 4 * t * (1 - t);
+    return w.y0 + w.slope * (x - W / 2) + w.sag * 4 * t * (1 - t);
   }
   function wireY(w, x) {
     var f = x / DX, i = Math.floor(f);
@@ -69,16 +70,17 @@ require_once __DIR__ . '/includes/floating-nav.php';
     poles = [];
     for (var p = -1; p < nPole; p++) poles.push(X0 + p * SPAN);
     M = Math.ceil(W / DX) + 2;
-    /* 電線は 3 本ずつの束にして、束を縦に並べる */
-    var nb = Math.max(2, Math.min(4, Math.round(H / 260)));
-    var gap = 24 * U;
-    wires = []; arms = [];
+    B = U * 1.95;
+    /* 電線は 2 本ずつ組にして、画面の上から下まで渡す。右へ行くほど少しすぼまる */
+    var nb = Math.max(3, Math.min(5, Math.round(H / 190)));
+    var pitch = H * 0.74 / nb, gap = pitch * 0.4;
+    wires = [];
     for (var b = 0; b < nb; b++) {
-      var cy = H * (0.17 + 0.7 * (nb === 1 ? 0.5 : b / (nb - 1)));
-      arms.push(cy - gap * 1.6);
-      for (var k = -1; k <= 1; k++) {
+      var cy = H * 0.1 + pitch * b;
+      for (var k = 0; k < 2; k++) {
+        var y0 = cy + k * gap;
         var w = {
-          y0: cy + k * gap - gap * 0.4, sag: SPAN * (0.055 + 0.01 * k + 0.008 * b),
+          y0: y0, slope: (H * 0.5 - y0) * 0.16 / W, sag: SPAN * (0.05 + 0.012 * k + 0.004 * b), thick: k ? 1.1 : 1.7,
           u: new Float32Array(M), v: new Float32Array(M), load: new Float32Array(M), pin: new Uint8Array(M),
           ph: Math.random() * 6.28
         };
@@ -87,6 +89,67 @@ require_once __DIR__ . '/includes/floating-nav.php';
         wires.push(w);
       }
     }
+    scenery();
+  }
+
+  /* 奥の絵: 月と丘と家並み。動かないので 1 枚に描いておく */
+  function scenery() {
+    var dpr = canvas.width / W;
+    back = document.createElement('canvas');
+    back.width = canvas.width; back.height = canvas.height;
+    var c = back.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, P.rgba(P.deep)); g.addColorStop(0.5, P.rgba(P.bg)); g.addColorStop(1, P.rgba(P.mix(P.bg, P.steel, 0.42)));
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    var mr = Math.min(W * 0.3, H * 0.27), mx = W * 0.6, my = H * 0.42, m;
+    m = c.createRadialGradient(mx, my, mr * 0.9, mx, my, mr * 2.1);
+    m.addColorStop(0, P.rgba(P.steel, 0.3)); m.addColorStop(1, P.rgba(P.steel, 0));
+    c.fillStyle = m; c.fillRect(0, 0, W, H);
+    m = c.createLinearGradient(mx - mr, my - mr, mx + mr * 0.6, my + mr);
+    m.addColorStop(0, P.rgba(P.steel, 0.8)); m.addColorStop(1, P.rgba(P.steel, 0.34));
+    c.fillStyle = m; c.beginPath(); c.arc(mx, my, mr, 0, 6.2832); c.fill();
+    c.fillStyle = P.rgba(P.bg, 0.13);
+    [[-0.35, -0.3, 0.26], [0.2, -0.45, 0.16], [0.32, 0.1, 0.3], [-0.2, 0.35, 0.2], [-0.55, 0.12, 0.12], [0.05, -0.05, 0.13]].forEach(function (q) {
+      c.beginPath(); c.arc(mx + q[0] * mr, my + q[1] * mr, q[2] * mr, 0, 6.2832); c.fill();
+    });
+    /* 丘 */
+    var p0 = Math.random() * 6;
+    c.beginPath(); c.moveTo(0, H);
+    for (var x = 0; x <= W + 8; x += 8) c.lineTo(x, H * 0.84 - H * 0.045 * Math.sin(x / (190 * U) + p0) - H * 0.015 * Math.sin(x / (61 * U)));
+    c.lineTo(W, H); c.fillStyle = P.rgba(P.mix(P.bg, P.steel, 0.2)); c.fill();
+    c.strokeStyle = P.rgba(P.steel, 0.5); c.lineWidth = 1; c.stroke();
+    /* 家並み 2 列 */
+    for (var row = 0; row < 2; row++) {
+      var hx = -rnd(10, 60) * U, base = H * (row ? 0.955 : 0.9);
+      while (hx < W + 20) {
+        var bw = rnd(70, 135) * U * (row ? 1.15 : 0.8), top = base - rnd(0, 16) * U, rf = bw * rnd(0.2, 0.32), eave = 6 * U;
+        c.fillStyle = P.rgba(row ? P.deep : P.mix(P.deep, P.bg, 0.8));
+        c.strokeStyle = P.rgba(P.steel, row ? 0.8 : 0.5); c.lineWidth = 1.2;
+        var flat = Math.random() < 0.3;
+        c.beginPath();
+        c.moveTo(hx + eave, H + 2); c.lineTo(hx + eave, top);
+        if (flat) { c.lineTo(hx + eave, top - rf); c.lineTo(hx + bw - eave, top - rf); }
+        else { c.lineTo(hx, top); c.lineTo(hx + bw * 0.5, top - rf); c.lineTo(hx + bw, top); }
+        c.lineTo(hx + bw - eave, top); c.lineTo(hx + bw - eave, H + 2);
+        c.fill(); c.stroke();
+        if (Math.random() < 0.45) {      /* 屋根の上のアンテナ */
+          var ax = hx + bw * 0.5, ay = top - rf;
+          c.beginPath(); c.moveTo(ax, ay); c.lineTo(ax, ay - 26 * U);
+          for (var a = 0; a < 4; a++) { c.moveTo(ax - (10 - a * 1.6) * U, ay - (26 - a * 4) * U); c.lineTo(ax + (10 - a * 1.6) * U, ay - (26 - a * 4) * U); }
+          c.stroke();
+        }
+        for (var n = 0; n < 2; n++) {
+          if (Math.random() < 0.35) continue;
+          var ww = 11 * U, wx = hx + bw * (0.3 + 0.4 * n) - ww / 2, wy = top + 9 * U;
+          c.fillStyle = P.rgba(P.line, Math.random() < 0.5 ? 0.55 : 0.14); c.fillRect(wx, wy, ww, ww * 1.1);
+          c.beginPath(); c.moveTo(wx + ww / 2, wy); c.lineTo(wx + ww / 2, wy + ww * 1.1);
+          c.strokeStyle = P.rgba(P.deep, 0.9); c.stroke();
+        }
+        hx += bw + rnd(-4, 14) * U;
+      }
+    }
+    clouds = [];
+    for (var z = 0; z < 7; z++) clouds.push({ x: Math.random(), y: H * rnd(0.1, 0.72), w: rnd(190, 420) * U, h: rnd(9, 20) * U, v: rnd(5, 13) * U });
   }
 
   /* ---------------------------------------------------------- 鳥 */
@@ -100,7 +163,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
   }
   function targetCount() {
     var area = Math.max(0.45, Math.min(1.4, W * H / (1280 * 800)));
-    return Math.round((40 + amt * 280) * area);
+    return Math.round(Math.min((30 + amt * 170) * area, wires.length * W / (30 * B)));   /* 電線に無理なく並ぶ数まで */
   }
 
   /* 空いている場所を探す。近くの鳥と、そこへ降りる途中の鳥の両方から離れたところ */
@@ -117,7 +180,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
         else if (b.st === 'land' && b.tw === wi) md = Math.min(md, Math.abs(b.tx - x));
       }
       for (var q = 0; q < poles.length; q++) md = Math.min(md, Math.abs(poles[q] - x) + 4);
-      var sc = Math.min(md, 26 * U);
+      var sc = Math.min(md, 26 * B);
       if (nearY != null) sc -= Math.abs(wires[wi].y0 - nearY) * 0.02;
       if (sc > bs) { bs = sc; best = { w: wi, x: x }; }
     }
@@ -191,16 +254,16 @@ require_once __DIR__ . '/includes/floating-nav.php';
       L.sort(function (a, b) { return a.gx - b.gx; });
       for (var k = 1; k < L.length; k++) {
         var a = L[k - 1], c = L[k];
-        var need = (a.gap + c.gap) * 0.5 * U, d = c.gx - a.gx;
+        var need = (a.gap + c.gap) * 0.5 * B, d = c.gx - a.gx;
         if (d < need) { var m = (need - d) * rate; a.gx -= m; c.gx += m; }
       }
       /* 端に押し出された鳥は、端から順に並べ直す（重なって団子にならないように） */
       for (var q = 0; q < L.length; q++) {
-        var mn = q ? L[q - 1].gx + L[q].gap * 0.8 * U : 8;
+        var mn = q ? L[q - 1].gx + L[q].gap * 0.8 * B : 8;
         if (L[q].gx < mn) L[q].gx = mn;
       }
       for (var r = L.length - 1; r >= 0; r--) {
-        var mx = r < L.length - 1 ? L[r + 1].gx - L[r].gap * 0.8 * U : W - 8;
+        var mx = r < L.length - 1 ? L[r + 1].gx - L[r].gap * 0.8 * B : W - 8;
         if (L[r].gx > mx) L[r].gx = mx;
       }
       for (var z = 0; z < L.length; z++) {
@@ -220,7 +283,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     }
     for (var j = 0; j < birds.length; j++) {
       var b = birds[j];
-      if (b.st === 'perch') wires[b.w].load[idx(b.x)] += 26;
+      if (b.st === 'perch') wires[b.w].load[idx(b.x)] += 44;
     }
     var gust = (0.3 + wind * 1.6);
     for (var s = 0; s < n; s++) {
@@ -231,7 +294,10 @@ require_once __DIR__ . '/includes/floating-nav.php';
           if (pin[i]) { u[i] = 0; v[i] = 0; continue; }
           v[i] += (K * (u[i - 1] + u[i + 1] - 2 * u[i]) + ld[i] + force - damp * v[i]) * h;
         }
-        for (var k = 1; k < M - 1; k++) u[k] += v[k] * h;
+        for (var k = 1; k < M - 1; k++) {
+          u[k] += v[k] * h;
+          if (u[k] > 30 * U) { u[k] = 30 * U; v[k] = 0; } else if (u[k] < -30 * U) { u[k] = -30 * U; v[k] = 0; }
+        }
       }
     }
   }
@@ -326,9 +392,9 @@ require_once __DIR__ . '/includes/floating-nav.php';
           var o = flying[q];
           if (o === b) continue;
           var ex = b.x - o.x, ey = b.y - o.y;
-          if (ex > 16 * U || ex < -16 * U || ey > 16 * U || ey < -16 * U) continue;
+          if (ex > 17 * B || ex < -17 * B || ey > 17 * B || ey < -17 * B) continue;
           var e2 = ex * ex + ey * ey + 1;
-          ax += ex / e2 * 2200; ay += ey / e2 * 2200;
+          ax += ex / e2 * 5200; ay += ey / e2 * 5200;
         }
         /* 画面の上と左右から出すぎない */
         if (b.st === 'fly') {
@@ -355,7 +421,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     idleFly = nFly ? 0 : idleFly + dt;
     nextFlock -= dt * (0.6 + wind * 1.2);
     if ((nextFlock < 0 || idleFly > 3) && perched.length > 8 && nFly < birds.length * 0.45) {
-      nextFlock = rnd(5, 9); idleFly = 0;
+      nextFlock = rnd(3.5, 6.5); idleFly = 0;
       var s = perched[(Math.random() * perched.length) | 0];
       var w0 = wires[s.w], sy = w0.y0, reach = rnd(90, 230) * U;
       var g = makeGroup(s.x, Math.max(H * 0.2, sy - 120 * U), rnd(4, 8));
@@ -372,7 +438,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     }
     nextHop -= dt * (0.6 + wind);
     if (nextHop < 0 && perched.length) {
-      nextHop = rnd(0.8, 1.8);
+      nextHop = rnd(0.4, 1.1);
       var h = perched[(Math.random() * perched.length) | 0];
       var spot = freeSpot(h.x, wires[h.w].y0, 160 * U, wiresNear(wires[h.w].y0, 4));
       if (spot && (spot.w !== h.w || Math.abs(spot.x - h.x) > 30 * U)) {
@@ -406,78 +472,125 @@ require_once __DIR__ . '/includes/floating-nav.php';
 
   /* ---------------------------------------------------------- 描く */
   function draw() {
-    P.fill(ctx, W, H, 1);
-    P.grid(ctx, W, H, { step: 32, major: 4, alpha: 0.7 });
-    /* 電柱と腕木 */
-    ctx.strokeStyle = P.rgba(P.steel, 0.55);
-    ctx.lineWidth = 2 * U;
-    ctx.beginPath();
-    for (var p = 0; p < poles.length; p++) {
-      var x = poles[p];
-      if (x < -20 || x > W + 20) continue;
-      ctx.moveTo(x, arms[0] - 30 * U); ctx.lineTo(x, H);
-      for (var a = 0; a < arms.length; a++) { ctx.moveTo(x - 30 * U, arms[a] + 8 * U); ctx.lineTo(x + 30 * U, arms[a] + 8 * U); }
-    }
-    ctx.stroke();
-    /* 電線 */
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = P.rgba(P.line, 0.62);
-    ctx.beginPath();
-    for (var wi = 0; wi < wires.length; wi++) {
-      var w = wires[wi];
-      for (var i = 0; i < M; i++) {
-        var xx = i * DX, yy = restY(w, xx) + w.u[i];
-        if (i) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy);
+    ctx.drawImage(back, 0, 0, W, H);
+    /* 薄い雲が横へ流れる */
+    for (var c = 0; c < clouds.length; c++) {
+      var cl = clouds[c], cx = ((cl.x * (W + cl.w * 2) + time * cl.v * (0.4 + wind)) % (W + cl.w * 2)) - cl.w;
+      for (var z = 0; z < 4; z++) {
+        ctx.fillStyle = P.rgba(P.mix(P.bg, P.steel, 0.55), 0.17);
+        ctx.beginPath();
+        ctx.ellipse(cx + (z - 1.5) * cl.w * 0.17, cl.y + ((z * 7) % 3 - 1) * cl.h * 0.55, cl.w * (0.5 - z * 0.07), cl.h * (0.7 + (z % 2) * 0.35), 0, 0, 6.2832);
+        ctx.fill();
       }
     }
-    ctx.stroke();
-    /* 碍子 */
-    ctx.fillStyle = P.rgba(P.steel, 0.9);
-    for (var q = 0; q < poles.length; q++) {
-      if (poles[q] < -20 || poles[q] > W + 20) continue;
-      for (var k = 0; k < wires.length; k++) ctx.fillRect(poles[q] - 1.5 * U, wires[k].y0 - 3 * U, 3 * U, 4 * U);
+    drawPoles();
+    /* 電線。暗い影を敷いてから白い線を重ね、奥の絵から浮かせる */
+    for (var pass = 0; pass < 2; pass++) {
+      for (var wi = 0; wi < wires.length; wi++) {
+        var w = wires[wi];
+        ctx.strokeStyle = pass ? P.rgba(P.line, 0.82) : P.rgba(P.deep, 0.55);
+        ctx.lineWidth = w.thick * U + (pass ? 0 : 2.4 * U);
+        ctx.beginPath();
+        for (var i = 0; i < M; i++) {
+          var xx = i * DX, yy = restY(w, xx) + w.u[i];
+          if (i) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy);
+        }
+        ctx.stroke();
+      }
     }
-    for (var j = 0; j < birds.length; j++) {
-      var b = birds[j];
-      ctx.fillStyle = ctx.strokeStyle = P.rgba(b.glow > 0.01 ? P.mix(P.line, P.accent, Math.min(1, b.glow * 1.2)) : P.line, 0.93);
-      if (b.st === 'perch') drawPerched(b); else drawFlying(b);
+    for (var n = 0; n < birds.length; n++) if (birds[n].st === 'perch') drawPerched(birds[n]);
+    for (var j = 0; j < birds.length; j++) if (birds[j].st !== 'perch') drawFlying(birds[j]);
+  }
+
+  function drawPoles() {
+    for (var p = 0; p < poles.length; p++) {
+      var x = poles[p];
+      if (x < -90 * U || x > W + 90 * U) continue;
+      var top = restY(wires[0], x) - 26 * U, hw = 5.5 * U;
+      ctx.fillStyle = P.rgba(P.mix(P.deep, P.steel, 0.42));
+      ctx.fillRect(x - hw, top, hw * 2, H - top);
+      ctx.fillStyle = P.rgba(P.line, 0.32); ctx.fillRect(x - hw, top, hw * 0.55, H - top);
+      ctx.fillStyle = P.rgba(P.deep, 0.5); ctx.fillRect(x + hw * 0.35, top, hw * 0.65, H - top);
+      ctx.lineCap = 'butt';
+      for (var k = 0; k < wires.length; k++) {
+        var y = restY(wires[k], x), L = (k % 2 ? 26 : 40) * U;
+        ctx.fillStyle = P.rgba(P.mix(P.deep, P.steel, 0.65)); ctx.fillRect(x - L, y + 6 * U, L * 2, 5 * U);
+        ctx.fillStyle = P.rgba(P.line, 0.4); ctx.fillRect(x - L, y + 6 * U, L * 2, 1.2);
+        ctx.fillStyle = P.rgba(P.mix(P.steel, P.line, 0.6));
+        for (var s = -1; s <= 1; s++) { ctx.fillRect(x + s * L * 0.86 - 2.6 * U, y - 1 * U, 5.2 * U, 3 * U); ctx.fillRect(x + s * L * 0.86 - 1.7 * U, y + 2 * U, 3.4 * U, 4 * U); }
+        if (k % 2 === 0) {      /* 腕木の筋交い */
+          ctx.strokeStyle = P.rgba(P.steel, 0.8); ctx.lineWidth = 1.6 * U;
+          ctx.beginPath(); ctx.moveTo(x - L * 0.7, y + 11 * U); ctx.lineTo(x, y + 27 * U); ctx.lineTo(x + L * 0.7, y + 11 * U); ctx.stroke();
+        }
+      }
     }
   }
+
+  /* 鳥の色: 胸は白、背と翼は鋼色。触られた鳥だけ水色 */
+  function tint(b, base) { return P.rgba(b.glow > 0.01 ? P.mix(base, P.accent, Math.min(1, b.glow * 1.3) * 0.85) : base); }
+  var BACK = P.mix(P.steel, P.line, 0.22), WING = P.mix(P.steel, P.deep, 0.3);
 
   function drawPerched(b) {
-    var s = U, f = b.f, x = b.x, y = b.y;
-    var nod = Math.sin(b.bob) * 0.5 * s;
-    ctx.beginPath();
-    ctx.ellipse(x, y - 4.2 * s, 4.4 * s, 3.3 * s, f * 0.35, 0, 6.2832);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(x + f * 3.6 * s, y - 8 * s + nod, 2.4 * s, 0, 6.2832);
-    ctx.fill();
-    ctx.lineWidth = 1.3 * s;
-    ctx.beginPath();
-    ctx.moveTo(x + f * 5.6 * s, y - 8.3 * s + nod); ctx.lineTo(x + f * 7.4 * s, y - 7.8 * s + nod);
-    ctx.moveTo(x - f * 3.4 * s, y - 2.6 * s); ctx.lineTo(x - f * 7.6 * s, y + 1.6 * s);
-    ctx.stroke();
+    var nod = Math.sin(b.bob) * 0.45, peck = Math.max(0, Math.sin(b.bob * 0.31 + b.ph) - 0.93) * 34;
+    ctx.save();
+    ctx.translate(b.x, b.y); ctx.scale(b.f * B, B);
+    ctx.lineWidth = 0.8; ctx.strokeStyle = tint(b, P.steel);
+    ctx.beginPath(); ctx.moveTo(0.4, -1.6); ctx.lineTo(0.2, 0.6); ctx.moveTo(2, -1.6); ctx.lineTo(1.9, 0.6); ctx.stroke();
+    /* 尾 */
+    ctx.fillStyle = tint(b, WING);
+    ctx.beginPath(); ctx.moveTo(-3, -4.2); ctx.lineTo(-10.2, 1.8); ctx.lineTo(-8.6, 3); ctx.lineTo(-1.6, -1.4); ctx.fill();
+    /* 胴 */
+    ctx.fillStyle = tint(b, P.line);
+    ctx.beginPath(); ctx.moveTo(-4.6, -3.2);
+    ctx.bezierCurveTo(-3.6, -7.2, 0.6, -9.6, 3.4, -9.4);
+    ctx.bezierCurveTo(6.8, -8.4, 6.2, -2.4, 2.4, -1);
+    ctx.bezierCurveTo(-0.4, -0.2, -3.2, -1.2, -4.6, -3.2); ctx.fill();
+    /* 翼 */
+    ctx.fillStyle = tint(b, BACK);
+    ctx.beginPath(); ctx.moveTo(1.8, -8.4);
+    ctx.bezierCurveTo(3.2, -5.2, -0.6, -2.4, -7, -0.4);
+    ctx.bezierCurveTo(-5.6, -4.8, -2.6, -8.2, 1.8, -8.4); ctx.fill();
+    ctx.strokeStyle = tint(b, WING); ctx.lineWidth = 0.5;
+    ctx.beginPath(); ctx.moveTo(1, -6.4); ctx.quadraticCurveTo(-1.6, -3.4, -5.6, -1.6); ctx.moveTo(-0.6, -7); ctx.quadraticCurveTo(-3, -4.6, -5.6, -2.6); ctx.stroke();
+    /* 頭 */
+    ctx.translate(3.7 + peck * 0.4, -10.2 + nod * 0.6 + peck); ctx.rotate(nod * 0.12 + peck * 0.2);
+    ctx.fillStyle = tint(b, P.line);
+    ctx.beginPath(); ctx.arc(0, 0, 2.9, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = tint(b, BACK);
+    ctx.beginPath(); ctx.arc(0, 0, 2.9, 3.0, 6.0); ctx.fill();
+    ctx.fillStyle = tint(b, WING);
+    ctx.beginPath(); ctx.moveTo(2.5, -1); ctx.lineTo(5.1, 0.2); ctx.lineTo(2.5, 1); ctx.fill();
+    ctx.fillStyle = P.rgba(P.deep);
+    ctx.beginPath(); ctx.arc(1.1, -0.3, 0.6, 0, 6.2832); ctx.fill();
+    ctx.restore();
   }
 
-  function drawFlying(b) {
-    var s = U, x = b.x, y = b.y;
-    var land = b.st === 'land';
-    var fl = land ? 0.25 + Math.sin(b.ph) * 0.15 : Math.sin(b.ph);
-    var tilt = Math.max(-0.5, Math.min(0.5, b.vy / 400)) * (b.f);
-    var c = Math.cos(tilt), sn = Math.sin(tilt);
-    var span = 8 * s, lift = 6 * s * fl;
-    function px(lx, ly) { return x + lx * c - ly * sn; }
-    function py(lx, ly) { return y + lx * sn + ly * c; }
-    ctx.lineWidth = 1.5 * s;
-    ctx.beginPath();
-    ctx.moveTo(px(-span, -lift), py(-span, -lift));
-    ctx.quadraticCurveTo(px(-span * 0.45, -lift * 0.2 - 2 * s), py(-span * 0.45, -lift * 0.2 - 2 * s), px(0, 0), py(0, 0));
-    ctx.quadraticCurveTo(px(span * 0.45, -lift * 0.2 - 2 * s), py(span * 0.45, -lift * 0.2 - 2 * s), px(span, -lift), py(span, -lift));
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.ellipse(x, y + 0.5 * s, 3.4 * s, 1.9 * s, tilt, 0, 6.2832);
+  function wingShape(fl, root) {
+    var ty = -13 * fl, tx = -3.5 - 2 * Math.abs(fl);
+    ctx.beginPath(); ctx.moveTo(root + 3.2, -1);
+    ctx.quadraticCurveTo(root + 3.6, ty * 0.62 - 1, root + tx, ty - 1);
+    ctx.quadraticCurveTo(root - 3.2, ty * 0.45, root - 3.4, 0);
     ctx.fill();
+  }
+  function drawFlying(b) {
+    var fl = b.st === 'land' ? 0.45 + Math.sin(b.ph) * 0.45 : 0.15 + Math.sin(b.ph) * 0.9;
+    ctx.save();
+    ctx.translate(b.x, b.y); ctx.scale(b.f * B, B);
+    ctx.rotate(Math.max(-0.7, Math.min(0.6, b.vy / (300 * U))));
+    ctx.fillStyle = tint(b, WING);
+    wingShape(fl * 0.92, 1.6);      /* 奥の翼 */
+    ctx.beginPath(); ctx.moveTo(-4, -0.8); ctx.lineTo(-11, -1.8); ctx.lineTo(-10.4, 1.4); ctx.lineTo(-3, 1.2); ctx.fill();
+    ctx.fillStyle = tint(b, P.line);
+    ctx.beginPath(); ctx.moveTo(-6, 0);
+    ctx.quadraticCurveTo(-1, -3.6, 4.4, -2.6);
+    ctx.quadraticCurveTo(7.4, -2.4, 7.4, -0.6);
+    ctx.quadraticCurveTo(5, 3.6, -1, 2.6); ctx.quadraticCurveTo(-4, 1.8, -6, 0); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(7, -1.6); ctx.lineTo(9.4, -0.5); ctx.lineTo(7, 0.2); ctx.fill();
+    ctx.fillStyle = P.rgba(P.deep);
+    ctx.beginPath(); ctx.arc(5.5, -1.1, 0.55, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = tint(b, BACK);
+    wingShape(fl, 0);
+    ctx.restore();
   }
 
   /* 状態をすべて宣言してから呼ぶ。P.fit はその場で一度コールバックを走らせる */
@@ -530,7 +643,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     scare(p.x, p.y, 60 * U, press.g);
     for (var i = 0; i < wires.length; i++) {
       var w = wires[i], a = wireY(w, last.x) - last.y, b = wireY(w, p.x) - p.y;
-      if (a * b <= 0) kick(w, (last.x + p.x) / 2, (p.y > last.y ? 1 : -1) * 380, 6);
+      if (a * b <= 0) kick(w, (last.x + p.x) / 2, (p.y > last.y ? 1 : -1) * 230, 6);
     }
     last = p;
     SFX.play('move', 160);
