@@ -733,21 +733,6 @@
     "updated": "2026-10-10"
   },
   {
-    "page": "buddhabrot",
-    "title": "BUDDHABROT",
-    "name_ja": "ブッダブロ",
-    "desc": "たくさんの点が飛び去った道筋を重ねると、ぼんやり光る左右対称の形が浮かび、時間とともにゆっくり形が変わる。押すとそこが押し広げられて水色に光り、なぞると光の雲が指の向きに流される。",
-    "desc_en": "The paths of countless escaping points pile up into a softly glowing, mirror-symmetric shape that slowly changes over time. The paths that start where you touch are drawn in pale blue.",
-    "icon": "fa-cloud",
-    "category": "繰り返すもの",
-    "category_en": "FRACTAL",
-    "meta": "触った点の道筋が光る",
-    "meta_en": "Touch to light up paths",
-    "added": "2026-06-26",
-    "group": "fractal",
-    "updated": "2026-10-10"
-  },
-  {
     "page": "foam",
     "title": "FOAM",
     "name_ja": "泡の膜のシミュレーション",
@@ -1674,6 +1659,20 @@
     "meta": "1周ごとに並びが替わる突起",
     "meta_en": "Pins rearranged on every turn",
     "added": "2026-12-24"
+  },
+  {
+    "page": "fireworks",
+    "title": "FIREWORKS",
+    "name_ja": "夜空の打ち上げ花火",
+    "desc": "夜空に花火が開き、火の粉の1つ1つがまた同じ形の小さな花火になって開く。それがもう一度くり返されて消え、下の川に光が逆さに映る。押すとそこで水色の花火が開いてまわりの火の粉が押しのけられ、なぞると指の跡に沿って小さな花火が次々に開く。",
+    "desc_en": "Fireworks open over a river, and every spark opens again into a smaller firework of the same shape, then once more before it fades. Press and a cyan one opens under your finger and pushes nearby sparks aside; drag and small ones open along your path.",
+    "icon": "fa-burst",
+    "group": "fractal",
+    "category": "繰り返すもの",
+    "category_en": "FRACTAL",
+    "meta": "火の粉がまた花火になって開く",
+    "meta_en": "Every spark opens into another firework",
+    "added": "2026-12-25"
   },
   {
     "page": "about",
