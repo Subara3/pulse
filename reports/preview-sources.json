@@ -35,10 +35,6 @@
   "video": "b65f85839694",
   "ogp": "b65f85839694"
  },
- "buddhabrot": {
-  "ogp": "4d91ef0c7a96",
-  "video": "4d91ef0c7a96"
- },
  "canopy": {
   "video": "0fb061b5d3c5",
   "ogp": "0fb061b5d3c5"
@@ -114,6 +110,10 @@
  "firefly": {
   "ogp": "2215101065c7",
   "video": "2215101065c7"
+ },
+ "fireworks": {
+  "ogp": "b7eee04a3d6d",
+  "video": "b7eee04a3d6d"
  },
  "flock": {
   "ogp": "9defd4b0c539",
@@ -308,8 +308,8 @@
   "video": "38d656ed9bd4"
  },
  "perch": {
-  "video": "81fa9853cbd5",
-  "ogp": "81fa9853cbd5"
+  "video": "1f18b616fb96",
+  "ogp": "1f18b616fb96"
  },
  "quasicrystal": {
   "ogp": "c64daee39dde",

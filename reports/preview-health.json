@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-24T20:17:20.839237Z",
+  "generatedAt": "2026-12-25T20:20:57.811154Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=stale-only. 2/115 pages need rendering.\nogp survey\nok survey\nogp musicbox\nok musicbox\n\nDone. success=2, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=stale-only. 2/115 pages need rendering.\nogp perch\nok perch\nogp fireworks\nok fireworks\n\nDone. success=2, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
@@ -321,40 +321,6 @@
               "end_max": 42.8998,
               "start_med": 43.9094,
               "end_med": 42.3681
-            }
-          },
-          {
-            "file": "buddhabrot.mp4",
-            "initial": {
-              "ok": true,
-              "start": [
-                42.0,
-                45.3998,
-                48.9017,
-                53.1343,
-                56.9444,
-                61.2774,
-                65.7886,
-                66.1472,
-                67.1457,
-                67.3692,
-                67.2996
-              ],
-              "end": [
-                52.7801,
-                50.9634,
-                48.8803,
-                46.5916,
-                44.394,
-                42.0,
-                42.0,
-                42.0,
-                42.0
-              ],
-              "start_max": 67.3692,
-              "end_max": 52.7801,
-              "start_med": 61.2774,
-              "end_med": 44.394
             }
           },
           {
@@ -1001,6 +967,40 @@
               "end_max": 51.8509,
               "start_med": 50.87,
               "end_med": 44.2723
+            }
+          },
+          {
+            "file": "fireworks.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                43.7909,
+                45.2469,
+                46.7647,
+                47.6764,
+                50.6448,
+                52.4533,
+                52.2282,
+                52.0254,
+                52.9543,
+                53.3215
+              ],
+              "end": [
+                48.0698,
+                46.8321,
+                45.7633,
+                44.6048,
+                43.4697,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 53.3215,
+              "end_max": 48.0698,
+              "start_med": 50.6448,
+              "end_med": 43.4697
             }
           },
           {
@@ -2676,32 +2676,32 @@
               "ok": true,
               "start": [
                 42.0,
-                42.4868,
-                43.2273,
-                43.7069,
-                43.8535,
-                44.4202,
-                44.5381,
-                44.5286,
-                44.5572,
-                44.5288,
-                44.4989
+                45.3672,
+                48.8125,
+                52.527,
+                55.8434,
+                59.196,
+                62.392,
+                62.4169,
+                62.2356,
+                62.2167,
+                62.0971
               ],
               "end": [
-                43.5469,
-                43.5636,
-                43.296,
-                42.862,
-                42.4706,
+                55.0219,
+                52.771,
+                50.0011,
+                47.3284,
+                44.9235,
                 42.0,
                 42.0,
                 42.0,
                 42.0
               ],
-              "start_max": 44.5572,
-              "end_max": 43.5636,
-              "start_med": 44.4202,
-              "end_med": 42.4706
+              "start_max": 62.4169,
+              "end_max": 55.0219,
+              "start_med": 59.196,
+              "end_med": 44.9235
             }
           },
           {
@@ -3970,7 +3970,7 @@
       "ok": true,
       "result": {
         "checked": 116,
-        "flagged_count": 25,
+        "flagged_count": 24,
         "flagged_pages": [
           "aurora",
           "bubbles",
@@ -3988,7 +3988,6 @@
           "network",
           "pendulum",
           "pendulumwave",
-          "perch",
           "rings",
           "rrt",
           "shore",
@@ -4106,18 +4105,6 @@
               31.88
             ],
             "motion": 8.247
-          },
-          {
-            "file": "buddhabrot.mp4",
-            "ok": true,
-            "too_dark": false,
-            "too_static": false,
-            "luma": [
-              59.67,
-              53.31,
-              50.12
-            ],
-            "motion": 10.227
           },
           {
             "file": "canopy.mp4",
@@ -4346,6 +4333,18 @@
               36.81
             ],
             "motion": 14.215
+          },
+          {
+            "file": "fireworks.mp4",
+            "ok": true,
+            "too_dark": false,
+            "too_static": false,
+            "luma": [
+              43.44,
+              51.02,
+              47.68
+            ],
+            "motion": 14.588
           },
           {
             "file": "flock.mp4",
@@ -4937,15 +4936,15 @@
           },
           {
             "file": "perch.mp4",
-            "ok": false,
-            "too_dark": true,
+            "ok": true,
+            "too_dark": false,
             "too_static": false,
             "luma": [
-              33.05,
-              32.83,
-              33.08
+              53.63,
+              53.95,
+              53.94
             ],
-            "motion": 5.507
+            "motion": 10.79
           },
           {
             "file": "quasicrystal.mp4",
@@ -5539,21 +5538,6 @@
             }
           },
           {
-            "file": "buddhabrot.mp4",
-            "initial": {
-              "ok": true,
-              "duration": 5.4,
-              "y0": 42.0,
-              "y1": 56.9444,
-              "y2": 42.0,
-              "y3": null,
-              "seam_diff": 0.0,
-              "start_spike": false,
-              "end_spike": false,
-              "hard_seam": false
-            }
-          },
-          {
             "file": "canopy.mp4",
             "initial": {
               "ok": true,
@@ -5830,6 +5814,21 @@
               "duration": 5.4,
               "y0": 42.0,
               "y1": 50.87,
+              "y2": 42.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
+            "file": "fireworks.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 47.6764,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
@@ -6579,7 +6578,7 @@
               "ok": true,
               "duration": 5.4,
               "y0": 42.0,
-              "y1": 43.8535,
+              "y1": 55.8434,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
