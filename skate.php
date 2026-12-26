@@ -5,7 +5,7 @@ recordPageView('skate');
 
 $pageName = 'skate';
 $pageTitle = 'SKATE - PULSE';
-$pageDesc = '氷のリンクの上をスケーターが何人も滑り、大きな弧や8の字や渦巻きを描く。刃の跡が細い線になって氷に重なり、ときどき通る整氷車がその跡を帯の形に消していく。押すとそこにスケーターが現れてその場で小さく回り、まわりのスケーターが水色になって指のまわりを回り出し、なぞると押したスケーターが指についてきて水色の刃の跡を残す。';
+$pageDesc = '氷のリンクをスケーターが何人も滑り、弧や8の字や渦巻きを描く。曲がったところには何本もの細い線と薄い膜でできた幅のある跡が扇の形に残り、整氷車がそれを帯の形に消していく。押すとそこでスケーターが回りはじめ、まわりのスケーターが水色になって指のまわりを滑り、なぞるとスケーターが指についてきて水色の跡を残す。';
 $pageCanonical = 'https://pulse.subara3.com/skate.php';
 $extraStyle = '';
 
@@ -52,7 +52,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
   function makeSkater(x, y, h, spawned) {
     var s = {
       x: x, y: y, h: h, v: 0, k: 0, prog: 'glide', pt: 0, pdur: 0, sgn: 1, R: 200, turned: 0,
-      foot: 0, ft: Math.random(), lx: NaN, ly: NaN, heat: 0, sr: 0,
+      spin: 0, lx: NaN, ly: NaN, nx: 0, ny: 0, wd: 0, tx: 0, ty: 0, look: Math.random() * TAU, heat: 0, sr: 0,
       orbit: false, orbitT: 0, orR: 0, osg: 1,
       spawned: !!spawned, born: clock, fade: 0, dying: false, base: 85 + Math.random() * 45
     };
@@ -64,12 +64,12 @@ require_once __DIR__ . '/includes/floating-nav.php';
   function pickProg(s, quiet, force) {
     var r = force != null ? force : Math.random();
     s.pt = 0; s.sgn = Math.random() < 0.5 ? -1 : 1; s.turned = 0;
-    if (r < 0.34) { s.prog = 'glide'; s.R = (150 + Math.random() * 200) * S; s.pdur = 5 + Math.random() * 7; }
-    else if (r < 0.56) { s.prog = 'eight'; s.R = (70 + Math.random() * 55) * S; s.pdur = 4 * TAU * s.R / (s.base * S) + 1; }
-    else if (r < 0.74) { s.prog = 'spiral'; s.R = (240 + Math.random() * 90) * S; s.pdur = 6 + Math.random() * 4; }
-    else if (r < 0.9) { s.prog = 'serp'; s.R = (80 + Math.random() * 50) * S; s.pdur = 5 + Math.random() * 5; }
+    if (r < 0.2) { s.prog = 'glide'; s.R = (190 + Math.random() * 160) * S; s.pdur = 4 + Math.random() * 4; }
+    else if (r < 0.52) { s.prog = 'eight'; s.R = (62 + Math.random() * 40) * S; s.pdur = 6 * TAU * s.R / (s.base * S); }
+    else if (r < 0.76) { s.prog = 'spiral'; s.R = (210 + Math.random() * 80) * S; s.pdur = 7 + Math.random() * 3; }
+    else if (r < 0.93) { s.prog = 'serp'; s.R = (62 + Math.random() * 30) * S; s.pdur = 6 + Math.random() * 5; }
     else {
-      s.prog = 'spin'; s.pdur = 3 + Math.random() * 2;
+      s.prog = 'spin'; s.pdur = 2.5 + Math.random() * 1.5;
       if (!quiet) SFX.play('tick', 3500);
     }
   }
@@ -77,13 +77,14 @@ require_once __DIR__ . '/includes/floating-nav.php';
     switch (s.prog) {
       case 'glide': return s.sgn / s.R * (1 + 0.35 * Math.sin(s.pt * 0.6));
       case 'eight': return s.sgn / s.R;
-      case 'spiral': return s.sgn / Math.max(28 * S, s.R * Math.exp(-s.pt / 3.2));
+      case 'spiral': return s.sgn / Math.max(30 * S, s.R * Math.exp(-s.pt / 3.6));
       case 'serp': return Math.sin(s.pt * 1.3) / s.R;
-      default: return s.sgn / (7 * S);
+      case 'turn': return s.sgn / s.R;
+      default: return s.sgn / (13 * S);
     }
   }
   function progV(s) {
-    if (s.prog === 'spin') return 26 * S;
+    if (s.prog === 'spin') return 62 * S;
     return s.base * S * (s.prog === 'spiral' ? 0.85 : 1);
   }
 
@@ -95,7 +96,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     return [rk.cx, rk.cy];
   }
   function targetCount() {
-    return Math.round(clamp(W * H / (S * S * 85000) * (0.4 + crowd * 1.2), 4, 24));
+    return Math.round(clamp(W * H / (S * S * 92000) * (0.4 + crowd * 1.2), 3, 20));
   }
   function syncCount(instant) {
     var N = targetCount(), base = [], spawned = [];
@@ -113,29 +114,32 @@ require_once __DIR__ . '/includes/floating-nav.php';
     for (var m = 0; m < spawned.length - 5; m++) if (spawned[m] !== held) spawned[m].dying = true;
   }
 
-  /* 刃の跡: 片足ずつ押し出すので、外へ少しずつ開く弧が左右交互に並ぶ */
+  /* 刃の跡: 弧の内側へ向かって何本もの細い線を平行に引き、あいだに薄い膜を張る。
+     まっすぐ滑ると帯は細く、深く傾いて曲がるほど幅が広がるので、弧は扇、小回りは花の形になる */
+  var BL = 8;
   function carve(s, dt) {
     if (s.dying || s.fade < 0.3) { s.lx = NaN; return; }
-    var spinning = s.prog === 'spin' || (s === held && s.sr > 3 * S);
-    var off = 0;
-    if (spinning || s.v < 15 * S) {
-      if (s.foot !== 0) { s.foot = 0; s.lx = NaN; }
-    } else {
-      s.ft += dt / 0.62;
-      if (s.ft >= 1) { s.ft -= 1; s.foot ^= 1; s.lx = NaN; }
-      off = (s.foot ? 1 : -1) * (2 * S + 6 * S * s.ft * s.ft);
-    }
-    var mx = s.x - Math.sin(s.h) * off, my = s.y + Math.cos(s.h) * off;
-    if (s.lx === s.lx) {
-      if (Math.abs(mx - s.lx) + Math.abs(my - s.ly) < 1.6) return;
-      if (spinning || s.ft > 0.1) {
-        var hot = s.heat > 0.25;
-        mctx.lineWidth = hot ? 1.4 : 1;
-        mctx.strokeStyle = hot ? P.rgba(P.accent, 0.3 + 0.45 * s.heat) : P.rgba(P.line, 0.28);
-        mctx.beginPath(); mctx.moveTo(s.lx, s.ly); mctx.lineTo(mx, my); mctx.stroke();
+    var spin = s.prog === 'spin' && !s.orbit && s !== held;
+    var dx = s.x - s.lx, dy = s.y - s.ly;
+    if (s.lx === s.lx && dx * dx + dy * dy < (spin ? 2 : 9) * S * S) return;
+    /* 帯の幅は、曲がりのきつさ（と向き）にゆっくりついていく */
+    var k = s.v > 5 ? s.k : 0, want = clamp(k * 130 * S, -1, 1) * 62 * S;
+    if (Math.abs(k) > 1e-4) want = clamp(want, -0.8 / Math.abs(k), 0.8 / Math.abs(k));
+    if (s === held) want = (18 + Math.min(30, s.v * 0.05)) * S;
+    s.wd += (want - s.wd) * 0.09;
+    var nx = -Math.sin(s.h) * s.wd, ny = Math.cos(s.h) * s.wd;
+    if (s.lx === s.lx && dx * dx + dy * dy < 14400 * S * S) {
+      var hot = clamp(s.heat * 1.4, 0, 1), col = P.mix(P.line, P.accent, hot);
+      mctx.fillStyle = P.rgba(col, (0.05 + hot * 0.11) * s.fade);
+      mctx.beginPath(); mctx.moveTo(s.lx, s.ly); mctx.lineTo(s.x, s.y); mctx.lineTo(s.x + nx, s.y + ny); mctx.lineTo(s.lx + s.nx, s.ly + s.ny); mctx.fill();
+      for (var i = 0; i < BL; i++) {
+        var f = i / (BL - 1), f2 = f * f * 0.45 + f * 0.55;
+        mctx.lineWidth = (i ? 0.9 : 2.2) * Math.max(1, S * 0.9);
+        mctx.strokeStyle = P.rgba(col, (i ? 0.42 * (1 - f * 0.75) : 0.85) * (0.75 + hot * 0.25) * s.fade);
+        mctx.beginPath(); mctx.moveTo(s.lx + s.nx * f2, s.ly + s.ny * f2); mctx.lineTo(s.x + nx * f2, s.y + ny * f2); mctx.stroke();
       }
     }
-    s.lx = mx; s.ly = my;
+    s.lx = s.x; s.ly = s.y; s.nx = nx; s.ny = ny;
   }
 
   function steerAway(s, kt, lookX, lookY, d, M, awayX, awayY, sharp) {
@@ -153,7 +157,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
       var oax = ax, oay = ay;
       ax += (fx - ax) * a; ay += (fy - ay) * a;
       var mv = Math.hypot(ax - oax, ay - oay) / Math.max(dt, 1e-3);
-      var srT = mv < 40 * S ? Math.max(8, 12 * S) : 0;
+      var srT = mv < 40 * S ? 24 * S : 0;
       s.sr += (srT - s.sr) * (1 - Math.exp(-dt * 5));
       spinPh += 4.2 * dt;
       var nx = ax + Math.cos(spinPh) * s.sr, ny = ay + Math.sin(spinPh) * s.sr;
@@ -181,9 +185,22 @@ require_once __DIR__ . '/includes/floating-nav.php';
       pickProg(s, warm);
       kt = progK(s); vt = progV(s);
     }
+    /* 壁に向かっていたら、リンクの内側の一点へ向くまで大きく回り込む */
+    if (!s.orbit) {
+      var ah = 95 * S, wall = sdf(s.x + Math.cos(s.h) * ah, s.y + Math.sin(s.h) * ah);
+      if (s.prog !== 'turn' && s.prog !== 'spin' && wall > -14 * S) {
+        var q = randomInside(), rel = angDiff(Math.atan2(rk.cy + (q[1] - rk.cy) * 0.7 - s.y, rk.cx + (q[0] - rk.cx) * 0.7 - s.x), s.h);
+        s.prog = 'turn'; s.pt = 0; s.pdur = 6; s.sgn = rel < 0 ? -1 : 1; s.R = (58 + Math.random() * 26) * S;
+        s.tx = rk.cx + (q[0] - rk.cx) * 0.7; s.ty = rk.cy + (q[1] - rk.cy) * 0.7;
+      }
+      if (s.prog === 'turn') {
+        if (Math.abs(angDiff(Math.atan2(s.ty - s.y, s.tx - s.x), s.h)) < 0.25) pickProg(s, warm);
+        kt = progK(s);
+      }
+    }
 
     /* 整氷車をよける */
-    var L = Math.max(20 * S, s.v * 0.8), M = 100 * S;
+    var L = Math.max(20 * S, s.v * 0.4), M = 62 * S;
     var lx = s.x + Math.cos(s.h) * L, ly = s.y + Math.sin(s.h) * L;
     var zp = zamPos(), zr = z.b * 0.8;
     var zdx = lx - zp[0], zdy = ly - zp[1], zd = Math.hypot(zdx, zdy) || 1;
@@ -204,7 +221,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     s.h += turn;
     if (s.prog === 'eight') {
       s.turned += turn;
-      if (Math.abs(s.turned) >= TAU) { s.sgn = -s.sgn; s.turned = 0; }
+      if (Math.abs(s.turned) >= TAU * 1.06) { s.sgn = -s.sgn; s.turned = 0; }
     }
     s.x += Math.cos(s.h) * s.v * dt;
     s.y += Math.sin(s.h) * s.v * dt;
@@ -227,7 +244,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     z.C0 = z.horiz ? rk.y0 : rk.x0; z.C1 = z.horiz ? rk.y1 : rk.x1;
     z.rows = Math.max(2, Math.round((z.C1 - z.C0) / Math.max(46, Math.min(W, H) * 0.11)));
     z.b = (z.C1 - z.C0) / z.rows;
-    z.sp = (z.L1 - z.L0) * z.rows / 140;
+    z.sp = (z.L1 - z.L0) * z.rows / 170;
     z.row = Math.floor(Math.random() * z.rows); z.c = rowC(z.row);
     z.dir = Math.random() < 0.5 ? -1 : 1; z.vdir = Math.random() < 0.5 ? -1 : 1;
     var rg = uRange(z.c);
@@ -326,20 +343,51 @@ require_once __DIR__ . '/includes/floating-nav.php';
     c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
   }
 
-  function drawSkater(s) {
-    var a = clamp(s.fade, 0, 1);
+  /* 真上から見たスケーター。広がったスカート、伸ばした腕、頭、後ろへなびくマフラー */
+  function drawSkater(s, dt) {
+    var a = clamp(s.fade, 0, 1), i;
     if (a <= 0) return;
-    var col = P.mix(P.line, P.accent, clamp(s.heat, 0, 1));
-    var c = Math.cos(s.h), sn = Math.sin(s.h), px = -sn, py = c;
-    var spinning = s.prog === 'spin' || (s === held && s.sr > 3 * S);
-    var arm = spinning ? 5 * S : 10 * S * (0.85 + 0.15 * Math.sin(s.ft * TAU));
-    ctx.fillStyle = P.rgba(P.deep, 0.55 * a);
-    ctx.beginPath(); ctx.arc(s.x, s.y, 7 * S, 0, TAU); ctx.fill();
-    ctx.strokeStyle = P.rgba(col, 0.85 * a);
-    ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(s.x + px * arm, s.y + py * arm); ctx.lineTo(s.x - px * arm, s.y - py * arm); ctx.stroke();
-    ctx.fillStyle = P.rgba(col, a);
-    ctx.beginPath(); ctx.arc(s.x + c * S, s.y + sn * S, 2.8 * S, 0, TAU); ctx.fill();
+    var hot = clamp(s.heat, 0, 1), col = P.mix(P.line, P.accent, hot), dark = P.mix(P.deep, P.steel, 0.35 + hot * 0.15);
+    var spinning = (s.prog === 'spin' && !s.orbit) || (s === held && s.sr > 3 * S);
+    s.spin += ((spinning ? 1 : 0) - s.spin) * (1 - Math.exp(-dt * 4));
+    s.look += dt * (1 + s.spin * 9) * (s.k < 0 ? -1 : 1);
+    var u = 13 * S, lean = clamp(s.k * 70 * S, -1, 1) * u * 0.4, sw = Math.sin(clock * 3 + s.base);
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.translate(s.x, s.y);
+    /* 氷に落ちる影 */
+    ctx.fillStyle = P.rgba(P.deep, 0.5);
+    ctx.beginPath(); ctx.arc(u * 0.45, u * 0.6, u * 1.25, 0, TAU); ctx.fill();
+    ctx.rotate(s.h + s.spin * s.look);
+    ctx.translate(0, lean);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    /* 後ろへ上げた足 */
+    ctx.strokeStyle = P.rgba(col, 0.95); ctx.lineWidth = u * 0.24;
+    ctx.beginPath(); ctx.moveTo(-u * 0.6, 0); ctx.lineTo(-u * (1.75 - s.spin * 0.6), -lean * 0.8 + sw * u * 0.25); ctx.stroke();
+    /* スカート: ひだのある円。回るほど広がる */
+    var R = u * (1.02 + s.spin * 0.35), n = 9;
+    ctx.fillStyle = P.rgba(dark, 1); ctx.strokeStyle = P.rgba(col, 0.95); ctx.lineWidth = Math.max(1.2, u * 0.11);
+    ctx.beginPath();
+    for (i = 0; i <= n * 4; i++) {
+      var th = i / (n * 4) * TAU, rr0 = R * (1 + 0.09 * Math.cos(th * n)) * (1 + 0.16 * Math.max(0, -Math.cos(th)) * (1 - s.spin));
+      if (i) ctx.lineTo(Math.cos(th) * rr0, Math.sin(th) * rr0); else ctx.moveTo(rr0, 0);
+    }
+    ctx.fill(); ctx.stroke();
+    ctx.lineWidth = Math.max(0.8, u * 0.06); ctx.strokeStyle = P.rgba(col, 0.55);
+    ctx.beginPath();
+    for (i = 0; i < n; i++) { var t2 = i / n * TAU; ctx.moveTo(Math.cos(t2) * R * 0.45, Math.sin(t2) * R * 0.45); ctx.lineTo(Math.cos(t2) * R, Math.sin(t2) * R); }
+    ctx.stroke();
+    /* 腕: 滑るときは左右に広げ、回るときは胸の前に寄せる */
+    var ar = u * (1.75 - s.spin * 0.75), fw = u * (0.25 + s.spin * 0.35);
+    ctx.strokeStyle = P.rgba(col, 1); ctx.lineWidth = u * 0.26;
+    ctx.beginPath(); ctx.moveTo(fw + sw * u * 0.12, -ar); ctx.quadraticCurveTo(u * 0.05, -u * 0.6, u * 0.1, 0); ctx.quadraticCurveTo(u * 0.05, u * 0.6, fw - sw * u * 0.12, ar); ctx.stroke();
+    /* マフラー */
+    ctx.strokeStyle = P.rgba(P.mix(P.steel, P.line, 0.45), 1); ctx.lineWidth = u * 0.2;
+    ctx.beginPath(); ctx.moveTo(u * 0.05, 0); ctx.quadraticCurveTo(-u * 0.7, sw * u * 0.45, -u * 1.35, -sw * u * 0.35); ctx.stroke();
+    /* 頭 */
+    ctx.fillStyle = P.rgba(col, 1); ctx.strokeStyle = P.rgba(P.deep, 0.8); ctx.lineWidth = Math.max(1, u * 0.08);
+    ctx.beginPath(); ctx.arc(u * 0.16, 0, u * 0.42, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.restore();
   }
 
   /* ---------------------------------------------------------- 全体 */
@@ -359,7 +407,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
       mctx.save();
       mctx.setTransform(1, 0, 0, 1, 0, 0);
       mctx.globalCompositeOperation = 'destination-out';
-      mctx.fillStyle = P.rgba(P.bg, 0.02);
+      mctx.fillStyle = P.rgba(P.bg, 0.012);
       mctx.fillRect(0, 0, marks.width, marks.height);
       mctx.restore();
     }
@@ -367,22 +415,24 @@ require_once __DIR__ . '/includes/floating-nav.php';
 
   function layout(w, h, dpr) {
     W = w; H = h; DPR = dpr || 1;
-    S = clamp(Math.min(W, H) / 700, 0.6, 1.6);
-    var m = Math.max(10, Math.min(W, H) * 0.035);
+    S = clamp(Math.min(W, H) / 700, 0.68, 2.4);
+    var m = Math.max(8, Math.min(W, H) * 0.02);
     rk.x0 = m; rk.y0 = m; rk.x1 = W - m; rk.y1 = H - m;
     rk.cx = W / 2; rk.cy = H / 2; rk.hw = (rk.x1 - rk.x0) / 2; rk.hh = (rk.y1 - rk.y0) / 2;
-    rk.r = Math.min(rk.hw, rk.hh) * 0.36;
+    rk.r = Math.min(rk.hw, rk.hh) * 0.3;
     marks = document.createElement('canvas');
     marks.width = Math.round(W * DPR); marks.height = Math.round(H * DPR);
     mctx = marks.getContext('2d');
     mctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    mctx.lineCap = 'round';
+    mctx.lineCap = 'butt';
+    /* 跡はリンクの外へはみ出さない */
+    rr(mctx, rk.x0 + 1, rk.y0 + 1, rk.x1 - rk.x0 - 2, rk.y1 - rk.y0 - 2, rk.r); mctx.clip();
     drawRink();
     zamSetup();
     sk = []; held = null; down = false;
     syncCount(true);
     /* 開いた瞬間から氷に跡が残っているように、先にしばらく滑らせておく */
-    for (var t = 0; t < 35; t += 1 / 30) step(1 / 30, true);
+    for (var t = 0; t < 60; t += 1 / 30) step(1 / 30, true);
   }
 
   ctx = P.fit(canvas, layout);
@@ -403,22 +453,22 @@ require_once __DIR__ . '/includes/floating-nav.php';
     if (pid !== null) return;
     pid = e.pointerId;
     down = true; fx = ax = e.clientX; fy = ay = e.clientY;
-    var s = nearest(fx, fy, 45 * S);
+    var s = nearest(fx, fy, 60 * S);
     if (!s) {
       s = makeSkater(fx, fy, Math.random() * TAU, true);
       s.fade = 1;
       sk.push(s);
       syncCount(false);
     } else { ax = s.x; ay = s.y; }
-    held = s; s.orbit = false; s.sr = Math.max(8, 12 * S); s.heat = 1; s.lx = NaN; spinPh = Math.atan2(s.y - fy, s.x - fx);
-    var R = 220 * S;
+    held = s; s.orbit = false; s.wd = 20 * S; s.sr = 24 * S; s.heat = 1; s.lx = NaN; spinPh = Math.atan2(s.y - fy, s.x - fx);
+    var R = 330 * S;
     for (var i = 0; i < sk.length; i++) {
       var o = sk[i];
       if (o === held || o.dying) continue;
       var dx = o.x - fx, dy = o.y - fy, d = Math.hypot(dx, dy);
       if (d > R) continue;
       o.orbit = true; o.orbitT = 2.5; o.heat = 1;
-      o.orR = clamp(d, 55 * S, 140 * S);
+      o.orR = clamp(d, 90 * S, 190 * S);
       o.osg = (Math.cos(o.h) * -dy + Math.sin(o.h) * dx) >= 0 ? 1 : -1;
     }
     SFX.play('spawn');
@@ -467,7 +517,7 @@ require_once __DIR__ . '/includes/floating-nav.php';
     ctx.drawImage(rinkImg, 0, 0, W, H);
     ctx.drawImage(marks, 0, 0, W, H);
     drawZam();
-    for (var i = 0; i < sk.length; i++) drawSkater(sk[i]);
+    for (var i = 0; i < sk.length; i++) drawSkater(sk[i], dt);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
