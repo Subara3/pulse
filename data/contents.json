@@ -1356,14 +1356,14 @@
     "page": "skate",
     "title": "SKATE",
     "name_ja": "スケートの滑り跡",
-    "desc": "氷のリンクの上をスケーターが何人も滑り、大きな弧や8の字や渦巻きを描く。刃の跡が細い線になって氷に重なり、ときどき通る整氷車がその跡を帯の形に消していく。押すとそこにスケーターが現れてその場で小さく回り、まわりのスケーターが水色になって指のまわりを回り出し、なぞると押したスケーターが指についてきて水色の刃の跡を残す。",
-    "desc_en": "Skaters glide across an ice rink in wide arcs, figure-eights and spirals, their blade marks piling up as thin lines on the ice until a resurfacer passes and wipes them away in a band. Press and a skater appears there and spins in place while nearby skaters turn cyan and circle your finger; drag and that skater follows, cutting cyan marks along your path.",
+    "desc": "氷のリンクをスケーターが何人も滑り、弧や8の字や渦巻きを描く。曲がったところには何本もの細い線と薄い膜でできた幅のある跡が扇の形に残り、整氷車がそれを帯の形に消していく。押すとそこでスケーターが回りはじめ、まわりのスケーターが水色になって指のまわりを滑り、なぞるとスケーターが指についてきて水色の跡を残す。",
+    "desc_en": "Skaters glide across an ice rink in arcs, figure-eights and spirals. Every turn leaves a wide mark of fine lines and thin film that fans out on the ice, until a resurfacer wipes it away in a band. Press and a skater starts spinning there while those nearby turn cyan and circle your finger; drag and the skater follows, leaving a cyan trail.",
     "icon": "fa-person-skating",
     "group": "curve",
     "category": "描くもの",
     "category_en": "CURVE",
-    "meta": "弧と8の字を刻むスケートの跡",
-    "meta_en": "Blade marks of arcs and figure-eights",
+    "meta": "曲がるたびに扇の形に残る滑り跡",
+    "meta_en": "Turns that leave fan-shaped marks on the ice",
     "added": "2026-11-29"
   },
   {
