@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-25T20:20:57.811154Z",
+  "generatedAt": "2026-12-26T20:20:28.175863Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=stale-only. 2/115 pages need rendering.\nogp perch\nok perch\nogp fireworks\nok fireworks\n\nDone. success=2, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=stale-only. 2/116 pages need rendering.\nogp skate\nok skate\nogp cubes\nok cubes\n\nDone. success=2, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
       "name": "check_and_fix_preview_flash",
       "ok": true,
       "result": {
-        "checked": 116,
+        "checked": 117,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -593,6 +593,40 @@
               "end_max": 51.2683,
               "start_med": 53.1192,
               "end_med": 44.2259
+            }
+          },
+          {
+            "file": "cubes.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                47.6527,
+                53.7573,
+                59.9375,
+                66.2527,
+                72.715,
+                79.1464,
+                79.5766,
+                81.3513,
+                81.7484,
+                82.0549
+              ],
+              "end": [
+                62.4794,
+                58.7448,
+                54.5353,
+                50.3706,
+                46.4583,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 82.0549,
+              "end_max": 62.4794,
+              "start_med": 72.715,
+              "end_med": 46.4583
             }
           },
           {
@@ -3152,32 +3186,32 @@
               "ok": true,
               "start": [
                 42.0,
-                42.3274,
-                42.981,
-                43.2805,
-                43.5231,
-                43.6379,
-                44.0728,
-                44.0915,
-                44.1467,
-                44.113,
-                44.1443
+                45.9749,
+                50.0826,
+                54.4069,
+                58.0944,
+                62.4983,
+                66.3824,
+                66.4805,
+                66.5728,
+                66.6041,
+                66.5845
               ],
               "end": [
-                43.756,
-                43.5017,
-                43.316,
-                42.8831,
-                42.5342,
+                59.1799,
+                56.0679,
+                52.5561,
+                49.2992,
+                45.5672,
                 42.0,
                 42.0,
                 42.0,
                 42.0
               ],
-              "start_max": 44.1467,
-              "end_max": 43.756,
-              "start_med": 43.6379,
-              "end_med": 42.5342
+              "start_max": 66.6041,
+              "end_max": 59.1799,
+              "start_med": 62.4983,
+              "end_med": 45.5672
             }
           },
           {
@@ -3969,8 +4003,8 @@
       "name": "check_preview_dark_static",
       "ok": true,
       "result": {
-        "checked": 116,
-        "flagged_count": 24,
+        "checked": 117,
+        "flagged_count": 23,
         "flagged_pages": [
           "aurora",
           "bubbles",
@@ -3991,7 +4025,6 @@
           "rings",
           "rrt",
           "shore",
-          "skate",
           "skein",
           "smoke",
           "startrail",
@@ -4201,6 +4234,18 @@
               46.93
             ],
             "motion": 3.451
+          },
+          {
+            "file": "cubes.mp4",
+            "ok": true,
+            "too_dark": false,
+            "too_static": false,
+            "luma": [
+              76.91,
+              71.0,
+              69.25
+            ],
+            "motion": 37.163
           },
           {
             "file": "cumulus.mp4",
@@ -5104,15 +5149,15 @@
           },
           {
             "file": "skate.mp4",
-            "ok": false,
-            "too_dark": true,
+            "ok": true,
+            "too_dark": false,
             "too_static": false,
             "luma": [
-              32.67,
-              32.74,
-              32.92
+              58.9,
+              59.85,
+              61.02
             ],
-            "motion": 2.785
+            "motion": 8.244
           },
           {
             "file": "skein.mp4",
@@ -5397,7 +5442,7 @@
       "name": "auto_fix_preview_loop",
       "ok": true,
       "result": {
-        "checked": 116,
+        "checked": 117,
         "flagged": 0,
         "fixed": 0,
         "failed": [],
@@ -5649,6 +5694,21 @@
               "duration": 5.4,
               "y0": 42.0,
               "y1": 50.6029,
+              "y2": 42.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
+            "file": "cubes.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 66.2527,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
@@ -6788,7 +6848,7 @@
               "ok": true,
               "duration": 5.4,
               "y0": 42.0,
-              "y1": 43.5231,
+              "y1": 58.0944,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
