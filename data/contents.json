@@ -1328,14 +1328,14 @@
     "page": "skein",
     "title": "SKEIN",
     "name_ja": "雁のV字編隊",
-    "desc": "雁の群れがいくつもV字に並んで空を渡り、先頭の鳥はしばらくすると列の後ろへ下がって、次の鳥が先頭になる。押すとまわりの鳥が水色になって列を離れ、指を先頭にしたV字に並び直し、なぞるとその列が指についてくる。",
-    "desc_en": "Flocks of geese cross the sky in V formations, and every so often the lead bird drops back to the end of a line while the next one takes the front. Press and nearby birds turn cyan, leave their lines and form a new V with your finger at the point; drag and that V follows your finger.",
+    "desc": "畑と川の上を、白い雁の群れがいくつもV字に並んで渡っていく。羽ばたきは先頭から後ろへ順に伝わり、先頭の鳥はしばらくすると列の後ろへ下がって次の鳥と替わる。押すとまわりの鳥が水色になって列を離れ、指を先頭にしたV字に並び直し、なぞるとその列が指についてくる。",
+    "desc_en": "Flocks of white geese cross above fields and a river in V formations. Wingbeats pass from the front bird back along each line, and every so often the lead bird drops back while the next one takes over. Press and nearby birds turn cyan, leave their lines and form a new V with your finger at the point; drag and that V follows your finger.",
     "icon": "fa-angles-up",
     "group": "swarm",
     "category": "群れるもの",
     "category_en": "SWARM",
-    "meta": "先頭が入れ替わる雁のV字",
-    "meta_en": "Geese in V formations taking turns at the front",
+    "meta": "畑と川の上を渡る雁のV字",
+    "meta_en": "Geese in V formations above fields and a river",
     "added": "2026-11-27"
   },
   {
