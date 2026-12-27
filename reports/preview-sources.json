@@ -167,10 +167,6 @@
   "ogp": "d3c291880219",
   "video": "d3c291880219"
  },
- "halo": {
-  "video": "b0d233d74b83",
-  "ogp": "b0d233d74b83"
- },
  "harmonograph": {
   "video": "98907d78649d",
   "ogp": "98907d78649d"
@@ -258,6 +254,10 @@
  "maze": {
   "ogp": "6307958d3c51",
   "video": "6307958d3c51"
+ },
+ "mirrorball": {
+  "ogp": "176499ffaaaa",
+  "video": "176499ffaaaa"
  },
  "mobile": {
   "video": "a630d03887bd",
@@ -372,8 +372,8 @@
   "ogp": "e1830908c65d"
  },
  "skein": {
-  "video": "3c70658acee1",
-  "ogp": "3c70658acee1"
+  "video": "9e50f691bb37",
+  "ogp": "9e50f691bb37"
  },
  "smoke": {
   "video": "8753feff7a3f",

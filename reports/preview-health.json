@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-26T20:20:28.175863Z",
+  "generatedAt": "2026-12-27T20:17:29.705305Z",
   "baseUrl": "http://127.0.0.1:8787",
   "steps": [
     {
       "name": "generate_previews",
       "ok": true,
-      "stdoutTail": "mode=stale-only. 2/116 pages need rendering.\nogp skate\nok skate\nogp cubes\nok cubes\n\nDone. success=2, failed=0, jsErrors=0\n",
+      "stdoutTail": "mode=stale-only. 2/116 pages need rendering.\nogp skein\nok skein\nogp mirrorball\nok mirrorball\n\nDone. success=2, failed=0, jsErrors=0\n",
       "stderrTail": ""
     },
     {
@@ -1446,40 +1446,6 @@
             }
           },
           {
-            "file": "halo.mp4",
-            "initial": {
-              "ok": true,
-              "start": [
-                42.0,
-                43.731,
-                45.2225,
-                46.6483,
-                48.0555,
-                49.5354,
-                51.1672,
-                51.2199,
-                51.171,
-                51.2438,
-                51.2347
-              ],
-              "end": [
-                47.9513,
-                46.7644,
-                45.7489,
-                44.5955,
-                43.3684,
-                42.0,
-                42.0,
-                42.0,
-                42.0
-              ],
-              "start_max": 51.2438,
-              "end_max": 47.9513,
-              "start_med": 49.5354,
-              "end_med": 43.3684
-            }
-          },
-          {
             "file": "harmonograph.mp4",
             "initial": {
               "ok": true,
@@ -2260,6 +2226,40 @@
               "end_max": 55.2762,
               "start_med": 56.7451,
               "end_med": 45.0725
+            }
+          },
+          {
+            "file": "mirrorball.mp4",
+            "initial": {
+              "ok": true,
+              "start": [
+                42.0,
+                47.5565,
+                53.27,
+                58.6686,
+                64.6818,
+                70.4659,
+                76.2759,
+                76.8927,
+                77.6278,
+                77.8147,
+                78.0633
+              ],
+              "end": [
+                63.265,
+                59.3885,
+                55.4223,
+                50.9363,
+                46.6925,
+                42.0,
+                42.0,
+                42.0,
+                42.0
+              ],
+              "start_max": 78.0633,
+              "end_max": 63.265,
+              "start_med": 70.4659,
+              "end_med": 46.6925
             }
           },
           {
@@ -3220,32 +3220,32 @@
               "ok": true,
               "start": [
                 42.0,
-                42.1978,
-                42.4511,
-                42.6598,
-                42.8197,
-                42.9747,
-                43.1761,
-                43.166,
-                43.1928,
-                43.1539,
-                43.1737
+                43.6718,
+                45.4609,
+                47.0334,
+                48.8747,
+                50.2622,
+                52.0944,
+                52.0681,
+                52.1235,
+                52.0357,
+                52.3037
               ],
               "end": [
-                42.7856,
-                42.9076,
-                42.4773,
-                42.3572,
-                42.2986,
+                48.5515,
+                47.5861,
+                46.1198,
+                44.8355,
+                43.666,
                 42.0,
                 42.0,
                 42.0,
                 42.0
               ],
-              "start_max": 43.1928,
-              "end_max": 42.9076,
-              "start_med": 42.9747,
-              "end_med": 42.2986
+              "start_max": 52.3037,
+              "end_max": 48.5515,
+              "start_med": 50.2622,
+              "end_med": 43.666
             }
           },
           {
@@ -4004,7 +4004,7 @@
       "ok": true,
       "result": {
         "checked": 117,
-        "flagged_count": 23,
+        "flagged_count": 22,
         "flagged_pages": [
           "aurora",
           "bubbles",
@@ -4025,7 +4025,6 @@
           "rings",
           "rrt",
           "shore",
-          "skein",
           "smoke",
           "startrail",
           "waterfall"
@@ -4536,18 +4535,6 @@
             "motion": 12.932
           },
           {
-            "file": "halo.mp4",
-            "ok": true,
-            "too_dark": false,
-            "too_static": false,
-            "luma": [
-              41.01,
-              40.95,
-              41.01
-            ],
-            "motion": 3.548
-          },
-          {
             "file": "harmonograph.mp4",
             "ok": false,
             "too_dark": true,
@@ -4822,6 +4809,18 @@
               54.01
             ],
             "motion": 8.09
+          },
+          {
+            "file": "mirrorball.mp4",
+            "ok": true,
+            "too_dark": false,
+            "too_static": false,
+            "luma": [
+              72.28,
+              69.74,
+              69.87
+            ],
+            "motion": 27.76
           },
           {
             "file": "mobile.mp4",
@@ -5161,15 +5160,15 @@
           },
           {
             "file": "skein.mp4",
-            "ok": false,
-            "too_dark": true,
+            "ok": true,
+            "too_dark": false,
             "too_static": false,
             "luma": [
-              31.48,
-              31.73,
-              31.7
+              42.22,
+              42.76,
+              42.1
             ],
-            "motion": 4.419
+            "motion": 20.162
           },
           {
             "file": "smoke.mp4",
@@ -6078,21 +6077,6 @@
             }
           },
           {
-            "file": "halo.mp4",
-            "initial": {
-              "ok": true,
-              "duration": 5.4,
-              "y0": 42.0,
-              "y1": 48.0555,
-              "y2": 42.0,
-              "y3": null,
-              "seam_diff": 0.0,
-              "start_spike": false,
-              "end_spike": false,
-              "hard_seam": false
-            }
-          },
-          {
             "file": "harmonograph.mp4",
             "initial": {
               "ok": true,
@@ -6429,6 +6413,21 @@
               "duration": 5.4,
               "y0": 42.0,
               "y1": 53.5594,
+              "y2": 42.0,
+              "y3": null,
+              "seam_diff": 0.0,
+              "start_spike": false,
+              "end_spike": false,
+              "hard_seam": false
+            }
+          },
+          {
+            "file": "mirrorball.mp4",
+            "initial": {
+              "ok": true,
+              "duration": 5.4,
+              "y0": 42.0,
+              "y1": 64.6818,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
@@ -6863,7 +6862,7 @@
               "ok": true,
               "duration": 5.4,
               "y0": 42.0,
-              "y1": 42.8197,
+              "y1": 48.8747,
               "y2": 42.0,
               "y3": null,
               "seam_diff": 0.0,
