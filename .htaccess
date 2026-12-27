@@ -285,6 +285,8 @@ Redirect 301 /anneal.php /network.php
 Redirect 301 /dripstone.php /hive.php
 # 2026-12-25 FIREWORKS を足すときに繰り返すものの 11 本目を避けて廃止
 Redirect 301 /buddhabrot.php /fractal.php
+# 2026-12-27 MIRROR BALL を足すときに光るものの 11 本目を避けて廃止
+Redirect 301 /halo.php /moonpath.php
 # ---- ここまで ----
 
 # Default charset
