@@ -1,0 +1,8 @@
+{
+  "title": "ANTCOLONY",
+  "ja": "アリの行列のシミュレーション",
+  "group": "swarm",
+  "desc": "巣を出たアリが餌を見つけると、帰り道に匂いを残す。匂いの濃い道を通るアリが増えるので、巣と餌を結ぶ白い道が太くなっていく。タップすると餌が置かれ、ドラッグすると匂いの道を引ける。",
+  "desc_en": "Ants leave the nest, find food and mark the way back with scent. The stronger a trail smells, the more ants follow it, so white roads between nest and food grow thicker. Tap to drop food; drag to draw a scent trail.",
+  "added": "2026-03-16"
+}

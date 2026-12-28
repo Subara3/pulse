@@ -1,0 +1,8 @@
+{
+  "title": "KÁRMÁN",
+  "ja": "カルマン渦列",
+  "group": "flow",
+  "desc": "左から右へ流れる水の中に丸い柱が立ち、その後ろで右回りと左回りの渦が交互に離れて流れていく。押すと柱がその場所へ移り、押したまま動かすと柱が指についてきて、後ろの渦の列が曲がる。",
+  "desc_en": "Water flows left to right past a round post, and eddies spinning one way and then the other peel off behind it in turn. Grab the post to move it; press anywhere else to put a small post there and give it a wake of its own.",
+  "added": "2026-06-19"
+}

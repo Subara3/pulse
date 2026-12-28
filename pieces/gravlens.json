@@ -1,0 +1,8 @@
+{
+  "title": "GRAVLENS",
+  "ja": "重力レンズのシミュレーション",
+  "group": "light",
+  "desc": "方眼と星の手前に見えない重い点があり、そのまわりで方眼が曲がって見える。点の真後ろにある星は輪の形に引き伸ばされる。押すと重い点が指の下へ移り、なぞると指についてくる。",
+  "desc_en": "Stars and a drafting grid drift slowly past an invisible heavy point, and the grid bends around it. A star passing right behind it is stretched into a thin ring of light. Drag and the mass follows your finger.",
+  "added": "2026-04-19"
+}

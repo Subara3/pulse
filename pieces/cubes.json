@@ -1,0 +1,8 @@
+{
+  "title": "CUBES",
+  "ja": "転がる立方体の段々の山",
+  "group": "lattice",
+  "desc": "段々に積まれた立方体の上を、何十個もの立方体が1個ずつ転がっていく。別の場所に着くとそこに積まれ、山と谷の形が少しずつ変わる。押すとまわりの柱が水色になって持ち上がり、立方体が転がって集まってきて、なぞると持ち上がった山が指についてくる。",
+  "desc_en": "Dozens of cubes tumble one at a time across a stepped landscape built of cubes. Each settles somewhere new, so the hills and hollows slowly change shape. Press and the columns around your finger rise in cyan while cubes roll in to gather there; drag and the raised hill follows you.",
+  "added": "2026-12-26"
+}

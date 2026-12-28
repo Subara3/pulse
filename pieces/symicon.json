@@ -1,0 +1,8 @@
+{
+  "title": "SYMICON",
+  "ja": "回転対称のカオス模様",
+  "group": "fractal",
+  "desc": "回転対称の模様が画面の中央でゆっくり回りながら、少しずつ形を変える。押すとそこの模様が押し広げられて水色に光り、なぞると模様が指の向きに流される。",
+  "desc_en": "A rotationally symmetric pattern turns slowly in the middle of the screen, its shape shifting little by little. Where you touch, the pattern is magnified and tinted pale blue.",
+  "added": "2026-06-08"
+}

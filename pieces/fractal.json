@@ -1,0 +1,8 @@
+{
+  "title": "FRACTAL",
+  "ja": "マンデルブロ集合の拡大",
+  "group": "fractal",
+  "desc": "黒い図形の縁にある細かな枝模様に向かって、画面がゆっくり拡大し続ける。押すといちばん近い縁へ拡大の行き先が移り、指の下の丸い窓にその点から決まる別の図形が映る。なぞると図形が指についてずれる（マンデルブロ集合とジュリア集合）。",
+  "desc_en": "The screen keeps slowly zooming into the fine branching detail along the edge of a dark shape. Press and the zoom heads for the nearest edge, while a round window under your finger shows a second shape set by that point. Drag and the shape slides along with your finger (the Mandelbrot and Julia sets).",
+  "added": "2026-01-29"
+}

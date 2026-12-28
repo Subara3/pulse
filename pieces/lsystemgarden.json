@@ -1,0 +1,8 @@
+{
+  "title": "L-SYSTEM GARDEN",
+  "ja": "Lシステムで育つ草木",
+  "group": "grow",
+  "desc": "画面の下から草や木が少しずつ伸びて、風が吹くたびに左右になびく。押すとそこで綿毛がはじけて散り、真下から新しい芽が伸びる。なぞると、指の通った跡の枝が押し倒される。",
+  "desc_en": "Grasses and ferns grow slowly up from the bottom of the screen and sway as gusts pass over them. Moving your finger stirs the plants nearby; pressing makes a new sprout grow there.",
+  "added": "2026-03-03"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "RECAMÁN",
+  "ja": "レカマンの数列",
+  "group": "number",
+  "desc": "戻れるときは戻り、戻れないときは進む。この決まりで、一本の線の上に半円を重ねていく。押した位置からは大きな半円の道がもう一本伸び、なぞると指が通った弧が光る。",
+  "desc_en": "Step back if you can, step forward if you can't: half-circles pile up above and below a single line. Touch anywhere and a second path starts from that spot by the same rule.",
+  "added": "2026-04-25"
+}

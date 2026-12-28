@@ -1,0 +1,8 @@
+{
+  "title": "SPIROGRAPH",
+  "ja": "歯車で描くスピログラフ",
+  "group": "curve",
+  "desc": "大きな歯車の内側を小さな歯車が転がり、穴に差したペンが輪の重なった線を描く。1本描き終えるたびにペンの穴が変わり、線が重なっていく。押すと指のまわりの線が太い水色に光り、歯車がその方向まで転がって線を描く。押したまま円に沿って動かすと、歯車が指についてくる。",
+  "desc_en": "A small gear rolls inside a large ring, and a pen in one of its holes traces overlapping loops. Each finished curve switches to another hole so the lines stack up; drag around the circle to turn the gear by hand, or tap to pick a different hole.",
+  "added": "2026-02-21"
+}

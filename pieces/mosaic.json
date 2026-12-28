@@ -1,0 +1,8 @@
+{
+  "title": "MOSAIC",
+  "ja": "石を並べたモザイク",
+  "group": "tile",
+  "desc": "小さな四角い石が、いくつかの曲線に沿って何列にも並んで床を埋めている。曲線がゆっくり動くと石の列も一緒に曲がり、ところどころで丸い列の模様が並べ直される。押すとまわりの石が水色に光って指を囲む輪の列に並び直し、なぞると指の跡に沿って石の列ができる。",
+  "desc_en": "Small square stones fill the floor in rows that follow a few curves, and as the curves slowly shift the rows bend with them while round patches of rows are laid again here and there. Press and the stones around your finger glow cyan and rearrange into rings around it; drag and a row of stones forms along your path.",
+  "added": "2026-12-04"
+}

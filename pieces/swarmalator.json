@@ -1,0 +1,8 @@
+{
+  "title": "SWARMALATOR",
+  "ja": "群れながら同期する粒",
+  "group": "swarm",
+  "desc": "短い線の粒が、向きの近いものどうしで集まって輪になり、全体の向きがゆっくり回り続ける。押したところの線は白く長くなって向きを変え、なぞると輪がそちらへ引き寄せられてたわむ。",
+  "desc_en": "Short line segments gather with the ones pointing the same way and form a ring. Going once around the ring turns the segments through a full circle, and all of them keep slowly rotating together. Touch to pull the ring toward your finger; let go and it settles back.",
+  "added": "2026-06-25"
+}

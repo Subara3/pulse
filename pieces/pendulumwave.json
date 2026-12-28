@@ -1,0 +1,8 @@
+{
+  "title": "PENDULUMWAVE",
+  "ja": "振り子の波",
+  "group": "force",
+  "desc": "長さが少しずつ違う振り子が一列に並んで揺れている。揃っていた動きがずれて波の形になり、一定時間ごとにまた揃う。押すと近くの振り子が指のほうへ引き寄せられ、離すと大きく揺れ出す。なぞると通り道の振り子が順にはじかれる。",
+  "desc_en": "A row of pendulums with slightly different lengths swings together; their motion drifts apart into wave shapes and comes back into line at regular intervals. Drag sideways to turn the view, or tap to release them all again from the same spot.",
+  "added": "2026-03-25"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "LENIA",
+  "ja": "なめらかなライフゲーム",
+  "group": "lattice",
+  "desc": "点の集まりでできた丸い形がいくつか、後ろに薄い跡を残しながらゆっくり進んでいく。ぶつかると混ざったり消えたりする。押したところに新しい形が1つ置かれ、なぞった跡には点の筋が残る。",
+  "desc_en": "A few round shapes made of tiny dots glide slowly across the screen, leaving faint trails. When they collide they merge or vanish. Touch places a new one.",
+  "added": "2026-04-03"
+}

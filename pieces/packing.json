@@ -1,0 +1,8 @@
+{
+  "title": "CIRCLE PACKING",
+  "ja": "円充填",
+  "group": "tile",
+  "desc": "空いた場所に小さな円ができ、隣の円に触れるまで大きくなって止まる。古い円は縮んで消え、空いた場所にまた新しい円ができる。押しているあいだはそこの円が大きくなり、ぶつかった円が縮む。",
+  "desc_en": "Small circles appear in empty space and grow until they touch a neighbor. Old circles shrink away, and new ones fill the gaps they leave. Press and hold to grow a circle that pushes the others back.",
+  "added": "2026-02-18"
+}

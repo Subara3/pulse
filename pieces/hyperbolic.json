@@ -1,0 +1,8 @@
+{
+  "title": "HYPERBOLIC",
+  "ja": "双曲幾何のタイル張り",
+  "group": "tile",
+  "desc": "円の中に同じ形の七角形のタイルが敷かれ、縁に近いタイルほど小さく描かれる。並びはゆっくり流れ、縁へ消えたタイルと入れ替わりに反対側から新しいタイルが出てくる。触るとまわりのタイルが光り、触ったタイルが円の中央へ寄ってくる。なぞると、なぞった道のタイルが光る。",
+  "desc_en": "A disk is tiled with identical heptagons that are drawn smaller the closer they sit to the rim. The pattern keeps drifting: tiles vanish into the rim while new ones come in from the other side. Drag to pull the whole pattern around; the tile you touch lights up.",
+  "added": "2026-04-16"
+}

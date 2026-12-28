@@ -1,0 +1,8 @@
+{
+  "title": "FLOCK",
+  "ja": "鳥の群れのシミュレーション",
+  "group": "swarm",
+  "desc": "数百羽の鳥がひとかたまりで飛び、向きを揃えながら画面の中を大きく旋回する。押したところから鳥が輪になって飛び立ち、なぞると指の跡に沿って鳥が飛び出して群れに加わる。",
+  "desc_en": "Hundreds of birds fly as one flock, turning together in wide loops across the screen. Touch the sky and the birds swerve away, splitting the flock until it closes up again.",
+  "added": "2026-02-03"
+}

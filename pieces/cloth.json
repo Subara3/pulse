@@ -1,0 +1,8 @@
+{
+  "title": "CLOTH",
+  "ja": "風に揺れる布のシミュレーション",
+  "group": "force",
+  "desc": "上の棒から布が垂れ下がり、風でゆっくりふくらんだりしぼんだりする。押すとその部分がへこみ、なぞると動かした向きに布が引っぱられる。",
+  "desc_en": "A sheet hangs from a rod and slowly billows and falls back in the wind. Press it to make a dent, and drag to pull the cloth along with your finger.",
+  "added": "2026-02-23"
+}

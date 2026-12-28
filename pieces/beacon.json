@@ -1,0 +1,8 @@
+{
+  "title": "BEACON",
+  "ja": "霧の海を照らす灯台",
+  "group": "light",
+  "desc": "夜の海に霧が流れ、灯台の光の帯がゆっくり回って、通ったところの霧と小舟を照らしていく。押すと光の帯が指のほうへ向いてそこの霧が水色に光り、なぞると霧が指の動いた向きに流されて、光の帯が指についてくる。",
+  "desc_en": "Fog drifts over the night sea while a lighthouse beam turns slowly, lighting the fog and the small boats it passes. Press and the beam swings toward your finger and the fog there glows cyan; drag and the fog is pushed along while the beam follows.",
+  "added": "2026-12-11"
+}

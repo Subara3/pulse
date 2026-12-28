@@ -1,0 +1,8 @@
+{
+  "title": "FIREWORKS",
+  "ja": "夜空の打ち上げ花火",
+  "group": "fractal",
+  "desc": "夜空に花火が開き、火の粉の1つ1つがまた同じ形の小さな花火になって開く。それがもう一度くり返されて消え、下の川に光が逆さに映る。押すとそこで水色の花火が開いてまわりの火の粉が押しのけられ、なぞると指の跡に沿って小さな花火が次々に開く。",
+  "desc_en": "Fireworks open over a river, and every spark opens again into a smaller firework of the same shape, then once more before it fades. Press and a cyan one opens under your finger and pushes nearby sparks aside; drag and small ones open along your path.",
+  "added": "2026-12-25"
+}

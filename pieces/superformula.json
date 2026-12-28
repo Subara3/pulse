@@ -1,0 +1,8 @@
+{
+  "title": "SUPERFORMULA",
+  "ja": "スーパーフォーミュラの曲線",
+  "group": "curve",
+  "desc": "大きさの違う閉じた曲線が何十本も重なり、円、星形、花びら形、角の丸い四角へと、外側から順に形を変えていく。押すと押した方角の線が指の位置まで伸びて水色に光り、そこから輪が広がって全部の線を揺らしていく。ドラッグすると、伸びた線が指についてくる。",
+  "desc_en": "Dozens of nested closed curves shift from circle to star to petal to rounded square, the change rolling inward from the outermost line. Drag to sharpen or soften the corners and swell the shape; tap to move on to the next form.",
+  "added": "2026-03-22"
+}

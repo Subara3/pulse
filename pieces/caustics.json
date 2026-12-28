@@ -1,0 +1,8 @@
+{
+  "title": "CAUSTICS",
+  "ja": "水底に揺れる光の網目",
+  "group": "light",
+  "desc": "水面の波で曲げられた光が、底に明るい網目の模様を作ってゆっくり揺れている。押すとその場所の水面がくぼんで光が寄り、そこから輪が広がって、網目に輪の形の光が加わる。",
+  "desc_en": "Light bent by the waves on the surface gathers into a bright net on the floor below, swaying slowly. Touch the water and a ring spreads from that spot, adding a ring of light to the net.",
+  "added": "2026-02-25"
+}

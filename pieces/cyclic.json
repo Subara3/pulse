@@ -1,0 +1,8 @@
+{
+  "title": "CYCLIC",
+  "ja": "循環セルオートマトン",
+  "group": "lattice",
+  "desc": "短い線が画面いっぱいに並び、明るい帯が渦を巻きながら外へ広がっていく。押したところに新しい渦の中心ができ、なぞった跡からは新しい波が両側へ広がる。",
+  "desc_en": "Short strokes fill the screen, and bright bands spiral outward through them. Touch sets a new spiral centre, and bands start spreading from there too.",
+  "added": "2026-08-24"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "HARMONOGRAPH",
+  "ja": "2つの振り子で描くハーモノグラフ",
+  "group": "curve",
+  "desc": "2つの振り子につながったペンが、楕円を少しずつ回しながら重ねて描く。揺れが弱まるにつれて、線は中心へ縮んでいく。押さえるとペンが指の位置に来て、なぞったとおりに線を引き、放すとそこから振り子が大きく揺れ出して、すぐに新しい模様を描き上げる。",
+  "desc_en": "A pen driven by two pendulums draws slowly turning ellipses on top of each other, shrinking toward the centre as the swing dies down. Drag to push a pendulum and the line swings wider in that direction.",
+  "added": "2026-04-21"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "MAZE",
+  "ja": "迷路の自動生成",
+  "group": "mind",
+  "desc": "1か所から通路がのびて迷路ができていく。できあがると光の点が入口から通路をたどり、行き止まりでは引き返しながら出口まで進む。触ると、そこから通路に沿って光が広がる。まだ迷路のない場所を触ると、そこから新しい通路が育つ。",
+  "desc_en": "Passages branch out from a single point until a maze fills the screen. Then a point of light sets off from the entrance, backing up at dead ends, until it reaches the exit and lights the path. Touch anywhere and light spreads out along the corridors from there.",
+  "added": "2026-01-29"
+}

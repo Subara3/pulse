@@ -1,0 +1,8 @@
+{
+  "title": "APOLLONIAN",
+  "ja": "アポロニウスのギャスケット",
+  "group": "fractal",
+  "desc": "大きな円の中が、互いに接する大小の円ですき間なく埋まっている。全体はゆっくり動き、円の大きさが入れ替わっていく。押すとその円が水色になり、大きくなりながら中央へ寄る。なぞると通った円が順に灯る。",
+  "desc_en": "A large circle is packed with smaller tangent circles of every size, and the whole packing slowly moves while the circles trade sizes. The circle you touch turns pale blue and grows as it moves to the center.",
+  "added": "2026-03-12"
+}

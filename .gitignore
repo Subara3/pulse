@@ -8,3 +8,8 @@ logs/
 .vscode/
 *.swp
 *.swo
+
+# 撮影用
+node_modules/
+shots/
+.tmp/

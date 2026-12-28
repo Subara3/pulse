@@ -1,0 +1,8 @@
+{
+  "title": "STAR TRAIL",
+  "ja": "夜空を回る星の軌跡",
+  "group": "light",
+  "desc": "夜空の星が空の一点を中心にゆっくり回り、通った跡が何重もの円の弧になって山の上に重なっていく。押すとまわりの星が水色に光ってそこから流れ星が飛び、なぞると空全体が指の動いた向きに引きずられて、すべての光の跡が同じ形に曲がる。",
+  "desc_en": "Stars turn slowly around one point in the night sky, and their paths pile up as rings of arcs above the hills. Press and the nearby stars glow cyan as a shooting star leaves your finger; drag and the whole sky is pulled along, so every trail bends into the same shape.",
+  "added": "2026-12-19"
+}

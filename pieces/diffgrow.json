@@ -1,0 +1,8 @@
+{
+  "title": "DIFFGROW",
+  "ja": "折りたたまれて育つ線",
+  "group": "grow",
+  "desc": "小さな輪の線が少しずつ長くなり、線どうしが押し合って、曲がりくねった模様に折りたたまれていく。少し前の輪郭は細い線で残る。押すと指のまわりの線が円く押しのけられ、なぞると指の通った跡に沿って線がよける。",
+  "desc_en": "A small closed loop slowly lengthens, and as its sides push against each other it folds into winding ridges. Earlier outlines remain as faint lines inside. Pressing with a finger pushes the line aside, and that part grows faster.",
+  "added": "2026-04-11"
+}

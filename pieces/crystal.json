@@ -1,0 +1,8 @@
+{
+  "title": "CRYSTAL",
+  "ja": "雪の結晶の成長",
+  "group": "grow",
+  "desc": "画面の中央で雪の結晶が六つの方向へ育ち、育ちきると消えて次の結晶が育ちはじめる。押すとそこに小さな結晶がすぐにでき、なぞるとそちら側の枝がよく伸びる。",
+  "desc_en": "A snowflake grows outward in six directions from the center, then melts away and a new one begins. Tracing with your finger adds moisture so the branches on that side grow faster; a tap starts a new crystal.",
+  "added": "2026-04-23"
+}

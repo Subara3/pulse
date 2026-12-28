@@ -1,0 +1,8 @@
+{
+  "title": "GRADIENT",
+  "ja": "勾配降下法",
+  "group": "mind",
+  "desc": "等高線の地図の上に粒が落ち、いちばん急な下り坂の方向へ転がって、谷底を行き過ぎたり戻ったりしながら止まる。地形はゆっくり変わるので、止まった粒もまた動き出す。押したところに深いくぼみができて近くの粒が転がりこみ、なぞった跡にも浅いくぼみが残る。",
+  "desc_en": "Beads drop onto a contour map, roll down the steepest slope, and settle at the bottom of a valley after overshooting and swinging back. The terrain shifts slowly, so settled beads start rolling again. Press to sink a hollow and draw nearby beads into it.",
+  "added": "2026-05-08"
+}

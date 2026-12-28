@@ -1,0 +1,8 @@
+{
+  "title": "BILLIARD",
+  "ja": "ビリヤード台の玉の軌跡",
+  "group": "chaos",
+  "desc": "角の丸い長方形の台の中を、玉が壁で跳ね返りながら走り続け、通った跡の直線が重なって台を埋めていく。押したところからは玉が全方向へ一斉に走り出し、なぞるとその向きへ玉が流れ出す。台を楕円や円に替えると、跡の通る範囲が決まった帯に限られる。",
+  "desc_en": "Balls bounce around a rounded-rectangle table, and their straight paths pile up until the table fills in. Press and pull to launch a new ball in that direction; switch to an ellipse or circle and the paths stay inside fixed bands.",
+  "added": "2026-03-21"
+}

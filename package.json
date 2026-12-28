@@ -1,0 +1,12 @@
+{
+  "name": "pulse",
+  "private": true,
+  "description": "PULSE の撮影・検査用。サイト本体は PHP と素の JS で、ビルドはない。",
+  "scripts": {
+    "serve": "php -S 127.0.0.1:8899 router.php",
+    "shoot": "node scripts/shoot.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

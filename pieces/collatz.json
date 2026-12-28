@@ -1,0 +1,8 @@
+{
+  "title": "COLLATZ",
+  "ja": "コラッツ予想の木",
+  "group": "number",
+  "desc": "偶数なら半分に、奇数なら3倍して1を足す。これを繰り返すとどの数も1になり、その道筋を束ねると海藻のような枝になる。触ると近くの枝の束が指のほうへ寄り、触れた枝から根元までの道が水色に光る。",
+  "desc_en": "Halve it, or triple it and add one, and every number eventually reaches 1. Bundle those paths together and they grow into swaying seaweed; touch a strand and its route back to the root lights up.",
+  "added": "2026-02-12"
+}

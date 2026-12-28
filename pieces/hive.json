@@ -1,0 +1,8 @@
+{
+  "title": "HIVE",
+  "ja": "ミツバチの巣作り",
+  "group": "grow",
+  "desc": "上の枝から垂れた蜂の巣に、ミツバチが六角形の部屋を1つずつ足して、巣が下へ伸びていく。押すとそこに水色の部屋がまとめてでき、なぞると指の跡に沿って部屋が並ぶ。",
+  "desc_en": "Combs hang from a branch at the top, and bees add hexagonal cells one at a time so each comb grows downward. Press and a patch of cyan cells forms there; drag and cells line up along your path.",
+  "added": "2026-11-12"
+}

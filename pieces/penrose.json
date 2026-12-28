@@ -1,0 +1,8 @@
+{
+  "title": "PENROSE",
+  "ja": "ペンローズタイル",
+  "group": "tile",
+  "desc": "太い菱形と細い菱形の2種類のタイルで敷き詰めた床に、画面がゆっくり近づいていく。近づくとタイルが細かいタイルに分かれるが、同じ並びがくり返し出てくることはない。触ると、触ったところから周りのタイルが順に光る。",
+  "desc_en": "The view slowly closes in on a floor of thick and thin rhombus tiles. As it gets closer, each tile splits into smaller ones, and the same arrangement never comes back. Touch the floor and the tiles around that spot light up one after another.",
+  "added": "2026-01-29"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "INK",
+  "ja": "水に落ちるインク",
+  "group": "flow",
+  "desc": "水の中にインクのしずくが落ちて輪になって沈む。遅くなった輪は3つか4つの小さな輪に分かれ、それがまた分かれて、枝分かれした房になって薄れていく。押すとそこに水色のしずくが落ちてまわりの輪が押しのけられ、なぞると水が指の向きに流れて輪がついてくる。",
+  "desc_en": "Drops of ink sink through still water as rings, and each ring slows down and breaks into three or four smaller rings that break up again, until the drop hangs as a branching tassel and fades. Press to drop a cyan bead of ink that pushes nearby rings aside; drag and the water flows with your finger, carrying the rings along.",
+  "added": "2026-12-14"
+}
