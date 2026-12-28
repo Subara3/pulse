@@ -46,31 +46,40 @@ vec3 shade(int i, float h, float x) {
   c += uPal[6] * exp(-u * 13.) * 1.1;
   return c * I * smoothstep(XR * 1.5, XR * .8, abs(x));
 }
+/* 視線が幕を横切ったところ。場所を詰めてから、斜めに長く通るほど明るくする（ひだの縁が光る） */
+vec3 crossing(int i, float hs, float a, float b) {
+  if (hs < 0.) return vec3(0.);
+  float fa = b * (hs - .03) - curve(i, a * (hs - .03)), fb = b * (hs + .03) - curve(i, a * (hs + .03));
+  float sl = (fb - fa) / .06;
+  hs -= .5 * (fa + fb) / (abs(sl) > .05 ? sl : (sl < 0. ? -.05 : .05));
+  return shade(i, hs, a * hs) * min(1.5 / pow(abs(sl) + .02, .65), 3.6);
+}
 vec3 aurora(vec3 rd) {
   float a = rd.x / rd.y, b = rd.z / rd.y;
   vec3 col = vec3(0.);
   const float H0 = .9, DH = .16, TH = .13;
   for (int i = 0; i < 4; i++) {
     float f2 = 1., fp = b * H0 - curve(i, a * H0);
+    vec3 hit = vec3(-1.);      // 横切った高さ（3 回まで）
+    vec2 gz = vec2(0.);        // かすめた高さと近さ
+    int n = 0;
     for (int k = 1; k <= 15; k++) {
       float h = H0 + DH * float(k);
       float f = b * h - curve(i, a * h);
       if (fp * f < 0.) {
-        /* 視線が幕を横切った。場所を詰めてから、斜めに長く通るほど明るくする（ひだの縁が光る） */
         float hs = h - DH * f / (f - fp);
-        float fa = b * (hs - .03) - curve(i, a * (hs - .03)), fb = b * (hs + .03) - curve(i, a * (hs + .03));
-        float sl = (fb - fa) / .06;
-        hs -= .5 * (fa + fb) / (abs(sl) > .05 ? sl : sign(sl) * .05 + 1e-4);
-        col += shade(i, hs, a * hs) * min(1.5 / pow(abs(sl) + .02, .65), 3.6);
+        if (n == 0) hit.x = hs; else if (n == 1) hit.y = hs; else hit.z = hs;
+        n++;
       } else if (k > 1 && (fp - f2) * (f - fp) < 0.) {
-        /* 横切らずにかすめたところ。幕には厚みがあるので、ひだの縁はやわらかく光る */
         float cv = f - 2. * fp + f2;
-        float fm = fp - (f - f2) * (f - f2) / (8. * cv), hm = h - DH - DH * .5 * (f - f2) / cv;
-        float g = 1. - abs(fm) / TH;
-        if (g > 0.) col += shade(i, hm, a * hm) * g * g * 5.;
+        float g = 1. - abs(fp - (f - f2) * (f - f2) / (8. * cv)) / TH;
+        if (g > gz.y) gz = vec2(h - DH - DH * .5 * (f - f2) / cv, g);
       }
       f2 = fp; fp = f;
     }
+    col += crossing(i, hit.x, a, b) + crossing(i, hit.y, a, b) + crossing(i, hit.z, a, b);
+    /* 横切らずにかすめたところ。幕には厚みがあるので、ひだの縁はやわらかく光る */
+    if (gz.y > 0.) col += shade(i, gz.x, a * gz.x) * gz.y * gz.y * 5.;
   }
   return col;
 }

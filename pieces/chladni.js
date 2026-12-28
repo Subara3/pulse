@@ -85,7 +85,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
 
     /* 粗いマス目で砂の混み具合を数える。混みすぎたところの砂は散って、線に沿ってならされる */
     var CS = 8 * unit, GW = Math.ceil(W / CS) + 1, GH = Math.ceil(H / CS) + 1;
-    var cnA = new Uint16Array(GW * GH), cnB = new Uint16Array(GW * GH), thPrev = 0, stir = 0;
+    var cnA = new Uint16Array(GW * GH), cnB = new Uint16Array(GW * GH), stir = 0;
 
     /* 砂の色: 金から白金へ 8 段。払われた砂は明るい白金 */
     var cols = [], hot = [];

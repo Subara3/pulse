@@ -151,12 +151,12 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
             if (b > 1) b = 1;
             var m = b * 0.2;
             tmp[0] = col[0] + (white[0] - col[0]) * m; tmp[1] = col[1] + (white[1] - col[1]) * m; tmp[2] = col[2] + (white[2] - col[2]) * m;
-            g.line(x0, y0, x1, y1, w + b * 1.9, tmp, a + b * 0.32 * lift);
-          } else g.line(x0, y0, x1, y1, w, col, a);
+            g.seg(x0, y0, x1, y1, w + b * 1.9, tmp, a + b * 0.32 * lift);
+          } else g.seg(x0, y0, x1, y1, w, col, a);
         }
         if (gr === cur && n > 0) {
           penAt(gr, gr.holes[h], sNow, pen);
-          g.line(p[2 * n - 2], p[2 * n - 1], pen[2], pen[3], 3.2, col, a0 + 0.4);
+          g.seg(p[2 * n - 2], p[2 * n - 1], pen[2], pen[3], 3.2, col, a0 + 0.4);
           g.dot(pen[2], pen[3], 12, col, 0.75 * rigA);
           g.dot(pen[2], pen[3], 3, white, rigA, 0);
         }

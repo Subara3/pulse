@@ -146,7 +146,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         }
         var q = Math.min(1, Math.sqrt(vs / N) / 0.9);
         open += (q - open) * Math.min(1, dt * 3);
-        var la = (0.05 + 0.45 * open) * fade;
+        var la = (0.07 + 0.6 * open) * fade;
 
         c.lineCap = 'round'; c.lineJoin = 'round';
         c.lineWidth = Math.max(1.2, L * 0.011);
@@ -158,9 +158,10 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           var px = PX[i], py = PY[i];
           if (px === px) {
             var sp = Math.hypot(x2 - px, y2 - py);
-            if (sp < L * 1.2) {
-              g.line(px, py, x2, y2, 3, tipCol[i], Math.min(la, la * (0.3 + sp * 0.12)));
-              g.line(px, py, x2, y2, 16, tipCol[i], la * 0.06, 1);
+            /* 止まっている先端は描かない（残像の中で積もって白く飛ぶ） */
+            if (sp > 0.3 && sp < L * 1.2) {
+              g.seg(px, py, x2, y2, 3, tipCol[i], Math.min(la, la * (0.3 + sp * 0.12)));
+              g.seg(px, py, x2, y2, 16, tipCol[i], la * 0.06, 1);
             }
           }
           PX[i] = x2; PY[i] = y2;
@@ -186,7 +187,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         var pr = Math.max(7, L * 0.045), pg = c.createRadialGradient(OX - pr * 0.3, OY - pr * 0.3, pr * 0.1, OX, OY, pr);
         pg.addColorStop(0, S.col(6)); pg.addColorStop(0.45, S.col(5)); pg.addColorStop(1, S.mixc(5, 0, 0.7));
         c.fillStyle = pg; c.beginPath(); c.arc(OX, OY, pr, 0, 6.283); c.fill();
-        if (held) g.dot(held.x, held.y, 70, S.pal[5], 0.012);
+        if (held) g.dot(held.x, held.y, 70, S.pal[5], 0.006);
       },
       uniforms: function () { return { uC: [OX, OY], uL: L, uOpen: open }; },
       down: function (p) {

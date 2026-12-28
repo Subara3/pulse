@@ -204,10 +204,10 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       var x0 = X(b.x, b.y), y0 = Y(b.x, b.y), nb = go(b, s), x1 = X(b.x, b.y), y1 = Y(b.x, b.y), col = S.pal[b.ci];
       if (nb) {
         var i = (b.head - 1 + b.cap) % b.cap, hx = X(b.bx[i], b.by[i]), hy = Y(b.bx[i], b.by[i]);
-        if (nb === 1) g.line(x0, y0, hx, hy, r, col, a, 1);
-        g.line(hx, hy, x1, y1, r, col, a, 1);
+        if (nb === 1) g.seg(x0, y0, hx, hy, r, col, a, 1);
+        g.seg(hx, hy, x1, y1, r, col, a, 1);
         g.dot(hx, hy, r * 2.2, col, a * 2.2);
-      } else g.line(x0, y0, x1, y1, r, col, a, 1);
+      } else g.seg(x0, y0, x1, y1, r, col, a, 1);
       return nb;
     }
 

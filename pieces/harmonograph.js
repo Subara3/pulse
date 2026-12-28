@@ -78,13 +78,13 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           j = start + i; if (j >= NS) j -= NS; k = j + 1; if (k >= NS) k -= NS;
           l = Math.floor((i + NS - count) / NS * LUT); if (l < 0) l = 0;
           col[0] = colL[l * 3]; col[1] = colL[l * 3 + 1]; col[2] = colL[l * 3 + 2];
-          g.line(X[j], Y[j], X[k], Y[k], wL[l], col, aL[l]);
+          g.seg(X[j], Y[j], X[k], Y[k], wL[l], col, aL[l]);
         }
         /* いちばん新しい点から、いまのペン先まで */
         var hx = px, hy = py;
         if (!held) { pos(acc, o2); hx = cx + o2[0] * AX; hy = cy + o2[1] * AY; }
         j = (head - 1 + NS) % NS;
-        g.line(X[j], Y[j], hx, hy, 2.6, S.pal[5], 0.7);
+        g.seg(X[j], Y[j], hx, hy, 2.6, S.pal[5], 0.7);
         g.dot(hx, hy, 15 + grab * 14, S.pal[4], 0.75);
         g.dot(hx, hy, 3.4, S.pal[5], 1, 0);
         penU[0] = hx; penU[1] = hy; penU[2] = 1 + grab * 2;

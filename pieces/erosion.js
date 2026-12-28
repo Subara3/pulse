@@ -47,7 +47,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   float n0 = n2(q) + .5 * n2(q * 2.3 + 7.);
   vec2 dn = vec2(n2(q + vec2(.6, 0.)) + .5 * n2(q * 2.3 + vec2(8.4, 7.)) - n0, n2(q + vec2(0., .6)) + .5 * n2(q * 2.3 + vec2(7., 8.4)) - n0);
   float slope = length(gr);
-  vec3 n = normalize(vec3(-(gr * 15. + dn * (.25 + .5 * smoothstep(.25, .7, t))), 1.));
+  vec3 n = normalize(vec3(-(gr * 26. + dn * (.3 + .6 * smoothstep(.25, .7, t))), 1.));
   vec3 L = normalize(vec3(-.6, -.62, .5));
   float dif = max(dot(n, L), 0.);
   /* 尾根が谷へ落とす影: 光のほうへ少しずつたどって、地面が光線より高ければ影 */
@@ -57,12 +57,12 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     float hh = HH(uv + ld * float(i));
     shd = min(shd, smoothstep(-.035, .012, (h + float(i) * uHi * .03 - hh) / uHi));
   }
-  float lit = .34 + 1.0 * dif * (.35 + .65 * shd);
+  float lit = .3 + 1.25 * dif * (.3 + .7 * shd);
 
   /* 陸の色: 砂浜 → 緑の低地 → 黄土の高地 → 岩 → 雪 */
   float tn = t + (rough - .5) * .14;
-  vec3 green = mix(uPal[3], uPal[3] * .55 + uPal[1] * .12, smoothstep(.35, .7, fbm2(xy * .011 + 5.)));
-  vec3 c = mix(uPal[4] * 1.05, green, smoothstep(.012, .06, t));
+  vec3 green = mix(uPal[3], uPal[3] * .5 + uPal[1] * .14, smoothstep(.3, .68, fbm2(xy * .013 + 5.)));
+  vec3 c = mix(uPal[4] * 1.05, green, smoothstep(.004, .026, t + (rough - .5) * .02));
   c = mix(c, uPal[4] * .82, smoothstep(.3, .52, tn));
   c = mix(c, uPal[5], smoothstep(.5, .74, tn));
   c = mix(c, uPal[5] * .75, smoothstep(.045, .11, slope) * smoothstep(.15, .4, t) * .55);
@@ -76,7 +76,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   float shim = .8 + .2 * sin(sn2(xy * .05) * 6. + uT * 2.4);
   c = mix(c, (uPal[2] * .8 + uPal[7] * .3) * shim * (.55 + .45 * lit), rv * .92);
   c += uPal[7] * rv * smoothstep(.3, .8, s.b) * .25;
-  c += (uPal[7] * 1.3 + uPal[6] * .3) * smoothstep(.02, .5, s.a) * land;
+  c += (uPal[7] * .8 + uPal[6] * .15) * smoothstep(.02, .6, s.a) * land;
 
   /* 海: 岸に近いほど浅く明るい。波が岸へ寄せる */
   float dc = -h / .01;
@@ -85,16 +85,16 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   sea = mix(sea, uPal[0] * 1.5 + uPal[1] * .32, smoothstep(5., 30., dc + wv * 2.));
   float foam = smoothstep(.7, 1., sin(dc * 1.7 - uT * 1.0 + wv * 2.5)) * exp(-max(dc, 0.) * .38);
   sea += uPal[6] * foam * .34 + uPal[6] * smoothstep(.55, .0, abs(dc - .25)) * .3;
-  sea += uPal[2] * .1 * sn2(xy * .05 - vec2(uT * .12, 0.)) + uPal[7] * .5 * s.a;
-  sea += uPal[6] * step(.9972, h21(floor(xy / 2.) + floor(uT * 3.))) * .35 * smoothstep(1., 6., dc);
+  sea *= .9 + .16 * sn2(xy * .011 - vec2(uT * .06, uT * .02)) + .06 * sn2(xy * .04 + vec2(uT * .1, 0.));
+  sea += uPal[6] * step(.9985, h21(floor(xy / 2.) + floor(uT * 2.))) * .3 * smoothstep(1., 6., dc);
   c = mix(sea, c, land);
 
   /* 雲とその影がゆっくり横切る */
   vec2 cp = p * 1.15 + vec2(uT * .022, uT * .008);
-  float cs = smoothstep(.56, .8, fbm2(cp + vec2(.07, .08)));
-  float cl = smoothstep(.58, .84, fbm2(cp));
-  c *= 1. - .42 * cs;
-  c = mix(c, uPal[6] * .92, cl * .5);
+  float cs = smoothstep(.58, .82, fbm2(cp + vec2(.07, .08)));
+  float cl = smoothstep(.6, .88, fbm2(cp));
+  c *= 1. - .36 * cs;
+  c = mix(c, uPal[6] * 1.12, cl * .34);
   float tg = exp(-dot(xy - uPtr.xy, xy - uPtr.xy) / 9000.) * uPtr.w;
   c += uPal[7] * tg * .1;
   return vec4(c, 1.);
@@ -105,7 +105,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     var NX = Math.ceil(W / CS) + 1, NY = Math.ceil(H / CS) + 1, N = NX * NY;
     var h = new Float32Array(N), up = new Float32Array(N), jit = new Float32Array(N), A = new Float32Array(N), WA = new Float32Array(N),
         tmp = new Float32Array(N), boost = new Float32Array(N), rec = new Int32Array(N), order = new Int32Array(N), seen = new Uint8Array(N),
-        heapH = new Float32Array(N), heapI = new Int32Array(N), sd = new Float32Array(N), que = new Int32Array(N), data = new Float32Array(N * 4);
+        heapH = new Float32Array(N), heapI = new Int32Array(N), sd = new Float32Array(N), que = new Int32Array(N), data = new Float32Array(N * 4), bias = new Float32Array(N * 8);
     var NB8 = [-1, 1, -NX, NX, -NX - 1, -NX + 1, NX - 1, NX + 1], DX8 = [-1, 1, 0, 0, -1, 1, -1, 1], D8 = [1, 1, 1, 1, 1.414, 1.414, 1.414, 1.414];
     var T = 0, hi = 1, sl = 0.01, seed = 1, ox = 0, oy = 0, snap = 1, tick = 0, lastPing = 0;
 
@@ -128,8 +128,8 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       for (var j = j0; j < j1; j++) for (var i = 0; i < NX; i++) {
         var x = i / NY * 2.4, y = j / NY * 2.4, dx = (i / NX - 0.5) * 2, dy = (j / NY - 0.5) * 2;
         var r = Math.sqrt(dx * dx * ax + dy * dy * ay);
-        var coast = 0.84 + (fbm(x * 0.9 + 21 + ox + dxT * 0.3, y * 0.9 + 4 + oy, 3) - 0.5) * 0.6;
-        var ed = (coast - r) / 0.3;
+        var coast = 0.8 + (fbm(x * 0.75 + 21 + ox + dxT * 0.3, y * 0.75 + 4 + oy, 4) - 0.47) * 1.5;
+        var ed = (coast - r) / 0.26;
         ed = ed < 0 ? 0 : ed > 1 ? 1 : ed * ed * (3 - 2 * ed);
         var ee = Math.min(i, j, NX - 1 - i, NY - 1 - j) / 5;
         if (ee < 1) ed *= ee;
@@ -182,7 +182,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         for (var d = 0; d < 8; d++) {
           var nk = k + NB8[d];
           if (nk < 0 || nk >= N) continue;
-          var sp = (hk - h[nk]) / D8[d];
+          var sp = (hk - h[nk]) / D8[d] * bias[k * 8 + d];   // マスごとの癖で、川筋が曲がりくねる
           if (sp > bs) { bs = sp; best = nk; }
         }
         rec[k] = best;
@@ -221,7 +221,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         var o = k * 4, a = Math.sqrt(A[k]);
         data[o] = h[k] > sl ? h[k] - sl : -(sd[k] < 0 ? 40 : sd[k]) * 0.01;
         data[o + 1] = a < 3 ? 0 : a > 25 ? 1 : (a - 3) / 22;
-        a = Math.sqrt(WA[k]) / 14;
+        a = h[k] > sl ? Math.sqrt(WA[k]) / 34 : 0;
         data[o + 2] = a > 1 ? 1 : a;
         data[o + 3] = 1;
       }
@@ -230,15 +230,16 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     function terrain() {
       seed = (Math.random() * 100000) | 0; ox = Math.random() * 40; oy = Math.random() * 40;
       for (var j = 0; j < NY; j++) for (var i = 0; i < NX; i++) {
-        h[j * NX + i] = fbm(i / NY * 4 + 9, j / NY * 4 + 3, 5) * 0.3 + Math.random() * 0.02;
-        jit[j * NX + i] = 0.8 + Math.random() * 0.4;
+        h[j * NX + i] = fbm(i / NY * 4 + 9, j / NY * 4 + 3, 5) * 0.3 + Math.random() * 0.05;
+        jit[j * NX + i] = 0.75 + Math.random() * 0.5;
       }
+      for (var b = 0; b < N * 8; b++) bias[b] = 0.5 + Math.random();
       upliftRows(0, NY);
       boost.fill(0);
       for (var q = 0; q < N; q++) h[q] *= up[q] > 0 ? Math.min(1, up[q] * 3) : 0;
       /* 開いたときから谷が刻まれているよう、先に時間を進めておく */
       var t0 = performance.now();
-      for (q = 0; q < 90 && performance.now() - t0 < 260; q++) evolve(q < 70 ? 12 : 3);
+      for (q = 0; q < 110 && performance.now() - t0 < 320; q++) evolve(q < 20 ? 14 : 6);
       upload(true);
       snap = 1;
     }
@@ -261,13 +262,13 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       frame: function (dt) {
         T += dt; tick++;
         var i, k, r;
-        /* 地形は 3 フレームに 1 歩。持ち上がり方の地図は、何行かずつ作り直す */
-        if (tick % 3 === 0) {
-          evolve(1.5 + S.k.rain * 1.5);
+        /* 地形は 5 フレームに 1 歩。持ち上がり方の地図は、何行かずつ作り直す */
+        if (tick % 5 === 0) {
+          evolve(2.5 + S.k.rain * 2.5);
           for (k = 0; k < N; k++) if (boost[k] > 0) boost[k] = boost[k] > 0.004 ? boost[k] * 0.93 : 0;
           upload(false);
         } else {
-          var rows = Math.ceil(NY / 40), j0 = ((tick * rows) | 0) % NY;
+          var rows = Math.ceil(NY / 40), j0 = (tick * rows) % NY;
           upliftRows(j0, Math.min(NY, j0 + rows));
         }
 
@@ -280,7 +281,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           var kx = (k % NX) * CS + pj[i * 2], ky = (k / NX | 0) * CS + pj[i * 2 + 1];
           var dx = (r % NX) * CS + pj[i * 2] - kx, dy = (r / NX | 0) * CS + pj[i * 2 + 1] - ky;
           var f = pf[i], x = kx + dx * f, y = ky + dy * f, br = pb[i];
-          g.line(x - dx * 0.85, y - dy * 0.85, x, y, 1.5 + br * 1.2 + a4 * 0.12, br > 0.5 ? wh : col, Math.min(0.75, 0.16 + a4 * 0.055) + br * 0.4);
+          g.line(x - dx * 0.85, y - dy * 0.85, x, y, 1.5 + br * 0.8 + a4 * 0.12, br > 0.5 ? wh : col, Math.min(0.6, 0.16 + a4 * 0.05) + br * 0.2);
           if (f >= 1) {
             pf[i] = f - 1; pk[i] = r;
             if (h[r] <= sl) {
@@ -310,7 +311,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           drops.splice(i, 1);
           var gi = Math.max(1, Math.min(NX - 2, Math.round(d.x / CS))), gj = Math.max(1, Math.min(NY - 2, Math.round(d.y / CS))), kk = gj * NX + gi;
           if (h[kk] > sl) {
-            boost[kk] = Math.min(6, boost[kk] + 0.8);
+            boost[kk] = Math.min(4, boost[kk] + 0.6);
             if (Math.random() < 0.6) { place(pn, kk, 1); pf[pn] = 0; pn = (pn + 1) % PN; }
             g.dot(d.x, d.y, 7, wh, 0.6);
           } else if (rings.length < 30) rings.push({ x: d.x, y: d.y, t: 0 });
@@ -322,7 +323,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           var rr = 3 + rg.t * 26, qx = rg.x + rr, qy = rg.y;
           for (k = 1; k <= 12; k++) {
             var aa = k / 12 * 6.2832, nx = rg.x + Math.cos(aa) * rr, ny = rg.y + Math.sin(aa) * rr * 0.8;
-            g.line(qx, qy, nx, ny, 1.4, wh, 0.4 * ra);
+            g.seg(qx, qy, nx, ny, 1.4, wh, 0.4 * ra);
             qx = nx; qy = ny;
           }
         }

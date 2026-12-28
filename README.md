@@ -1,60 +1,26 @@
 # PULSE
 
-数式と規則が「動いているところ」だけを集めたインタラクティブ・アーカイブ。
-毎日、新作を 1 本足し、今ある作品を 1 本磨いている。
+数式と規則で動く絵を、眺めて触る作品集。毎日、新作を 1 本足し、今ある作品を 1 本磨いている。
 
 - 本番: https://pulse.subara3.com/
-- 作品: 12 コレクション（一覧と本数は `data/contents.json` が正）
-- 技術: PHP + 素の JavaScript + Canvas 2D。外部ライブラリなし。1 ページ 1 ファイル。
+- 作品: `pieces/{name}.js`（絵と動き）と `pieces/{name}.json`（題名と説明）。12 コレクション
+- 技術: PHP + 素の JavaScript + WebGL2。外部ライブラリなし
 
-## 唯一の基準は CLAUDE.md
+## 基準は CLAUDE.md
 
-運用手順・キャラクター設定・配色ルール・分類・品質基準は
-すべて [CLAUDE.md](CLAUDE.md) に集約してある。**このファイルには手順を書かない。**
-過去に README / PROJECT.md / CLAUDE.md が別々のことを書いていて事故になったので、
-基準は 1 か所だけにしている。
+運用の手順・作品の決めごと・分類は [CLAUDE.md](CLAUDE.md) に、作品のコードの書き方は [docs/piece-api.md](docs/piece-api.md) にある。
+このファイルには手順を書かない（基準は 1 か所だけにしている）。
 
-## ローカルで動かす
+## 手元で動かす
 
 ```bash
-php -S 127.0.0.1:8899        # http://127.0.0.1:8899/
+php -S 127.0.0.1:8931 router.php      # http://127.0.0.1:8931/
+npm ci && npx playwright install chromium   # 撮影に使う（初回だけ）
+node scripts/shoot.js waves           # 作品を開いて撮る → shots/waves.jpg
 ```
 
 ## push する前に
 
 ```bash
-python3 tests/test_build.py          # PHP/JSON構文 + ポリシー検査
-python3 scripts/check_policy.py      # 分類・必須include・配色・リンク切れ
+python3 scripts/check.py
 ```
-
-配色を実測したいとき（ffmpeg と Pillow が要る）:
-
-```bash
-python3 scripts/check_palette_render.py
-```
-
-## 毎日の更新の流れ
-
-`daily/{日付}` ブランチ → PR → 検査が通ったら自動でマージ。手順は [CLAUDE.md](CLAUDE.md) の「検査してからコミット＆プッシュ」。
-
-## デプロイ
-
-`main` へ push すると GitHub Actions が
-
-1. `tests/test_build.py` を実行（落ちたら止まる）
-2. Lolipop へ FTP デプロイ
-3. 変更されたページのプレビュー動画を再生成し、CLAUDE.md の一覧を同期
-
-を自動でやる。手動デプロイは不要。
-
-## ディレクトリ
-
-| パス | 中身 |
-|---|---|
-| `css/pulse.css` | デザインシステム（トークンと共通コンポーネント。ここが基準） |
-| `data/contents.json` | コンテンツのマスターデータ |
-| `data/log/{NNN}.json` | 日記 |
-| `includes/collections.php` | 12コレクションの定義 |
-| `img/previews/` | 各ページのプレビュー動画・静止画 |
-| `scripts/` | 検査・生成スクリプト |
-| `reports/` | 検査レポート（CI生成物） |

@@ -211,11 +211,11 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           j = i === n - 1 ? 0 : i + 1;
           var h = HOT[i];
           col[0] = warm[0] + (hot[0] - warm[0]) * h; col[1] = warm[1] + (hot[1] - warm[1]) * h; col[2] = warm[2] + (hot[2] - warm[2]) * h;
-          g.line(X[i], Y[i], X[j], Y[j], lw * (1 + h * 0.5), col, 0.42 + h * 0.4);
+          g.seg(X[i], Y[i], X[j], Y[j], lw * (1 + h * 0.5), col, 0.42 + h * 0.4);
         }
         if (oFade > 0) {
           oFade = Math.max(0, oFade - dt / 2.5);
-          for (i = 0; i < on; i++) { j = i === on - 1 ? 0 : i + 1; g.line(OX[i], OY[i], OX[j], OY[j], lw, warm, 0.4 * oFade); }
+          for (i = 0; i < on; i++) { j = i === on - 1 ? 0 : i + 1; g.seg(OX[i], OY[i], OX[j], OY[j], lw, warm, 0.4 * oFade); }
         }
         /* 触ったところから広がる輪 */
         for (i = rings.length - 1; i >= 0; i--) {
@@ -225,7 +225,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           var rr = (20 + rg.t * 150) * unit, px = rg.x + rr, py = rg.y;
           for (j = 1; j <= 40; j++) {
             var an = j / 40 * 6.2832, nx = rg.x + Math.cos(an) * rr, ny = rg.y + Math.sin(an) * rr;
-            g.line(px, py, nx, ny, 2 * unit, hot, 0.5 * ra * ra);
+            g.seg(px, py, nx, ny, 2 * unit, hot, 0.5 * ra * ra);
             px = nx; py = ny;
           }
         }

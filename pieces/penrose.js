@@ -113,7 +113,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   float s = log(e / uE) / log(PHI);
   vec2 mf = (B + C) * .5;
   float hT = n2(rot(-uRot) * (mf - .5 * uRes) / e * .21 + 3.7);
-  float w = smoothstep(0., 1., (s - hT * .84) / .16);
+  float w = smoothstep(0., 1., (s - hT * .93) / .07);
   vec3 col = w > .999 ? tile(ty, A, B, C, xy, e) : w < .001 ? tile(pty, pA, pB, pC, xy, pe)
            : mix(tile(pty, pA, pB, pC, xy, pe), tile(ty, A, B, C, xy, e), w);
   /* 入れ替わる瞬間の縁が光る */

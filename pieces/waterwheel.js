@@ -322,7 +322,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         for (var j = 0; j < TN; j++) {
           var k = i * TN + (o.head - j + TN) % TN;
           if (o.tw[k] < 0) break;
-          g.line(lx, ly, o.tx[k], o.ty[k], wd, col, a);
+          g.seg(lx, ly, o.tx[k], o.ty[k], wd, col, a);
           lx = o.tx[k]; ly = o.ty[k];
         }
       }

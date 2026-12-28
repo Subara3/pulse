@@ -77,12 +77,12 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       for (var i = 1; i <= m; i++) {
         push(x0 + (x1 - x0) * i / m, y0 + (y1 - y0) * i / m);
         var bx = out[0], by = out[1], bb = out[2], e = (ab + bb) * 0.5;
-        g.line(ax, ay, bx, by, 7, col, a * 0.13, 1);
+        g.seg(ax, ay, bx, by, 7, col, a * 0.13, 1);
         if (e > 0.02) {
           var e2 = e * 0.6;
           hotc[0] = col[0] + (S.pal[5][0] - col[0]) * e2; hotc[1] = col[1] + (S.pal[5][1] - col[1]) * e2; hotc[2] = col[2] + (S.pal[5][2] - col[2]) * e2;
-          g.line(ax, ay, bx, by, w + e * 1.1, hotc, a + e * 0.2);
-        } else g.line(ax, ay, bx, by, w, col, a);
+          g.seg(ax, ay, bx, by, w + e * 1.1, hotc, a + e * 0.2);
+        } else g.seg(ax, ay, bx, by, w, col, a);
         ax = bx; ay = by; ab = bb;
       }
     }
@@ -134,7 +134,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         for (i = 0; i <= N2; i++) {
           var t2 = i / N2 * span, r2 = Math.sin(n * t2);
           if (dents.length) { push(cx + rx * sc * r2 * Math.cos(t2), cy + ry * sc * r2 * Math.sin(t2)); } else { out[0] = cx + rx * sc * r2 * Math.cos(t2); out[1] = cy + ry * sc * r2 * Math.sin(t2); }
-          if (i) g.line(px, py, out[0], out[1], 2.4, S.pal[3], 0.55 * fade);
+          if (i) g.seg(px, py, out[0], out[1], 2.4, S.pal[3], 0.55 * fade);
           px = out[0]; py = out[1];
         }
         for (k = 0; k < 360; k++) {

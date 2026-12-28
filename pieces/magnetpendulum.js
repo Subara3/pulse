@@ -245,9 +245,9 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           }
           if (b.life <= 0) { bobs.splice(k, 1); continue; }
           var bx = sx(b.x), by = sy(b.y);
-          if (b.px === b.px && !b.hold) {
-            g.line(b.px, b.py, bx, by, R * 0.42, S.pal[7], 0.16 * b.life);
-            g.line(b.px, b.py, bx, by, R * 1.8, S.pal[7], 0.012 * b.life, 1);
+          if (b.px === b.px && !b.hold && Math.abs(bx - b.px) + Math.abs(by - b.py) > 0.3) {
+            g.seg(b.px, b.py, bx, by, R * 0.42, S.pal[7], 0.16 * b.life);
+            g.seg(b.px, b.py, bx, by, R * 1.8, S.pal[7], 0.012 * b.life, 1);
           }
           b.px = bx; b.py = by;
           /* 影と玉 */

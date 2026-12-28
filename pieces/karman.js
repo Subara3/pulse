@@ -181,4 +181,4 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       };
     }
   });
-})
+})();

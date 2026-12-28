@@ -1,4 +1,4 @@
-# CodeRabbit の設定。毎日 AI が足す作品ページ（daily/ ブランチの PR）をレビューさせる。
+# CodeRabbit の設定。毎日 AI が足す作品（daily/ ブランチの PR）をレビューさせる。
 language: "ja-JP"
 
 reviews:
@@ -8,18 +8,21 @@ reviews:
     enabled: true
     drafts: false
   path_filters:
-    - "!img/previews/**"
-    - "!**/*.mp4"
+    - "!img/**"
   path_instructions:
-    - path: "*.php"
+    - path: "pieces/*.js"
       instructions: |
-        作品ページ。CLAUDE.md の「作品の決めごと」「音（SFX / チルエンジン）ルール」「配色」に反していないかを見る。
-        特に、画面に文字や HUD を出していないか、色を includes/colors.php の P 以外から取っていないか、
-        連続して起きる操作の SFX.play にスロットルがあるか、ページ側で AudioContext を作っていないか。
-        数式の誤り、端の処理、毎フレームの無駄な確保など、動かしたときに困る点も指摘する。
+        作品のコード。CLAUDE.md の「作品の決めごと」と docs/piece-api.md に反していないかを見る。
+        特に、作品の中に文字を描いていないか、ページの要素や音・通信・保存に触っていないか、
+        指を p.id で見分けているか、時間が経っても白く飛ばない・真っ暗にならない仕組みがあるか。
+        数式の誤り、端の処理、毎フレームの無駄な確保、シェーダーの重いループなど、動かしたときに困る点も指摘する。
+    - path: "pieces/*.json"
+      instructions: |
+        題名と説明。desc の 1 文目が 60 字以内で言い切られているか、画面で起きることを見たまま書いているかを見る。
 
 knowledge_base:
   code_guidelines:
     enabled: true
     filePatterns:
       - "CLAUDE.md"
+      - "docs/piece-api.md"
