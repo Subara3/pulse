@@ -2,7 +2,8 @@
   "title": "SUPERFORMULA",
   "ja": "スーパーフォーミュラの曲線",
   "group": "curve",
-  "desc": "大きさの違う閉じた曲線が何十本も重なり、円、星形、花びら形、角の丸い四角へと、外側から順に形を変えていく。押すと押した方角の線が指の位置まで伸びて水色に光り、そこから輪が広がって全部の線を揺らしていく。ドラッグすると、伸びた線が指についてくる。",
-  "desc_en": "Dozens of nested closed curves shift from circle to star to petal to rounded square, the change rolling inward from the outermost line. Drag to sharpen or soften the corners and swell the shape; tap to move on to the next form.",
-  "added": "2026-03-22"
+  "desc": "紫から橙へ色を変えるガラスのような層が16枚重なり、星形、花形、角の丸い四角へと外の層から順に形を変えていく。押すと押した方角の縁が指の位置まで伸びて金色に光り、そこから輪が広がって全部の層を揺らす。なぞると伸びた縁が指についてくる。",
+  "desc_en": "Sixteen glassy layers shading from violet to orange are stacked, shifting between stars, flowers and rounded squares from the outermost layer inward. Press and the edges facing your finger stretch out to it and glow gold while a ring spreads and shakes every layer; drag and the stretched edges follow.",
+  "added": "2026-03-22",
+  "updated": "2026-12-29"
 }

@@ -10,9 +10,26 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* 設定の値を URL から読む（#k=rain.550,look.1。スライダーは千分率、選択肢は番号） */
+  function decodeState(hash, d) {
+    var m = /[#&]k=([a-z0-9_.,-]+)/i.exec(hash || ''), pre = {};
+    if (!m) return null;
+    m[1].split(',').forEach(function (kv) {
+      var i = kv.lastIndexOf('.'), k = kv.slice(0, i), n = +kv.slice(i + 1);
+      var c = ((d && d.ctl) || []).filter(function (x) { return x.k === k; })[0];
+      if (!c || c.act || isNaN(n)) return;
+      pre[k] = c.opts ? Math.max(0, Math.min(c.opts.length - 1, Math.round(n))) : Math.max(0, Math.min(1, n / 1000));
+    });
+    return pre;
+  }
+
   /* 撮影用（?shot=1）: 枠なしで作品だけを映す */
   if (PULSE.shot) {
-    PULSE.loadPiece(PULSE.cur, function (d) { if (d) stage.mount(PULSE.cur, d); else console.error('作品が読めない: ' + PULSE.cur); });
+    PULSE.loadPiece(PULSE.cur, function (d) {
+      if (!d) { console.error('作品が読めない: ' + PULSE.cur); return; }
+      stage.preset = decodeState(location.hash, d);
+      stage.mount(PULSE.cur, d);
+    });
     return;
   }
 
@@ -128,17 +145,6 @@
       out.push(c.k + '.' + (c.opts ? v : Math.round(v * 1000)));
     });
     return out.length ? '#k=' + out.join(',') : '';
-  }
-  function decodeState(hash, d) {
-    var m = /[#&]k=([a-z0-9_.,-]+)/i.exec(hash || ''), pre = {};
-    if (!m) return null;
-    m[1].split(',').forEach(function (kv) {
-      var i = kv.lastIndexOf('.'), k = kv.slice(0, i), n = +kv.slice(i + 1);
-      var c = ((d && d.ctl) || []).filter(function (x) { return x.k === k; })[0];
-      if (!c || c.act || isNaN(n)) return;
-      pre[k] = c.opts ? Math.max(0, Math.min(c.opts.length - 1, Math.round(n))) : Math.max(0, Math.min(1, n / 1000));
-    });
-    return pre;
   }
 
   /* ------------------------------------------------------------ 作品を映す */

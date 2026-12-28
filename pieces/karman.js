@@ -5,7 +5,7 @@
 uniform float uInit;
 uniform vec4 uCyl;    // 柱: x, y, 半径, 流れの速さ（px/秒）
 uniform vec4 uMov;    // 柱の動く速さ x, y / 流れの向き x, y
-const float DT = 1. / 60.;
+#define DT clamp(uDT, .004, .034)   // 画面の更新が速くても遅くても、流れの速さは同じ
 `;
   PULSE.piece('karman', {
     pal: ['#020706', '#06211d', '#86b8ae', '#63ff7c', '#ff3b88', '#f4fff4'],
@@ -155,7 +155,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       var cx = wide ? W * 0.22 : W * 0.5, cy = wide ? H * 0.5 : H * 0.2;
       var hx = cx, hy = cy, tx = cx, ty = cy, vx = 0, vy = 0, touch = 0, grab = null;
       var cyl = new Float32Array(4), mov = new Float32Array(4), R0 = -1;
-      function radius() { return m * (0.042 + S.k.size * 0.05); }
+      function radius() { return m * (0.05 + S.k.size * 0.05); }
       function speed() { return Lf * (0.085 + S.k.speed * 0.12); }
       return {
         frame: function (dt) {

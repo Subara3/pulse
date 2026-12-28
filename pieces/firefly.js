@@ -86,7 +86,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   make: function (S) {
     var W = S.W, H = S.H, g = S.g;
     var unit = Math.max(0.7, Math.min(1.4, Math.min(W, H) / 720));
-    var NMAX = Math.round(Math.min(170, Math.max(70, W * H / 5600)));
+    var NMAX = Math.round(Math.min(170, Math.max(95, W * H / 5600)));
     var X = new Float32Array(NMAX), Y = new Float32Array(NMAX), VX = new Float32Array(NMAX), VY = new Float32Array(NMAX);
     var Z = new Float32Array(NMAX), PHI = new Float32Array(NMAX), PER = new Float32Array(NMAX), AGE = new Float32Array(NMAX), SEED = new Float32Array(NMAX);
     var GID = new Int32Array(NMAX), fired = new Int16Array(NMAX), i;

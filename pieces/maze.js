@@ -253,7 +253,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         for (i = 0; i < N; i++) {
           roomA[i] += (open[i] - roomA[i]) * up; EA[i] += (E[i] - EA[i]) * up; SA[i] += (So[i] - SA[i]) * up;
           if (arrT[i] <= t) { flood[i] = Math.max(flood[i], arrA[i]); arrT[i] = 1e9; arrA[i] = 0; }
-          flood[i] *= fall; fresh[i] *= ff;
+          flood[i] = flood[i] > 0.002 ? flood[i] * fall : 0; fresh[i] = fresh[i] > 0.002 ? fresh[i] * ff : 0;
           pathA[i] += (inPath[i] - pathA[i]) * Math.min(1, dt * (inPath[i] ? 14 : 3.2));
           visA[i] = open[i] ? Math.max(0.42 * (seen[i] ? 1 : 0), visA[i] * vf) : visA[i] * fall;
         }

@@ -113,11 +113,12 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   float s = log(e / uE) / log(PHI);
   vec2 mf = (B + C) * .5;
   float hT = n2(rot(-uRot) * (mf - .5 * uRes) / e * .21 + 3.7);
-  float w = smoothstep(0., 1., (s - hT * .93) / .07);
+  float since = s - hT * .95, w = smoothstep(0., .014, since);
   vec3 col = w > .999 ? tile(ty, A, B, C, xy, e) : w < .001 ? tile(pty, pA, pB, pC, xy, pe)
            : mix(tile(pty, pA, pB, pC, xy, pe), tile(ty, A, B, C, xy, e), w);
-  /* 入れ替わる瞬間の縁が光る */
-  col += uPal[5] * w * (1. - w) * .5;
+  /* 入れ替わったばかりのタイルは、しばらく明るい */
+  float fl = step(0., since) * exp(-since / .03);
+  col = col * (1. + fl * 1.1) + uPal[5] * fl * .035;
   return vec4(col, 1.);
 }`,
   make: function (S) {

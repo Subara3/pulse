@@ -5,7 +5,7 @@ PULSE.piece('aurora', {
   look: { bloom: 1.0, thr: 0.55, grain: 0.035, vig: 0.3 },
   music: { mood: 'night', touch: 'chime' },
   bg: 'none',
-  tex: ['cur'],
+  tex: ['off', 'exc'],
   ctl: [
     { k: 'glow', label: 'GLOW', v: 0.55 },
     { k: 'wave', label: 'WAVE', v: 0.5 }
@@ -15,72 +15,69 @@ uniform float uHy;      // 地平線の高さ（p 座標）
 uniform vec2 uExt;      // 画面の半分の大きさ（p 座標）
 uniform float uFoc;     // 画角（縦長の画面では狭くして、幕を上まで届かせる）
 const float XR = 9., NXF = 96.;
-const float ZI[4] = float[4](1.3, 2.4, 4., 6.5);
-const float AM[4] = float[4](.3, .5, .75, 1.1);
-/* 幕 i の x での ずれ と 明るさ（JS が動かしている弦） */
-vec2 cur(int i, float x) {
+const vec4 ZI = vec4(1.3, 2.4, 4., 6.5), AM = vec4(.3, .5, .75, 1.1), PH = vec4(0., 2.1, 4.2, 6.3);
+/* JS が動かしている弦を x で読む。4 枚の幕の値が rgba に入っている */
+vec4 strings(sampler2D tx, float x) {
   float u = clamp(x / (2. * XR) + .5, 0., 1.) * (NXF - 1.), j = floor(u);
-  vec4 A = texelFetch(u_cur, ivec2(int(j), i), 0), B = texelFetch(u_cur, ivec2(min(int(j) + 1, int(NXF) - 1), i), 0);
-  vec2 a = vec2((A.r * 65280. + A.b * 255.) / 65535., A.g), b = vec2((B.r * 65280. + B.b * 255.) / 65535., B.g);
-  vec2 m = mix(a, b, u - j);
-  return vec2((m.x - .5) * 3., m.y);
+  return mix(texelFetch(tx, ivec2(int(j), 0), 0), texelFetch(tx, ivec2(min(int(j) + 1, int(NXF) - 1), 0), 0), u - j);
 }
-/* 上から見た幕の線（奥行き z） */
-float curve(int i, float x) {
-  float ph = float(i) * 2.1, t = uT * mix(.4, 1.6, uK[1]);
-  return ZI[i] + AM[i] * (.6 * sin(x * .45 + t * .05 + ph) + .35 * sin(x * 1.15 - t * .07 + ph * 2.) + .22 * sin(x * 2.9 + t * .1 + ph * 3.) + .09 * sin(x * 6.3 - t * .16 + ph * 5.)) + cur(i, x).x;
+/* 上から見た 4 枚の幕の線（奥行き z）。細かい曲がりは正面だけ（横のほうは斜めに見るので粗くする） */
+vec4 curve(float x) {
+  float t = uT * mix(.4, 1.6, uK[1]);
+  return ZI + AM * (.6 * sin(x * .45 + t * .05 + PH) + .35 * sin(x * 1.15 - t * .07 + PH * 2.)
+    + .22 / (1. + x * x / 30.) * sin(x * 2.9 + t * .1 + PH * 3.) + .09 / (1. + x * x / 4.) * sin(x * 6.3 - t * .16 + PH * 5.)) + strings(u_off, x);
 }
-/* 幕の上の 1 点の光。h=高さ、x=幕に沿った位置 */
-vec3 shade(int i, float h, float x) {
+/* 幕 i の上の 1 点の光。h=高さ、x=幕に沿った位置、w=重み */
+vec3 lit(int i, float h, float x, float w) {
+  if (h < 0. || w <= 0.) return vec3(0.);
   float fi = float(i), t = uT;
   float u = h - 1. - .18 * n2(vec2(x * .8 + fi * 5., t * .05)) - .05 * n2(vec2(x * 4.3 - fi * 3., t * .08));
   if (u < 0.) return vec3(0.);
   float len = .3 + 1.15 * n2(vec2(x * 1.3 + fi * 9., t * .04 + 3.));
   float env = smoothstep(.2, .58, n2(vec2(x * .3 + fi * 3.3 - t * .03, t * .02 + fi)));
   float rays = mix(.35, 1., n2(vec2(x * 11. + t * .2, fi * 7.))) * mix(.6, 1., n2(vec2(x * 47. - t * .35, fi * 3.)));
-  float I = exp(-u / len) * rays * (env * (.7 + .3 * sin(x * .8 - t * .3 + fi)) + cur(i, x).y * 1.7) * smoothstep(0., .035, u);
-  I *= 1. + 1.3 * exp(-u * 9.);
+  float I = exp(-u / len) * rays * (env * (.7 + .3 * sin(x * .8 - t * .3 + fi)) + strings(u_exc, x)[i] * 1.7) * smoothstep(0., .035, u);
+  I *= 1. + 1.0 * exp(-u * 9.);
   float tt = u * .5;
   vec3 c = mix(uPal[3], uPal[4], smoothstep(0., .4, tt));
   c = mix(c, uPal[5], smoothstep(.25, .85, tt));
   c += uPal[6] * exp(-u * 13.) * 1.1;
-  return c * I * smoothstep(XR * 1.5, XR * .8, abs(x));
+  return c * I * w * smoothstep(XR * 1.5, XR * .8, abs(x));
 }
-/* 視線が幕を横切ったところ。場所を詰めてから、斜めに長く通るほど明るくする（ひだの縁が光る） */
-vec3 crossing(int i, float hs, float a, float b) {
-  if (hs < 0.) return vec3(0.);
-  float fa = b * (hs - .03) - curve(i, a * (hs - .03)), fb = b * (hs + .03) - curve(i, a * (hs + .03));
-  float sl = (fb - fa) / .06;
-  hs -= .5 * (fa + fb) / (abs(sl) > .05 ? sl : (sl < 0. ? -.05 : .05));
-  return shade(i, hs, a * hs) * min(1.5 / pow(abs(sl) + .02, .65), 3.6);
-}
+/* 視線を高さごとに進め、4 枚の幕を横切るところ・かすめるところをいっぺんに探す */
 vec3 aurora(vec3 rd) {
   float a = rd.x / rd.y, b = rd.z / rd.y;
-  vec3 col = vec3(0.);
-  const float H0 = .9, DH = .16, TH = .13;
-  for (int i = 0; i < 4; i++) {
-    float f2 = 1., fp = b * H0 - curve(i, a * H0);
-    vec3 hit = vec3(-1.);      // 横切った高さ（3 回まで）
-    vec2 gz = vec2(0.);        // かすめた高さと近さ
-    int n = 0;
-    for (int k = 1; k <= 15; k++) {
-      float h = H0 + DH * float(k);
-      float f = b * h - curve(i, a * h);
-      if (fp * f < 0.) {
-        float hs = h - DH * f / (f - fp);
-        if (n == 0) hit.x = hs; else if (n == 1) hit.y = hs; else hit.z = hs;
-        n++;
-      } else if (k > 1 && (fp - f2) * (f - fp) < 0.) {
-        float cv = f - 2. * fp + f2;
-        float g = 1. - abs(fp - (f - f2) * (f - f2) / (8. * cv)) / TH;
-        if (g > gz.y) gz = vec2(h - DH - DH * .5 * (f - f2) / cv, g);
-      }
-      f2 = fp; fp = f;
-    }
-    col += crossing(i, hit.x, a, b) + crossing(i, hit.y, a, b) + crossing(i, hit.z, a, b);
-    /* 横切らずにかすめたところ。幕には厚みがあるので、ひだの縁はやわらかく光る */
-    if (gz.y > 0.) col += shade(i, gz.x, a * gz.x) * gz.y * gz.y * 5.;
+  const float H0 = .9, DH = .13, TH = .13;
+  vec4 f2 = b * (H0 - DH) - curve(a * (H0 - DH)), fp = b * H0 - curve(a * H0);
+  vec4 h1 = vec4(-1.), w1 = vec4(0.), h2 = vec4(-1.), w2 = vec4(0.), hg = vec4(-1.), wg = vec4(0.);
+  for (int k = 1; k <= 18; k++) {
+    float h = H0 + DH * float(k);
+    vec4 f = b * h - curve(a * h);
+    vec4 cv = f - 2. * fp + f2, d1 = (f - f2) * .5;
+    /* 横切り: 3 点を通る放物線で場所と傾きを詰める。斜めに長く通るほど明るい（ひだの縁が光る） */
+    vec4 cr = step(fp * f, vec4(0.));
+    vec4 den = f - fp;
+    den = mix(den, vec4(1.), step(abs(den), vec4(1e-6)));
+    vec4 t0 = clamp(-fp / den, 0., 1.);
+    vec4 qd = d1 + cv * t0;
+    qd = (step(0., qd) * 2. - 1.) * max(abs(qd), vec4(.02));
+    vec4 t1 = clamp(t0 - (fp + d1 * t0 + .5 * cv * t0 * t0) / qd, 0., 1.);
+    vec4 hs = h - DH + t1 * DH;
+    vec4 wt = min(1.5 / pow(abs(d1 + cv * t1) / DH + .02, vec4(.65)), vec4(2.6));
+    vec4 n2nd = cr * step(0., h1) * step(h2, vec4(-.5)), n1st = cr * step(h1, vec4(-.5));
+    h2 = mix(h2, hs, n2nd); w2 = mix(w2, wt, n2nd);
+    h1 = mix(h1, hs, n1st); w1 = mix(w1, wt, n1st);
+    /* かすめ: 横切らずに近くを通ったところ。幕には厚みがあるので、ひだの縁はやわらかく光る */
+    vec4 ex = step(0., f2 * fp) * step(0., fp * f) * (1. - cr) * step((fp - f2) * (f - fp), vec4(0.));
+    vec4 cvs = (step(0., cv) * 2. - 1.) * max(abs(cv), vec4(1e-4));
+    vec4 g = (1. - abs(fp - d1 * d1 / (2. * cvs)) / TH) * ex;
+    vec4 up = step(wg, g) * step(1e-4, g);
+    wg = mix(wg, g, up); hg = mix(hg, h - DH - DH * d1 / cvs, up);
+    f2 = fp; fp = f;
   }
+  vec3 col = vec3(0.);
+  for (int i = 0; i < 4; i++)
+    col += lit(i, h1[i], a * h1[i], w1[i]) + lit(i, h2[i], a * h2[i], w2[i]) + lit(i, hg[i], a * hg[i], wg[i] * wg[i] * 3.6);
   return col;
 }
 /* 空・星・オーロラ・山。q は p 座標（湖では上下を返して渡す） */
@@ -105,7 +102,7 @@ vec3 sky(vec2 q) {
   float e = PS(1.5);
   vec3 far = mix(uPal[2] * .3, uPal[1] * .42, sat(ys / m1));
   /* 峰の雪が、空の光をうっすら返す */
-  far += (uPal[7] * .035 + uPal[3] * .03) * smoothstep(.55, .8, ys / m1 + .25 * (fbm2(q * vec2(9., 14.)) - .5));
+  far += (uPal[7] * .03 + uPal[4] * .025) * smoothstep(.6, .72, ys / m1 + .3 * (fbm2(q * vec2(9., 16.)) - .5));
   c = mix(c, far, smoothstep(e, -e, ys - m1));
   c = mix(c, uPal[0] * 1.3, smoothstep(e, -e, ys - m2));
   return c;
@@ -127,14 +124,12 @@ float pines(vec2 p) {
   return max(m, smoothstep(-PS(1.5), PS(1.5), p.y - gy));
 }
 vec4 pix(vec2 xy, vec2 uv, vec2 p) {
-  vec3 c;
-  if (p.y < uHy) c = sky(p);
-  else {
-    /* 湖: さざ波で横にずれた逆さの空 */
-    float d = p.y - uHy;
-    float rip = sn2(vec2(p.x * 3., d * 60. - uT * .5)) * (.006 + .06 * d) + sn2(vec2(p.x * 9., d * 150. + uT * .7)) * .012 * d;
-    c = sky(vec2(p.x + rip, uHy - d * 1.02 - abs(rip) * .5)) * .62;
-    c *= .82 + .18 * sn2(vec2(p.x * 5., d * 120. + uT * .6));
+  /* 湖は、さざ波で横にずれた逆さの空 */
+  float d = max(p.y - uHy, 0.), lake = step(uHy, p.y);
+  float rip = sn2(vec2(p.x * 3., d * 60. - uT * .5)) * (.006 + .06 * d) + sn2(vec2(p.x * 9., d * 150. + uT * .7)) * .012 * d;
+  vec3 c = sky(mix(p, vec2(p.x + rip, uHy - d * 1.02 - abs(rip) * .5), lake));
+  if (lake > .5) {
+    c *= .62 * (.82 + .18 * sn2(vec2(p.x * 5., d * 120. + uT * .6)));
     c += uPal[2] * exp(-d * 20.) * .2 + uPal[1] * .06;
   }
   c = mix(c, uPal[0] * .6, pines(p));
@@ -146,13 +141,13 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     var W = S.W, H = S.H, m = Math.min(W, H) / 2, ex = W / 2 / m, ey = H / 2 / m, hy = ey * 0.4;
     var XR = 9, NX = 96, NC = 4, FOC = 1.1 * Math.pow(Math.max(1, ey), 0.72), ZI = [1.3, 2.4, 4, 6.5], AM = [0.3, 0.5, 0.75, 1.1];
     var off = new Float32Array(NX * NC), vel = new Float32Array(NX * NC), exc = new Float32Array(NX * NC), exv = new Float32Array(NX * NC);
-    var px = new Uint8Array(NX * NC * 4), grab = {}, next = 4;
+    var offT = new Float32Array(NX * 4), excT = new Float32Array(NX * 4), grab = {}, next = 4;
     function xi(j) { return (j / (NX - 1) * 2 - 1) * XR; }
     function nodeOf(x) { return Math.max(0, Math.min(NX - 1, (x / (2 * XR) + 0.5) * (NX - 1))); }
     /* シェーダーの curve() と同じ式（弦のずれは別に足す） */
     function zb(i, x) {
       var ph = i * 2.1, t = S.t * (0.4 + 1.2 * S.k.wave);
-      return ZI[i] + AM[i] * (0.6 * Math.sin(x * 0.45 + t * 0.05 + ph) + 0.35 * Math.sin(x * 1.15 - t * 0.07 + ph * 2) + 0.22 * Math.sin(x * 2.9 + t * 0.1 + ph * 3) + 0.09 * Math.sin(x * 6.3 - t * 0.16 + ph * 5));
+      return ZI[i] + AM[i] * (0.6 * Math.sin(x * 0.45 + t * 0.05 + ph) + 0.35 * Math.sin(x * 1.15 - t * 0.07 + ph * 2) + 0.22 / (1 + x * x / 30) * Math.sin(x * 2.9 + t * 0.1 + ph * 3) + 0.09 / (1 + x * x / 4) * Math.sin(x * 6.3 - t * 0.16 + ph * 5));
     }
     function offAt(i, x) { var u = nodeOf(x), j = Math.floor(u), f = u - j, k = Math.min(NX - 1, j + 1); return off[i * NX + j] * (1 - f) + off[i * NX + k] * f; }
     /* 画面の点 → 視線（a=横, b=奥。高さ 1 あたりの進み） */
@@ -165,12 +160,11 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       var c = nodeOf(x);
       for (var j = Math.max(1, Math.floor(c - 8)); j < Math.min(NX - 1, c + 9); j++) { var d = (j - c) / 3.2; exc[i * NX + j] += pw * Math.exp(-d * d); }
     }
+    /* 弦をテクスチャに: 横が x、rgba が 4 枚の幕 */
     function upload() {
-      for (var k = 0; k < NX * NC; k++) {
-        var v = Math.max(0, Math.min(65535, Math.round((off[k] / 3 + 0.5) * 65535))), o = k * 4;
-        px[o] = v >> 8; px[o + 2] = v & 255; px[o + 1] = Math.max(0, Math.min(255, exc[k] * 255)); px[o + 3] = 255;
-      }
-      S.tex('cur', NX, NC, px, { fmt: 'rgba8', linear: false });
+      for (var j = 0; j < NX; j++) for (var i = 0; i < NC; i++) { offT[j * 4 + i] = off[i * NX + j]; excT[j * 4 + i] = Math.max(0, exc[i * NX + j]); }
+      S.tex('off', NX, 1, offT, { fmt: 'rgba32f', linear: false });
+      S.tex('exc', NX, 1, excT, { fmt: 'rgba32f', linear: false });
     }
     upload();
     return {

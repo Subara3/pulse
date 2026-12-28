@@ -2,7 +2,8 @@
   "title": "CLOTH",
   "ja": "風に揺れる布のシミュレーション",
   "group": "force",
-  "desc": "上の棒から布が垂れ下がり、風でゆっくりふくらんだりしぼんだりする。押すとその部分がへこみ、なぞると動かした向きに布が引っぱられる。",
-  "desc_en": "A sheet hangs from a rod and slowly billows and falls back in the wind. Press it to make a dent, and drag to pull the cloth along with your finger.",
-  "added": "2026-02-23"
+  "desc": "棒から下がった茜染めの絹の布が、風を受けてひだを寄せたり、ふくらんだりする。押すとそこが奥へへこんで金の糸が浮かび、なぞると布が指についてきて、離すと揺れながら元の形に戻る。設定でひだの寄せ方と、鹿の子絞り・縞・無地の柄を選べる。",
+  "desc_en": "A madder-red silk cloth hangs from a brass rod, gathering into folds and billowing in the wind. Press to push a dent into it and bring out threads of gold; drag and the cloth follows your finger, then swings back when you let go. The settings change how tightly it is gathered and switch between a tie-dyed dot pattern, stripes and plain cloth.",
+  "added": "2026-02-23",
+  "updated": "2026-12-29"
 }

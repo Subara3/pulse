@@ -1,8 +1,9 @@
 {
   "title": "SOAPFILM",
-  "ja": "石けん膜の光の縞",
+  "ja": "石けん膜の虹色の縞",
   "group": "light",
-  "desc": "縦に張った石けんの膜に光の縞が横に何本も並び、膜が上から薄くなるにつれて縞がゆっくり下へ流れていく。膜の中ではところどころで渦が巻き、縞が巻き込まれて曲がる。押すとそこの膜が厚くなって輪の縞が出て、なぞると縞が指の動きに引きずられる。",
-  "desc_en": "A soap film hangs upright, crossed by many horizontal bands of light. As the film thins from the top, the bands slowly slide downward, and small eddies in the film wind them into curls. Press and the film thickens there, raising a set of rings; drag and the bands are pulled along with your finger.",
-  "added": "2026-10-15"
+  "desc": "枠に張った石けんの膜に虹色の縞が並び、膜の中の渦に巻き込まれて曲がりながら流れていく。上のほうは薄くなって黒く抜け、下の縁からは薄い膜が湧いて昇っていく。押すとそこの膜が厚くなって輪の縞が出て、なぞると縞が指の動きに引きずられる。",
+  "desc_en": "Bands of iridescent color cross a soap film stretched in a frame, bending as eddies in the film wind them up. The top thins until it turns black, while patches of thin film rise from the lower edge. Press and the film thickens there, raising rings of color; drag and the bands are pulled along with your finger.",
+  "added": "2026-10-15",
+  "updated": "2026-12-29"
 }

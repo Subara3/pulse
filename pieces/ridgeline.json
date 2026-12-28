@@ -2,7 +2,8 @@
   "title": "RIDGELINE",
   "ja": "線で描く山並み",
   "group": "curve",
-  "desc": "何十本もの横線が重なって山並みを描き、山はゆっくり手前へ流れてくる。押さえるとそこから山が盛り上がって高くなり、離すと山は地形といっしょに流れていく。なぞると指の跡に尾根ができる。",
-  "desc_en": "Dozens of stacked horizontal lines trace a mountain range that slowly drifts toward you. Hold a point and a peak rises there and keeps growing; let go and it flows forward with the land. Drag to raise a ridge along your path.",
-  "added": "2026-10-13"
+  "desc": "朝日がのぼる空の下、白く光る稜線が何十本も重なった山並みが、ゆっくり手前へ流れてくる。押さえるとそこから山が盛り上がって稜線が金色に光り、離すと山は地形といっしょに流れていく。なぞると指の跡に尾根ができる。",
+  "desc_en": "Under a sunrise sky, a mountain range of dozens of stacked, white-glowing ridgelines drifts slowly toward you. Hold a point and a peak rises there with its ridges glowing gold; let go and it flows forward with the land. Drag to raise a ridge along your path.",
+  "added": "2026-10-13",
+  "updated": "2026-12-29"
 }

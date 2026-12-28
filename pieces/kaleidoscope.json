@@ -2,7 +2,8 @@
   "title": "KALEIDOSCOPE",
   "ja": "万華鏡",
   "group": "light",
-  "desc": "回る筒の中でガラス片が転がり、合わせ鏡に映った対称な模様が少しずつ変わっていく。押したところに大きな片が入ってまわりの片を押しのけ、なぞると片が指についてきて、跡に小さな片が落ちる。",
-  "desc_en": "Glass fragments tumble inside a turning tube, and the mirrors reflect them into a symmetric pattern that keeps shifting. Drag to change how the tube turns; tap to add a fragment where you touched.",
-  "added": "2026-04-17"
+  "desc": "色ガラスのかけらや玉が油の中をゆっくり流れ、合わせ鏡に映って画面いっぱいの対称な模様になる。筒が回るにつれて、模様は少しずつ組み変わる。押すとそこに大きなかけらが入ってまわりを押しのけ、なぞるとかけらが指についてきて、跡に小さな粒が落ちる。",
+  "desc_en": "Shards and beads of colored glass drift slowly through oil, and the mirrors repeat them into a symmetric pattern that fills the screen. As the tube turns, the pattern keeps rearranging. Press to drop in a large shard that pushes the others aside; drag and the pieces follow your finger, leaving small beads behind.",
+  "added": "2026-04-17",
+  "updated": "2026-12-29"
 }

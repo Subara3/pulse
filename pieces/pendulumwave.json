@@ -2,7 +2,8 @@
   "title": "PENDULUMWAVE",
   "ja": "振り子の波",
   "group": "force",
-  "desc": "長さが少しずつ違う振り子が一列に並んで揺れている。揃っていた動きがずれて波の形になり、一定時間ごとにまた揃う。押すと近くの振り子が指のほうへ引き寄せられ、離すと大きく揺れ出す。なぞると通り道の振り子が順にはじかれる。",
-  "desc_en": "A row of pendulums with slightly different lengths swings together; their motion drifts apart into wave shapes and comes back into line at regular intervals. Drag sideways to turn the view, or tap to release them all again from the same spot.",
-  "added": "2026-03-25"
+  "desc": "長さの違う振り子の玉が一列に下がり、揺れが少しずつずれて、列が波の形にうねる。玉は銅から緑青の色へ並び、通った跡が光の帯になって残り、磨いた床に逆さに映る。押すと近くの玉が指のところまで引き寄せられ、離すと大きく揺れ出して、数秒かけて列の動きに戻る。",
+  "desc_en": "A row of pendulum balls of different lengths swings out of step, so the line bends into travelling waves. The balls run from copper to verdigris green, leave bands of light where they have been, and are mirrored in the polished floor. Press or drag to pull the nearest balls to your finger; let go and they swing wide, then settle back into the pattern over a few seconds.",
+  "added": "2026-03-25",
+  "updated": "2026-12-29"
 }

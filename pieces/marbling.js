@@ -126,7 +126,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       var W = S.W, H = S.H, U = Math.sqrt(W * H), CAP = 40;
       var ops = [], A = new Float32Array(MAXU * 4), B = new Float32Array(MAXU * 4);
       var bakeA = new Float32Array(4), bakeB = new Float32Array(4), bake = 0;
-      var INKW = [0.17, 0.2, 0.14, 0.13, 0.1, 0.26];
+      var INKW = [0.17, 0.22, 0.14, 0.14, 0.07, 0.26];
       var hold = {}, nHold = 0, lastInk = -1, site = null;
       var tDrop = 0.3, tComb = 1.4, flip = 0;
 

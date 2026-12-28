@@ -2,7 +2,8 @@
   "title": "GRAVLENS",
   "ja": "重力レンズのシミュレーション",
   "group": "light",
-  "desc": "方眼と星の手前に見えない重い点があり、そのまわりで方眼が曲がって見える。点の真後ろにある星は輪の形に引き伸ばされる。押すと重い点が指の下へ移り、なぞると指についてくる。",
-  "desc_en": "Stars and a drafting grid drift slowly past an invisible heavy point, and the grid bends around it. A star passing right behind it is stretched into a thin ring of light. Drag and the mass follows your finger.",
-  "added": "2026-04-19"
+  "desc": "星雲と銀河の手前を重い星がゆっくり動き、そのまわりで星の光が弧の形に引き伸ばされる。銀河が真後ろに来ると、光は重い星を囲む輪になる。押すと重い星が指の下へ来て光を強く曲げ、なぞると指についてくる。指を増やすと重い星も増える。",
+  "desc_en": "A heavy star drifts in front of nebulae and galaxies, and the starlight around it is stretched into arcs. When a galaxy passes right behind it, the light closes into a ring. Press and the heavy star comes under your finger and bends the light harder; drag and it follows. More fingers add more heavy stars.",
+  "added": "2026-04-19",
+  "updated": "2026-12-29"
 }

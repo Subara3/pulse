@@ -84,6 +84,8 @@ python3 scripts/list.py --retired {言葉}  # 廃止した作品をさがす（�
 
 ```bash
 node scripts/shoot.js {name}       # → shots/{name}.jpg（GPU のない環境では --soft を付ける。fps の注意は無視してよい）
+node scripts/shoot.js --at=60 {name}          # 1 枚目を 60 秒後に撮る（育つ作品・長く置いても崩れないかの確認）
+node scripts/shoot.js --k=look.1 {name}       # 設定を変えて撮る（選択肢は番号、スライダーは千分率: rain.800）
 ```
 
 1 枚に「5 秒後・15 秒後・なぞっている最中・離した後・スマホ縦」が並ぶ。**画像を自分の目で見る。** コードを読んだだけで済ませない。

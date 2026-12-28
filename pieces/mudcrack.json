@@ -2,7 +2,8 @@
   "title": "MUDCRACK",
   "ja": "乾いた泥のひび割れ",
   "group": "grow",
-  "desc": "乾いていく泥に白いひびが伸び、ほかのひびに当たると止まる。ひびの途中からは直角に新しいひびが分かれ、地面が大小の区画に分かれていく。古いひびは少しずつ消えて、空いたところにまた新しいひびが入る。押すとまわりのひびが消えて、そこから水色のひびが四方へ走り、なぞると指の跡に沿ってひびが入る。",
-  "desc_en": "White cracks spread across drying mud and stop where they meet another crack. New cracks split off at right angles, dividing the ground into plots large and small. Old cracks slowly close and fresh ones run into the space they leave. Press to clear the cracks around your finger and send cyan cracks running out in every direction; trace to crack the ground along your path.",
-  "added": "2026-10-12"
+  "desc": "夕日の当たる赤土が乾いて、太いひびから細いひびへ順に割れていく。ところどころに空を映す水たまりができ、水が引いたふちからひびが戻ってくる。押すとそこへ水が注がれてひびが閉じ、なぞると水の筋が残り、乾くと前とは違う形に割れ直す。",
+  "desc_en": "Red earth dries in low evening light, splitting first along wide cracks and then into finer ones. Puddles that mirror the sky appear here and there, and the cracks return from the edge as the water draws back. Press to pour water and close the cracks; drag to leave a stream that dries and splits again in a different pattern.",
+  "added": "2026-10-12",
+  "updated": "2026-12-29"
 }

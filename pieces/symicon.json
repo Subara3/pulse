@@ -2,7 +2,8 @@
   "title": "SYMICON",
   "ja": "回転対称のカオス模様",
   "group": "fractal",
-  "desc": "回転対称の模様が画面の中央でゆっくり回りながら、少しずつ形を変える。押すとそこの模様が押し広げられて水色に光り、なぞると模様が指の向きに流される。",
-  "desc_en": "A rotationally symmetric pattern turns slowly in the middle of the screen, its shape shifting little by little. Where you touch, the pattern is magnified and tinted pale blue.",
-  "added": "2026-06-08"
+  "desc": "金細工のような回転対称の模様が、深い赤の地の上でゆっくり回りながら少しずつ形を変える。20秒ほどごとに模様は粒にほどけ、別の対称の模様に組み上がる。押すとそこがふくらんで明るく光り、輪が広がって模様をゆらし、中心のまわりをなぞると模様が指の向きに回る。",
+  "desc_en": "A rotationally symmetric pattern like gold filigree turns slowly on deep red, its shape shifting little by little. Every twenty seconds or so it dissolves into grains and gathers into a pattern with a different symmetry. Press and the spot swells and glows while a ring spreads out and shakes the pattern; drag around the center and the pattern turns with your finger.",
+  "added": "2026-06-08",
+  "updated": "2026-12-29"
 }

@@ -2,7 +2,8 @@
   "title": "EFIELD",
   "ja": "電気力線のシミュレーション",
   "group": "force",
-  "desc": "白い点から出た線が弧を描いて輪につながり、線の上を小さな粒が流れていく。押したところに水色の点が出て、まわりの線のつながり方が変わる。なぞった跡は薄く光り、線がそこを避けて曲がる。",
-  "desc_en": "Lines leave the white dots, arc across the screen and end at the rings, with small beads flowing along them. The dots and rings drift slowly; press anywhere to add a new dot and the surrounding lines reconnect.",
-  "added": "2026-04-08"
+  "desc": "黄色く光る点から出た線が弧を描いて紫の輪に入り、線の上を光の粒が流れていく。点と輪はゆっくり漂い、出会うと消えて、空いたところにまた対で生まれる。押すとそこに点と輪の対が生まれてまわりの線がつなぎ変わり、片方は指についてきて、近くの点や輪はつかんで動かせる。",
+  "desc_en": "Lines leave the glowing yellow points, arc across the screen and end on violet rings, with beads of light running along them. Points and rings drift slowly, vanish when a pair meets, and are born again in pairs where there is room. Press to create a pair and the lines around it reconnect; one of the two follows your finger, and you can also grab a nearby point or ring and move it.",
+  "added": "2026-04-08",
+  "updated": "2026-12-29"
 }

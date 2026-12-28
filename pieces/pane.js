@@ -58,7 +58,7 @@ vec3 lights(vec2 q, float soft) {
   vec3 acc = vec3(0.);
   float ay = uRes.y / min(uRes.x, uRes.y);
   for (int L = 0; L < 3; L++) {
-    float fl = float(L), cs = .62 - .17 * fl;
+    float fl = float(L), cs = .95 - .3 * fl;
     vec2 g = q / cs + vec2(uT * (.012 - .016 * fl) / cs + fl * 7.3, fl * 3.1);
     vec2 id = floor(g), f = fract(g);
     for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
@@ -67,28 +67,28 @@ vec3 lights(vec2 q, float soft) {
       float k = h21(cid * 1.7 + fl * 5.);
       /* 灯りは画面の中ほどから下（通りの高さ）に多い */
       float yy = (cid.y + .5 - fl * 3.1) * cs / ay;
-      float pr = .3 + .55 * exp(-(yy - .25) * (yy - .25) * 7.);
+      float pr = .22 + .5 * exp(-(yy - .25) * (yy - .25) * 6.);
       if (k > pr) continue;
-      float r = cs * (.2 + .22 * h.x), d = length(f - o - (.25 + .5 * h)) * cs;
+      float r = cs * (.17 + .2 * h.x) * (1. + .4 * soft), d = length(f - o - (.25 + .5 * h)) * cs;
       float m = smoothstep(r, r * (1. - mix(.06, .92, soft)), d);
       m *= 1. + (1. - soft) * .5 * smoothstep(r * .55, r * .95, d);
       float hue = fract(k / pr * 3.7 + h.y);
       vec3 col = hue < .45 ? uPal[2] : hue < .65 ? uPal[3] : hue < .8 ? uPal[4] : hue < .92 ? uPal[5] : uPal[6];
-      acc += col * m * (.25 + .6 * h.y) * (.8 + .2 * sin(uT * (.2 + h.x * .4) + k * 40.));
+      acc += col * m * (.3 + .5 * h.y + .25 * fl) * (.8 + .2 * sin(uT * (.2 + h.x * .4) + k * 40.));
     }
   }
-  return acc * .5;
+  return acc * .85;
 }
 vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   vec4 ink = texture(uInk, uv);
   float a = ink.a, fog = texture(u_fog, uv).r;
-  vec3 night = mix(uPal[0], uPal[1], .25 + .6 * uv.y);
+  vec3 night = mix(uPal[0], uPal[1], .25 + .6 * uv.y) + uPal[2] * .006 * exp(-(uv.y - .7) * (uv.y - .7) * 9.);
   /* 曇ったガラス越し: 灯りは大きくにじみ、全体に白い膜がかかる。細かい水の粒がざらつきになる */
   vec3 far = lights(p, 1.);
   float bead = n2(xy * 1.3) * .6 + n2(xy * .37 + 9.) * .4;
-  vec3 fogged = night * 1.3 + far * (.5 + .25 * bead) + uPal[7] * (.012 + .03 * bead) * (1. + 2.5 * lum(far));
+  vec3 fogged = night * 1.3 + mix(far, vec3(lum(far)), .25) * (.42 + .2 * bead) + uPal[7] * (.012 + .028 * bead) * (1. + 3. * lum(far));
   /* 拭いたところ: 暗く澄んで、玉ぼけの輪郭が見える */
-  vec3 clear = night * .7 + lights(p, .22) * .8;
+  vec3 clear = night * .6 + lights(p, .2) * 1.25;
   vec3 c = mix(clear, fogged, fog);
   /* 曇りの縁に、押しのけられた水が細くたまる */
   c += uPal[7] * .05 * smoothstep(.0, .5, fog) * smoothstep(1., .5, fog);
@@ -98,10 +98,10 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     /* 粒はレンズ。向こうの景色を逆さに小さく映す */
     vec2 n = (ink.rg / a - .5) * 2.;
     float ed = length(n);
-    vec3 dc = night * .6 + lights(p - n * .5, .12) * 1.5;
-    dc *= 1. - .6 * smoothstep(.5, 1., ed);
-    dc += far * .9 * pow(sat(dot(n, vec2(.5, .8))), 2.5);                  // 下の縁に集まる光
-    dc += uPal[5] * 1.6 * pow(sat(dot(n, vec2(-.55, -.8)) - .1), 7.);      // 上の縁の小さな照り返し
+    vec3 dc = night * .7 + lights(p - n * .55, .3) * 2.1 + far * .7 + uPal[7] * .02;
+    dc *= 1. - .45 * smoothstep(.55, 1., ed) * sat(.6 - n.y);
+    dc += (far * 1.8 + uPal[7] * .09) * pow(sat(dot(n, vec2(.3, .95))), 2.5);                  // 下の縁に集まる光
+    dc += uPal[5] * 2.2 * pow(sat(dot(n, vec2(-.55, -.8)) - .08), 6.);      // 上の縁の小さな照り返し
     c = mix(c, dc, smoothstep(.02, .6, a));
   }
   float t = exp(-dot(xy - uPtr.xy, xy - uPtr.xy) / 8000.) * uPtr.w;
@@ -125,30 +125,30 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       x2.putImageData(im, 0, 0);
     })();
 
-    var drops = [], MAXD = 380, held = {}, acc = 0, clear = 0;
+    var drops = [], MAXD = 300, held = {}, acc = 0, clear = 0;
     var tr = new Float32Array(24), wp = new Float32Array(20), fg = new Float32Array(2);
     function add(x, y, r) {
-      var d = { x: x, y: y, r: r, vx: 0, vy: 0, run: 0, crit: unit * S.rand(8.5, 12.5), ph: S.rand(0, 6.28), wait: 0, tr: 0, held: 0 };
+      var d = { x: x, y: y, r: r, vx: 0, vy: 0, run: 0, crit: unit * S.rand(12.5, 18), ph: S.rand(0, 6.28), wait: 0, tr: 0, held: 0 };
       drops.push(d); return d;
     }
     function merge(a, b) {   // b を a に吸わせる
       var ma = a.r * a.r, mb = b.r * b.r, m = ma + mb;
       if (!a.held) { a.x = (a.x * ma + b.x * mb) / m; a.y = (a.y * ma + b.y * mb) / m; }
-      a.r = Math.min(27 * unit, Math.sqrt(m));
+      a.r = Math.min(42 * unit, Math.sqrt(m));
     }
     function rain(x, y, r) {
       for (var i = 0; i < drops.length; i++) {
         var o = drops[i], dx = o.x - x, dy = o.y - y, rr = o.r + r * 0.5;
-        if (dx * dx + dy * dy < rr * rr) { o.r = Math.min(27 * unit, Math.sqrt(o.r * o.r + r * r)); return; }
+        if (dx * dx + dy * dy < rr * rr) { o.r = Math.min(42 * unit, Math.sqrt(o.r * o.r + r * r)); return; }
       }
       if (drops.length < MAXD) add(x, y, r);
     }
     /* 開いたとき: 窓じゅうに粒がつき、何本かはもう流れている */
-    var i, n0 = Math.round(Math.min(300, 110 + W * H / 6000));
-    for (i = 0; i < n0; i++) rain(S.rand(0, W), S.rand(0, H), unit * (2 + 6.5 * Math.pow(Math.random(), 2.2)));
+    var i, n0 = Math.round(Math.min(230, 90 + W * H / 8000));
+    for (i = 0; i < n0; i++) rain(S.rand(0, W), S.rand(0, H), unit * (3.5 + 11 * Math.pow(Math.random(), 2.2)));
     for (i = 0; i < 6; i++) {
-      var tx = W * (i + S.rand(0.2, 0.8)) / 6, ty = H * S.rand(0.25, 0.85), d0 = add(tx + 9 * Math.sin(ty * 0.021 + tx), ty, unit * S.rand(11, 15));
-      d0.run = 1; d0.vy = unit * 70; d0.crit = unit * 9;
+      var tx = W * (i + S.rand(0.2, 0.8)) / 6, ty = H * S.rand(0.25, 0.85), d0 = add(tx + 9 * Math.sin(ty * 0.021 + tx), ty, unit * S.rand(19, 26));
+      d0.run = 1; d0.vy = unit * 70; d0.crit = unit * 15;
       tr.set([tx, ty, d0.r * 0.8, 0], i * 4);
     }
 
@@ -156,8 +156,8 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       frame: function (dt) {
         var k, o, d, dx, dy, q, id, h;
         /* 雨 */
-        acc += dt * (1.5 + S.k.rain * 26) * Math.min(1.6, W * H / 920000);
-        while (acc > 1) { acc -= 1; rain(S.rand(0, W), S.rand(0, H), unit * (2 + 5.5 * Math.pow(Math.random(), 2))); }
+        acc += dt * (1 + S.k.rain * 17) * Math.min(1.6, W * H / 920000);
+        while (acc > 1) { acc -= 1; rain(S.rand(0, W), S.rand(0, H), unit * (3.5 + 9 * Math.pow(Math.random(), 2))); }
         if (Math.random() < dt * 0.25) S.ping(S.rand(0, W), S.rand(0, H), 0.2);
 
         /* 指: 拭いた線分を渡し、まわりの粒を指の下へ集める */
@@ -168,7 +168,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           if (!h) continue;
           wp.set([h.lx, h.ly, q.x, q.y], k * 4); h.lx = q.x; h.ly = q.y;
           h.d.x = q.x; h.d.y = q.y;
-          var G = 125 * unit;
+          var G = 150 * unit;
           for (i = drops.length - 1; i >= 0; i--) {
             o = drops[i];
             if (o === h.d || o.held) continue;
@@ -188,13 +188,13 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           if (d.held) continue;
           if (!d.run) {
             if (d.r > d.crit) { d.run = 1; d.vy = unit * 12; }
-            else if (d.r < 3.2 * unit) { d.r -= dt * 0.1 * unit; if (d.r < 1.1 * unit) { drops.splice(i, 1); continue; } }
+            else if (d.r < 5.5 * unit) { d.r -= dt * 0.14 * unit; if (d.r < 1.6 * unit) { drops.splice(i, 1); continue; } }
             continue;
           }
           /* 流れる粒: 大きいほど速い。ときどき引っかかって止まり、また動き出す */
           if (d.wait > 0) { d.wait -= dt; d.vy *= Math.pow(0.02, dt); }
           else {
-            var want = unit * Math.max(45, Math.min(250, 55 + (d.r / unit - 8) * 20));
+            var want = unit * Math.max(45, Math.min(250, 55 + (d.r / unit - 15) * 13));
             d.vy += (want - d.vy) * Math.min(1, dt * 2.2);
             if (Math.random() < dt * 0.22) d.wait = S.rand(0.25, 0.9);
           }
@@ -202,9 +202,9 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           d.vx = Math.sin(d.ph) * d.vy * 0.2;
           d.x += d.vx * dt; d.y += d.vy * dt; d.tr += d.vy * dt;
           /* 跡に小さな粒を点々と残し、そのぶん少しずつやせる */
-          if (d.tr > 20 * unit && drops.length < MAXD) {
+          if (d.tr > 30 * unit && drops.length < MAXD) {
             d.tr = S.rand(-6, 6) * unit;
-            var rb = unit * S.rand(1.5, 3.1), b = add(d.x + S.rand(-2.5, 2.5) * unit, d.y - d.r * 1.15, rb);
+            var rb = unit * S.rand(2.4, 5), b = add(d.x + S.rand(-2.5, 2.5) * unit, d.y - d.r * 1.15, rb);
             b.crit = 1e9;
             d.r = Math.sqrt(Math.max(1, d.r * d.r - rb * rb * 0.55));
           }
@@ -226,12 +226,12 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           if (d.run) c.drawImage(spr, d.x - d.r * 0.5, d.y - d.r * (e + 1.1), d.r, d.r * 1.7);
           c.drawImage(spr, d.x - d.r, d.y - d.r * e, d.r * 2, d.r * 2 * e);
         }
-        fg[0] = 1 / (34 - S.k.fog * 28); fg[1] = 30 * unit;
+        fg[0] = 1 / (34 - S.k.fog * 28); fg[1] = 44 * unit;
         if (clear > 0) clear -= dt;
       },
       uniforms: function () { return { uTr: tr, uWp: wp, uFg: fg, uClear: clear > 0 ? 1 : 0 }; },
       down: function (p) {
-        var d = add(p.x, p.y, 5 * unit); d.held = 1;
+        var d = add(p.x, p.y, 8 * unit); d.held = 1;
         held[p.id] = { d: d, lx: p.x, ly: p.y };
       },
       up: function (p) {

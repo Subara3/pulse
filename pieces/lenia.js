@@ -1,12 +1,12 @@
 /* LENIA — なめらかなライフゲーム。濃さの場を GPU で進め、透きとおった生きものとして光を当てて描く */
 PULSE.piece('lenia', {
-  pal: ['#010605', '#06231b', '#128a62', '#74e653', '#f1ff9c', '#ff5fa2'],
+  pal: ['#010605', '#06231b', '#128a62', '#6fe04e', '#ffd166', '#ff5fa2', '#8ff7e4'],
   look: { bloom: 0.9, thr: 0.7, grain: 0.035, vig: 0.4 },
   music: { mood: 'night', touch: 'soft' },
   tex: ['ker', 'orb'],
   ctl: [
     { k: 'pace', label: 'PACE', v: 0.5 },
-    { k: 'crowd', label: 'CROWD', v: 0.6 },
+    { k: 'crowd', label: 'CROWD', v: 0.5 },
     { k: 'clear', label: 'CLEAR', act: true }
   ],
   sims: [{
@@ -15,8 +15,10 @@ PULSE.piece('lenia', {
     frag: `
 uniform float uInit;
 uniform float uStepL;     // 1 回で進める時間
-uniform float uCap;       // これより混んだところは溶かす
-uniform float uFree;      // これより空いたところにだけ、ひとりでに生まれる
+uniform float uGo;        // このフレームで進めるか
+uniform vec2 uCap;        // 近く・広くのどちらかがこれより混んだところは溶かす（ぶつかって広がった塊）
+uniform float uFree;      // 近くがこれより空いているところにだけ、ひとりでに生まれる
+uniform float uPop;       // 全体がこれより混んでいたら生まれない
 uniform vec4 uOrb[4];     // x, y（CSS px）, 向き, 種類（1=空いていれば生まれる 2=指が置く 3=最初に置く）
 uniform vec4 uDust[6];    // x, y, 半径, 量
 const int R = 13;
@@ -24,6 +26,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   if (uInit > .5) return vec4(0.);
   ivec2 sz = textureSize(uSelf, 0), ic = ivec2(gl_FragCoord.xy);
   vec4 s = texelFetch(uSelf, ic, 0);
+  if (uGo < .5) return s;
   /* まわりの輪の中の濃さを、重みをつけて足し合わせる */
   float u = 0.;
   for (int j = -R; j <= R; j++) for (int i = -R; i <= R; i++) {
@@ -33,12 +36,13 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   /* 受ける力がちょうどよいときだけ増え、少なすぎても多すぎても減る */
   float d = u - .15;
   float a = s.r + uStepL * (2. * exp(-d * d / .00045) - 1.);
-  float dn = texture(u_m, uv).r;
-  a -= smoothstep(uCap, uCap * 1.45, dn) * uStepL * .6;
+  vec2 dn = texture(u_m, uv).rg;
+  float kill = max(smoothstep(uCap.x, uCap.x * 1.5, dn.r), smoothstep(uCap.y, uCap.y * 1.6, dn.g));
+  a -= kill * uStepL * 1.6;
   float h = 0.;
   for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) h = max(h, texelFetch(uSelf, (ic + ivec2(i, j) + sz) % sz, 0).a);
   /* 印は生きものについて動く。水に残った分はその場でゆっくり薄れる */
-  h = max(s.a * .992, h * step(.03, a) * .9985);
+  h = max(s.a * .99, h * step(.03, a) * (1. - kill) * .9985);
   vec2 fb = vec2(sz), cp = uv * fb;
   for (int k = 0; k < 4; k++) {
     vec4 o = uOrb[k];
@@ -46,7 +50,8 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     vec2 dl = cp - o.xy / uRes * fb;
     dl -= fb * round(dl / fb);
     if (dot(dl, dl) > 200.) continue;
-    if (o.w < 1.5 && texture(u_m, o.xy / uRes).r > uFree) continue;
+    vec2 mm = texture(u_m, o.xy / uRes).rg;
+    if (o.w < 1.5 && (mm.r > uFree || mm.g > uPop)) continue;
     float cs = cos(o.z), sn = sin(o.z);
     vec2 q = vec2(cs * dl.x + sn * dl.y, -sn * dl.x + cs * dl.y) + 9.5;
     if (q.x < 0. || q.y < 0. || q.x > 19. || q.y > 19.) continue;
@@ -63,19 +68,19 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     if (q < 1.) { float c = .5 + .5 * cos(q * PI); a += o.w * c; h = max(h, c); }
   }
   a = sat(a);
-  return vec4(a, max(a, s.g * .991), u, h);
+  return vec4(a, max(a * (1. - kill), s.g * .986), u, h);
 }`
   }, {
-    /* 広くぼかした濃さ。混み具合を見るのに使う */
+    /* ぼかした濃さ。r=近く（11 マスほど） g=広く（25 マスほど）。混み具合を見るのに使う */
     name: 'm', scale: 0.0375, max: 38, steps: 1, wrap: 'repeat',
     frag: `
 uniform float uInit;
 vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   if (uInit > .5) return vec4(0.);
   vec2 e = uPx * .5, le = 1. / vec2(textureSize(u_l, 0));
-  float bl = (texture(uSelf, uv + e).r + texture(uSelf, uv - e).r + texture(uSelf, uv + vec2(e.x, -e.y)).r + texture(uSelf, uv + vec2(-e.x, e.y)).r) * .25;
+  vec2 bl = (texture(uSelf, uv + e).rg + texture(uSelf, uv - e).rg + texture(uSelf, uv + vec2(e.x, -e.y)).rg + texture(uSelf, uv + vec2(-e.x, e.y)).rg) * .25;
   float src = (texture(u_l, uv + le).r + texture(u_l, uv - le).r + texture(u_l, uv + vec2(le.x, -le.y)).r + texture(u_l, uv + vec2(-le.x, le.y)).r) * .25;
-  return vec4(mix(bl, src, .06), 0., 0., 1.);
+  return vec4(mix(bl.r, src, .06), mix(bl.g, src, .012), 0., 1.);
 }`
   }],
   frag: `
@@ -92,19 +97,19 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   vec3 c = mix(uPal[0], uPal[1], sat(.1 + .8 * fbm2(p * 1.2 + vec2(uT * .015, uT * .01))));
   /* 通った跡と、まわりへ届いている力の光 */
   c += uPal[2] * smoothstep(.02, .7, tr) * .24;
-  c += uPal[5] * h * h * .3 * (1. - body);
+  c += uPal[5] * h * h * .1 * (1. - body);
   c += mix(uPal[2], uPal[5], h) * smoothstep(.0, .16, u) * (.1 + .16 * smoothstep(.1, .16, u));
-  /* 体: 縁は薄い膜、中ほど濃く、芯は淡く光る */
+  /* 体: 縁は水色の薄い膜、中は緑、芯は金色に光る */
   vec3 nrm = normalize(vec3(-g * 5., 1.));
   vec3 L = normalize(vec3(-.5, -.6, .62));
   float dif = sat(dot(nrm, L)), rim = 1. - nrm.z;
   float spec = pow(sat(reflect(-L, nrm).z), 26.);
   vec3 skin = mix(uPal[3], uPal[5], h);
   vec3 col = mix(uPal[2], skin, smoothstep(.08, .5, a));
-  col = mix(col, uPal[4], smoothstep(.55, .98, a));
+  col = mix(col, uPal[4], smoothstep(.5, .92, a));
   col *= .3 + .95 * dif;
-  col += skin * rim * rim * 1.6 + uPal[4] * spec * 1.2;
-  col += uPal[4] * smoothstep(.8, 1., a) * .45;
+  col += mix(uPal[6], uPal[5], h) * rim * rim * 1.05 + uPal[6] * spec * 1.1;
+  col += uPal[4] * smoothstep(.75, 1., a) * .5;
   c = mix(c, col, body * .93);
   float t = exp(-dot(xy - uPtr.xy, xy - uPtr.xy) / 9000.) * uPtr.w;
   c += uPal[5] * t * .1;
@@ -132,17 +137,22 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     var sw = Math.round(W * 0.15), sh = Math.round(H * 0.15), m = Math.max(sw, sh);
     if (m > 150) { sh = Math.round(sh * 150 / m); sw = Math.round(sw * 150 / m); }
     var cell = W / sw;
-    /* 1 匹だけのときの「ぼかした濃さ」の山の高さ（ぼかしの広がりは 11 マスほど） */
-    var peak = mass / 785;
+    var unit = mass / 75, go = 1, acc = 0;
     var orbs = new Float32Array(16), dusts = new Float32Array(24), oo = new Float32Array(16), od = new Float32Array(24), nd = 0;
     var queue = [], hold = 2, next = 3;
-    function orb(x, y, kind) { queue.push(x, y, S.rand(0, 6.283), kind); }
+    /* ひとりでに生まれるものは、だいたい同じ向きへ進む（ぶつかりにくい）。指で置いたものは好きな向きへ進む */
+    var head = S.rand(0, 6.283);
+    function orb(x, y, kind) { queue.push(x, y, kind === 2 ? S.rand(0, 6.283) : head + S.rand(-0.3, 0.3), kind); }
     function seed() {
       /* 開いたときに、離れた場所へ何匹か置く */
-      var n = Math.max(3, Math.min(6, Math.round(sw * sh / 2400))), pts = [];
-      for (var t = 0; t < 200 && pts.length < n; t++) {
-        var x = S.rand(0.08, 0.92) * W, y = S.rand(0.1, 0.9) * H, ok = true;
-        for (var q = 0; q < pts.length; q++) if (Math.hypot(pts[q][0] - x, pts[q][1] - y) < cell * 34) ok = false;
+      var n = Math.max(3, Math.min(6, Math.round(sw * sh / 2600))), pts = [];
+      for (var t = 0; t < 300 && pts.length < n; t++) {
+        var x = S.rand(0, W), y = S.rand(0, H), ok = true;
+        for (var q = 0; q < pts.length; q++) {
+          /* 場は上下左右がつながっているので、回りこんだ距離でも測る */
+          var dx = Math.abs(pts[q][0] - x), dy = Math.abs(pts[q][1] - y);
+          if (Math.hypot(Math.min(dx, W - dx), Math.min(dy, H - dy)) < cell * 38) ok = false;
+        }
         if (ok) { pts.push([x, y]); orb(x, y, 3); }
       }
     }
@@ -153,6 +163,11 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     var bokeh = S.mix(2, 3, 0.4);
     return {
       frame: function (dt) {
+        /* 1 回で進める時間は変えず（変えると形が保てない）、進める回数で速さを決める */
+        acc += Math.min(2, dt * 60) * (0.3 + S.k.pace * 0.6);
+        go = acc >= 1 ? 1 : 0;
+        if (go) acc -= Math.floor(acc);
+        head += dt * 0.012;
         next -= dt;
         if (next < 0) { next = 0.8 + 3.4 * (1 - S.k.crowd); orb(S.rand(0, W), S.rand(0, H), 1); }
         for (var i = 0; i < NB; i++) {
@@ -164,19 +179,22 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         }
       },
       uniforms: function () {
-        oo.fill(0);
+        oo.fill(0); od.fill(0);
         if (hold > 0) hold--;
-        else { for (var k = 0; k < 4 && queue.length; k++) oo.set(queue.splice(0, 4), k * 4); }
-        od.set(dusts); dusts.fill(0); nd = 0;
+        else if (go) {
+          for (var k = 0; k < 4 && queue.length; k++) oo.set(queue.splice(0, 4), k * 4);
+          od.set(dusts); dusts.fill(0); nd = 0;
+        }
         return {
-          uOrb: oo, uDust: od, uStepL: 0.02 + S.k.pace * 0.05,
-          uCap: peak * 175, uFree: peak * (0.03 + 0.3 * S.k.crowd)
+          uOrb: oo, uDust: od, uGo: go, uStepL: 0.08,
+          /* 1 匹なら、ぼかした濃さは中心でも近く 0.15・広く 0.05 ほど。広がった塊はどちらも 0.25 を超える */
+          uCap: [0.2 * unit, 0.075 * unit], uFree: 0.005 * unit, uPop: mass / (sw * sh) * (2 + 7 * S.k.crowd)
         };
       },
       down: function (p) { orb(p.x, p.y, 2); },
       drag: function (p) {
         var d = Math.hypot(p.x - p.px, p.y - p.py), n = Math.min(2, Math.ceil(d / (cell * 4)));
-        for (var i = 1; i <= n && nd < 6; i++, nd++) dusts.set([p.px + (p.x - p.px) * i / n, p.py + (p.y - p.py) * i / n, cell * 4.2, 0.6], nd * 4);
+        for (var i = 1; i <= n && nd < 6; i++, nd++) dusts.set([p.px + (p.x - p.px) * i / n, p.py + (p.y - p.py) * i / n, cell * 3.2, 0.3], nd * 4);
       },
       set: function (k) { if (k === 'clear') { S.resetSim('l'); S.resetSim('m'); queue.length = 0; hold = 2; next = 1.5; } }
     };

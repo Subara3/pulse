@@ -2,7 +2,8 @@
   "title": "KÁRMÁN",
   "ja": "カルマン渦列",
   "group": "flow",
-  "desc": "左から右へ流れる水の中に丸い柱が立ち、その後ろで右回りと左回りの渦が交互に離れて流れていく。押すと柱がその場所へ移り、押したまま動かすと柱が指についてきて、後ろの渦の列が曲がる。",
-  "desc_en": "Water flows left to right past a round post, and eddies spinning one way and then the other peel off behind it in turn. Grab the post to move it; press anywhere else to put a small post there and give it a wake of its own.",
-  "added": "2026-06-19"
+  "desc": "暗い水槽を流れる水の中に丸い柱が立ち、両肩から出る緑と桃色の染料が、交互に離れる渦に巻き取られて流れていく。まわりには流れの筋が細い線で見えている。押すと柱がそこへ移り、押したまま動かすと柱が指についてきて、水がかき回されて渦の列が曲がる。",
+  "desc_en": "A round post stands in water flowing through a dark tank; green and pink dye from its two shoulders is wound into eddies that peel off in turn and drift away, while thin lines trace the flow around them. Press to move the post there; keep holding and it follows your finger, stirring the water and bending the row of eddies.",
+  "added": "2026-06-19",
+  "updated": "2026-12-29"
 }

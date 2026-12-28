@@ -43,7 +43,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     float a = th + l.z;
     float R = mix(sf(uA[i], a) * uN[i].x, sf(uB[i], a) * uN[i].y, l.x);
     /* とがった形でも、まんなかは丸くふくらませておく */
-    R = pow(pow(R, 4.) + .0081, .25) * l.y * gain;
+    R = pow(pow(R, 4.) + .0256, .25) * l.y * gain;
     float f = r / R, w = fwidth(f) + 1e-5;
     float inside = smoothstep(1. + w, 1. - w, f);
     float rim = smoothstep(2.4 * w, .4 * w, abs(f - 1.));

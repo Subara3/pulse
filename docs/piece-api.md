@@ -18,7 +18,7 @@ PULSE.piece('name', {
   ctl: [ { k: 'rain', label: 'RAIN', v: 0.55 }, { k: 'look', opts: ['LIGHT', 'LINES'] }, { k: 'still', label: 'STILL', act: true } ],
   ink: true,            // 2D キャンバスを使うとき
   keep: false,          // true で 2D キャンバスを毎フレーム消さない（描き足していく絵）
-  order: 'frag ink glow',   // 重ねる順（下から）。既定はこの順
+  order: 'frag ink glow',   // 重ねる順（下から）。既定はこの順。frag の中で uInk（2D の絵）を読むなら 'ink frag glow'
   bg: 'grad',           // 'grad'=pal[0]→pal[1] の地（既定） / 'flat'=pal[0] 一色 / 'none'=黒
   tex: ['cells'],       // S.tex で送るテクスチャの名前
   sims: [ { name: 'w', scale: 0.5, max: 560, steps: 2, frag: `...` } ],
@@ -56,7 +56,17 @@ PULSE.piece('name', {
 
 ### sims（GPU の上で進める状態）
 `frag` と同じ書き方で、返した値が次のフレームの自分になる。`texture(uSelf, uv)` が 1 つ前の自分、隣の画素は `uv ± uPx`。
-`scale`（画面に対する細かさ）か `size: [w, h]`、`max`（長い辺の上限。既定 640）、`steps`（1 フレームに進める回数）、`fmt`（既定 `rgba16f`。負の値も入る）、`filter: 'nearest'`、`wrap: 'repeat'`。
+`scale`（画面に対する細かさ）か `size: [w, h]`、`max`（長い辺の上限。既定 640。`size` で 640 より大きくしたいときは `max` も書く）、`steps`（1 フレームに進める回数）、`fmt`（既定 `rgba16f`。負の値も入る）、`filter: 'nearest'`、`wrap: 'repeat'`。
+sim の中の時間は `uDT` で進める（刻みを固定値にすると、120Hz の画面で 2 倍速になる）。sim から読む `uInk` は 1 フレーム前の絵。
+シェーダーは組み立てに時間がかかることがある。回数の決まったループの中から大きな関数やテクスチャ読みを何度も呼ぶと、開くまで数十秒固まる（撮影では「goto のタイムアウト」になる）。ループの中身は小さくし、同じ大きな関数を `pix` から何度も呼ばない。
+sim は自分を読まなくてもよい。重い計算を画面より粗い面でやる置き場にも使える（caustics の光の網）。
+`ink: 'data'` にすると、2D キャンバスは画面に重ねず、frag から `uInk` で読むだけになる（kaleidoscope の「部屋」、pane のレンズ）。
+NaN を出さない（その画素が黒い点になる）。出どころ: 負の底の `pow`、0/0、`normalize(vec2(0.))`、負の `sqrt` / `log`。`pow(max(x, 0.), n)` のように守る。
+`rot(a)` は時計回りに回す（画面は y が下向き）。`S.tex` の `rgba32f` / `r32f` は、端末によってはなめらかに補間されない（最近傍になる）ので、なめらかさが要るなら frag 側でならす。
+`uniforms()` の値は frag だけでなく sims にも届く。円や泡を数百個扱うなら、粗い sim で「この画素に近いもの上位 4 個」の番号を選び、frag で正確に描く（packing、foam）。
+`S.float` が false の端末では sim が 8 ビット（0〜1）に落ちる。sim に 1 を超える値や負の値を入れる作品は、`S.float` を見て 0〜1 に収める逃げ道を持つ。`S.flin` は小数テクスチャをなめらかに読めるか。
+整数の uniform は 1 個の値だけ（配列は float）。
+`uniforms()` からは数値・配列・`Float32Array` を渡せる（シェーダー側は `uniform vec4 uDrop[8];` や `uniform int uN;` と書く）。
 最初の 1 回だけ `uniform float uInit;` が 1 になる（宣言すれば使える）。`S.resetSim('w')` でもう一度最初から。
 ほかの sim は `u_{名前}` で読める。
 
@@ -66,13 +76,15 @@ PULSE.piece('name', {
 `shadowBlur` は重いので使わない。影は形をずらして暗く塗る。
 
 ### glow（光る点と線）
-`S.g` に毎フレーム積む。色は `[r, g, b]`（リニア）。`S.pal[i]` か `S.mix(i, j, t)` を渡す。
+`S.g` に毎フレーム積む（フレームの頭で空になる。`down` / `drag` の中で積んでも出ないので、値を覚えておいて `frame` で描く）。色は `[r, g, b]`（リニア）。`S.pal[i]` か `S.mix(i, j, t)` を渡す。
 - `g.dot(x, y, r, col, a, soft)` … 光る点。重なるほど明るくなる。`soft` 1=ぼんやり（既定）/ 0=くっきり
 - `g.line(x0, y0, x1, y1, w, col, a, soft)` … 光る線（端が丸い。1 本ずつ離れた線に）
-- `g.seg(x0, y0, x1, y1, w, col, a, soft)` … 折れ線の 1 区間（端を切り落とす）。**曲線を短い線でつなぐときはこちら**。`g.line` でつなぐと継ぎ目が二重に光って点々になる
+- `g.seg(x0, y0, x1, y1, w, col, a, soft)` … 折れ線の 1 区間（端を切り落とす）。**曲線を短い線でつなぐときはこちら**。`g.line` でつなぐと継ぎ目が二重に光って点々になる。鋭く折れる角では外側が欠けるので、角のある 1 本ずつの直線は `g.line` のまま
 - `g.disc(x, y, r, col, a)` / `g.bar(x0, y0, x1, y1, w, col, a)` … 下を隠す塗り
 `look.trail`（0.8〜0.97）を入れると、glow の層だけ残像が残る。**残像を使うときは a を 0.01〜0.1 に下げる**（重なって白く飛ぶ）。26 万個まで。
 動かないものを足し算で描くと、残像の中で 1/(1−trail) 倍まで積もる（trail 0.95 なら 20 倍）。動かないものは `g.disc` / `g.bar` か frag・ink に描く。
+`S.top` は `S.g` と同じ口（dot / line / seg / disc / bar）を持つもう 1 枚の層で、**残像がかからず、いちばん上に描かれる**。尾は `S.g`、玉や指の明かりは `S.top`、と分けられる。
+JS の粗い格子を `S.tex` で送り、frag で 5 点ほどならして光や匂いの面にする型も使える（antcolony の匂い、firefly の明かり）。
 
 ## S（make に渡る）
 

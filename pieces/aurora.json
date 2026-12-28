@@ -2,7 +2,8 @@
   "title": "AURORA",
   "ja": "湖に映るオーロラ",
   "group": "light",
-  "desc": "夜空にオーロラが3本かかり、縦の細い光の筋を並べた帯がゆっくり波打ちながら、ところどころで折れ重なる。下の湖には、その光が逆さに映る。押すと近くの帯がそこへ引き寄せられて水色に光り、明るいところが帯に沿って左右へ走る。なぞると帯が指についてきて、ひだが寄る。",
-  "desc_en": "Three bands of aurora hang in the night sky, each a row of thin vertical streaks of light that slowly waves and folds over itself in places. The lake below reflects them upside down. Press and the nearby bands are pulled toward that point and glow cyan, while brighter light runs left and right along them; drag and the bands follow your finger and gather into folds.",
-  "added": "2026-10-24"
+  "desc": "雪山と湖の上に、緑と紫のオーロラの幕が何枚もかかってゆっくり波打つ。幕は縦の細い光の筋でできていて、ひだの縁が明るく光り、湖にも逆さに映る。押すと近くの幕がそこへ引き寄せられ、明るいところが幕に沿って左右へ走る。なぞると幕が指についてくる。",
+  "desc_en": "Curtains of green and violet aurora hang over snowy mountains and a lake, slowly rippling. Each curtain is made of thin vertical rays, brightest along the edges of its folds, and the lake mirrors them upside down. Press and the nearest curtain is pulled toward that point while a bright patch runs left and right along it; drag and the curtain follows your finger.",
+  "added": "2026-10-24",
+  "updated": "2026-12-29"
 }

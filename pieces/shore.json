@@ -2,7 +2,8 @@
   "title": "SHORE",
   "ja": "砂浜に寄せる波",
   "group": "flow",
-  "desc": "沖から来た波が砕けて砂浜を駆け上がり、引いていく。引いた跡には泡が細い線になって残り、濡れた砂は少しずつ乾く。砂の上を押すとそこに丸い溝が彫られ、なぞると指の跡に溝が引かれて、次の波がそれを少しずつ消していく。海を押すと、そこから波が浜へ押し寄せる。",
-  "desc_en": "Waves come in from offshore, break, run up a sandy beach and slide back. Each time the water pulls away it leaves thin lines of foam on the sand, and the wet sand slowly dries. Press the sand to carve a round groove, trace to draw a groove behind your finger, and the next waves wear it away little by little. Press the sea to send a wave rushing up the beach from there.",
-  "added": "2026-10-21"
+  "desc": "夕方の砂浜に波が泡の網目を広げて駆け上がっては引き、濡れた砂が夕焼けの空を映す。引いた跡には泡の線が残り、砂は少しずつ乾いていく。砂をなぞると溝が彫られて次の波がそれをならし、海を押すとそこから輪が広がって波が浜へ押し寄せる。",
+  "desc_en": "Seen from above at dusk, waves run up a sandy beach trailing a lace of foam and slide back, and the wet sand mirrors the sunset sky. Each wave leaves a line of foam behind while the sand slowly dries. Drag on the sand to carve a groove that the next waves smooth away; press the sea to send out rings and a wave that rushes up the beach from there.",
+  "added": "2026-10-21",
+  "updated": "2026-12-29"
 }

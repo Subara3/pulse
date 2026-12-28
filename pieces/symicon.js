@@ -29,14 +29,14 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   /* 指の下はふくらませ、押した所からは輪が広がって模様をゆらす */
   vec2 l = p - uLens.xy;
   float lw = exp(-dot(l, l) / .075) * uLens.z;
-  vec2 ps = p - l * lw * .42;
+  vec2 ps = p - l * lw * .5;
   float glow = 0.;
   for (int i = 0; i < 4; i++) {
     vec4 r = uRing[i];
     if (r.w <= 0.) continue;
     vec2 e = p - r.xy;
     float d = length(e), w = exp(-pow((d - r.z) / .07, 2.)) * r.w;
-    ps -= e / max(d, 1e-4) * w * .035;
+    ps -= e / max(d, 1e-4) * w * .05;
     glow += w;
   }
   mat2 R = mat2(uView.x, -uView.y, uView.y, uView.x);
@@ -58,26 +58,28 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   m += uPal[5] * pow(sat(sh), 3.) * .55 * smoothstep(.25, .6, v);
   m += uPal[4] * .5 * pow(sat(v - .8) * 4., 2.);
   /* 指の下と輪の上は明るく */
-  m *= 1. + lw * 1.5 + glow * 1.1;
+  m *= 1. + lw * 1.5 + glow * 1.6;
   c += m;
   c += uPal[3] * (lw * .05 + glow * .05);
   return vec4(c, 1.);
 }`,
   make: function (S) {
     var W = S.W, H = S.H, mn = Math.min(W, H), g = S.g;
-    /* z' = (λ + α|z|² + β Re(zⁿ) + iω) z + γ z̄ⁿ⁻¹。点が 1 か所に固まらない組だけ */
+    /* z' = (λ + α|z|² + β Re(zⁿ) + iω) z + γ z̄ⁿ⁻¹。面がよく埋まる組だけ。d は係数を揺らしてよい幅（広げると点が数か所に固まる） */
     var ICONS = [
-      { n: 6, l: -2.7, a: 5, b: 1.5, g: 1, w: 0 },
-      { n: 7, l: -2.08, a: 1, b: -0.1, g: 0.167, w: 0 },
-      { n: 3, l: 1.56, a: -1, b: 0.1, g: -0.82, w: 0 },
-      { n: 5, l: 2.6, a: -2, b: 0, g: -0.5, w: 0 },
-      { n: 5, l: -2.5, a: 5, b: -1.9, g: 1, w: 0.188 },
-      { n: 23, l: 2.409, a: -2.5, b: 0, g: 0.9, w: 0 },
-      { n: 9, l: -2.05, a: 3, b: -16.79, g: 1, w: 0 },
-      { n: 5, l: -2.34, a: 2, b: 0.2, g: 0.1, w: 0 },
-      { n: 4, l: -1.86, a: 2, b: 0, g: 1, w: 0.1 },
-      { n: 16, l: 2.39, a: -2.5, b: -0.1, g: 0.9, w: -0.15 },
-      { n: 6, l: -2.42, a: 1, b: -0.04, g: 0.14, w: 0.088 }
+      { n: 6, l: -2.7, a: 5, b: 1.5, g: 1, w: 0, d: 0.1 },
+      { n: 3, l: 1.56, a: -1, b: 0.1, g: -0.82, w: 0, d: 0.6 },
+      { n: 5, l: 2.6, a: -2, b: 0, g: -0.5, w: 0, d: 0.35 },
+      { n: 5, l: -2.5, a: 5, b: -1.9, g: 1, w: 0.188, d: 0.03 },
+      { n: 23, l: 2.409, a: -2.5, b: 0, g: 0.9, w: 0, d: 0.2 },
+      { n: 9, l: -2.05, a: 3, b: -16.79, g: 1, w: 0, d: 0.03 },
+      { n: 5, l: -2.34, a: 2, b: 0.2, g: 0.1, w: 0, d: 1 },
+      { n: 4, l: -1.86, a: 2, b: 0, g: 1, w: 0.1, d: 1 },
+      { n: 16, l: 2.39, a: -2.5, b: -0.1, g: 0.9, w: -0.15, d: 1 },
+      { n: 6, l: -2.42, a: 1, b: -0.04, g: 0.14, w: 0.088, d: 0.2 },
+      { n: 5, l: -1.806, a: 1.806, b: 0, g: 1, w: 0, d: 0.6 },
+      { n: 5, l: -2.32, a: 2.32, b: 0, g: 0.75, w: 0, d: 1 },
+      { n: 6, l: -2.6, a: 4, b: 1, g: 1, w: 0, d: 1 }
     ];
     var zx = 0.01, zy = 0.003, warm = 0;
     /* 模様の大きさ（点の 99.5% が入る半径）を先に測る */
@@ -142,7 +144,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       frame: function (dt) {
         t += dt; age += dt; frameN++;
         /* 係数を少しだけ揺らして、形をゆっくり変える */
-        var d = S.k.drift * driftK;
+        var d = S.k.drift * 2 * driftK * cur.d;
         var lam = cur.l + d * 0.016 * Math.sin(t * 0.11), bet = cur.b + d * 0.014 * Math.sin(t * 0.083 + 1.3), gam = cur.g + d * 0.014 * Math.sin(t * 0.067 + 2.1);
         rr += (cur.r - rr) * Math.min(1, dt * 1.5);
         var m = decay(D, Math.pow(0.42, dt));
@@ -152,7 +154,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         if (esc > cnt * 0.01) driftK = Math.max(0, driftK - 0.1); else driftK = Math.min(1, driftK + 0.002);
         if (m > 0) mean += (m - mean) * 0.2;
         else if (age > 2) { if (driftK > 0) { driftK = 0; zx = 0.01 + Math.random() * 0.05; zy = 0.003; warm = 200; } else pick(idx + 1); }
-        if (age > 26) { pick(idx + 1 + Math.floor(Math.random() * 3)); S.ping(W / 2, H / 2, 0.3); }
+        if (age > 22) { pick(idx + 1 + Math.floor(Math.random() * 3)); S.ping(W / 2, H / 2, 0.3); }
         S.tex('den', G, G, D, { fmt: 'r32f', linear: false });
 
         spinV *= Math.pow(0.25, dt);
@@ -167,7 +169,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         for (i = 0; i < rings.length; i++) { uRing[i * 4] = rings[i].x; uRing[i * 4 + 1] = rings[i].y; uRing[i * 4 + 2] = rings[i].r; uRing[i * 4 + 3] = rings[i].pw; }
 
         /* いま跳ねている点を、手前で金の粒として光らせる */
-        var cs = Math.cos(rot), sn = Math.sin(rot), sc = mn * 0.5 * (W >= H ? 0.97 : 0.99) * 0.94 / rr;
+        var cs = Math.cos(rot), sn = Math.sin(rot), sc = mn * 0.5 * (W >= H ? 1.04 : 1.05) * 0.94 / rr;
         for (i = 0; i < NSP; i++) {
           var k = (i * 7) % cur.n, x = SX[i] * CS[k] - SY[i] * SN[k], y = SX[i] * SN[k] + SY[i] * CS[k];
           g.dot(W / 2 + (x * cs - y * sn) * sc, H / 2 + (x * sn + y * cs) * sc, 1.6, S.pal[i % 3 ? 4 : 5], 0.3);
@@ -175,7 +177,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         if (lens.s > 0.02) g.dot(lens.x, lens.y, mn * 0.12, S.pal[3], 0.05 * lens.s);
       },
       uniforms: function () {
-        uView[0] = Math.cos(rot); uView[1] = Math.sin(rot); uView[2] = W >= H ? 0.97 : 0.99; uView[3] = mean;
+        uView[0] = Math.cos(rot); uView[1] = Math.sin(rot); uView[2] = W >= H ? 1.04 : 1.05; uView[3] = mean;
         var q = px2p(lens.x, lens.y);
         uLens[0] = q[0]; uLens[1] = q[1]; uLens[2] = lens.s;
         return { uView: uView, uLens: uLens, uRing: uRing, uG: G };

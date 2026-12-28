@@ -2,7 +2,8 @@
   "title": "TOPOPT",
   "ja": "トポロジー最適化",
   "group": "mind",
-  "desc": "四角い板に重さがかかると、力のかからない部分から材料が削られ、橋や塔の骨組みのような形が残る。重りの位置がゆっくり動くと、骨組みの形も変わる。触ると重りがそこへ移り、触った場所の材料が足されるか削られて、骨組みが組み直される。",
-  "desc_en": "Weight presses on a solid plate, and the material that carries no force is carved away until a bridge-like frame remains. As the load slowly travels, the frame reshapes to follow it. Touch to move the load.",
-  "added": "2026-09-22"
+  "desc": "重りを載せた鋼の板から、力のかからない部分が火花を散らして削られ、橋の骨組みが残る。力のかかるところは赤く熱を持ち、重りがゆっくり動くと骨組みも形を変える。押すと重りがそこへ移り、押した場所の材料が足されるか削られて、骨組みが組み直される。",
+  "desc_en": "A steel plate carries a weight, and the parts that bear no force are carved away in sparks until the frame of a bridge remains. Where the force runs strongest the steel glows red, and as the weight slowly travels the frame reshapes to follow it. Press to move the weight there; the steel under your finger is added or cut away and the frame rebuilds itself.",
+  "added": "2026-09-22",
+  "updated": "2026-12-29"
 }

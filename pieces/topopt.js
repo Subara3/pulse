@@ -7,7 +7,7 @@ PULSE.piece('topopt', {
   ink: true,
   tex: ['d', 'u'],
   ctl: [
-    { k: 'mass', label: 'MASS', v: 0.3 },
+    { k: 'mass', label: 'MASS', v: 0.34 },
     { k: 'span', opts: ['BRIDGE', 'ARM'] },
     { k: 'recast', label: 'RECAST', act: true }
   ],
@@ -98,7 +98,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
 
     var tall = H > W * 1.15, span = S.k.span | 0;
     var dw = W * (tall ? 0.9 : 0.93), dh = H * (tall ? 0.66 : 0.68), asp = Math.max(0.45, Math.min(2.6, dw / dh));
-    var NY = Math.round(Math.sqrt(2600 / asp)), NX = Math.round(NY * asp), NE = NX * NY, NN = (NX + 1) * (NY + 1), ND = 2 * NN;
+    var NY = Math.round(Math.sqrt(2300 / asp)), NX = Math.round(NY * asp), NE = NX * NY, NN = (NX + 1) * (NY + 1), ND = 2 * NN;
     var ES = Math.min(dw / NX, dh / NY), OX = (W - ES * NX) / 2, OY = (H - ES * NY) / 2 - H * 0.03, FLOOR = OY + ES * NY + 34 * unit;
     var EDOF = new Int32Array(NE * 8);
     for (var ex = 0; ex < NX; ex++) for (var ey = 0; ey < NY; ey++) {
@@ -175,11 +175,14 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       }
     }
     /* 力を運んでいない要素から材料を減らす */
+    /* 重くならないよう、つり合いは毎フレーム少しずつ解き、材料の更新は 2 フレームに 1 回にする */
+    var tick = 0;
     function optimize() {
       var e, k, j, ix, iy;
       for (e = 0; e < NE; e++) EE[e] = Emin + X[e] * X[e] * X[e] * (1 - Emin);
       setLoad();
-      solve(18);
+      solve(12);
+      if (tick++ & 1) return;
       var mean = 0, cnt = 0;
       for (e = 0; e < NE; e++) {
         var o = e * 8, s = 0;
@@ -195,7 +198,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       mean = mean / Math.max(1, cnt) + 1e-12;
       for (e = 0; e < NE; e++) {
         var h = X[e] > 0.3 ? Math.min(1, Math.pow(Math.max(0, EE[e] * CE[e] / mean - 0.6) / 6, 0.75)) : 0;
-        HEAT[e] += (h - HEAT[e]) * 0.2;
+        HEAT[e] += (h - HEAT[e]) * 0.3; if (HEAT[e] < 1e-4) HEAT[e] = 0;
       }
       /* まわりとならして、市松模様になるのを防ぐ */
       for (iy = 0; iy < NY; iy++) for (ix = 0; ix < NX; ix++) {
@@ -207,7 +210,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         XN[iy * NX + ix] = num / (den * Math.max(1e-3, X[iy * NX + ix]));
       }
       for (e = 0; e < NE; e++) DC[e] = XN[e];
-      var l1 = 0, l2 = 1e9, move = 0.05, target = Math.min(0.985, vol) * NE;
+      var l1 = 0, l2 = 1e9, move = 0.06, target = Math.min(0.985, vol) * NE;
       while ((l2 - l1) / (l1 + l2) > 1e-3 && l2 > 1e-30) {
         var lm = 0.5 * (l1 + l2), sum = 0;
         for (e = 0; e < NE; e++) {
@@ -219,7 +222,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       }
       for (e = 0; e < NE; e++) {
         /* 急に削れたところから火花が飛ぶ */
-        if (X[e] - XN[e] > 0.035 && X[e] > 0.35 && X[e] < 0.9 && Math.random() < 0.05) spark(OX + (e % NX + 0.5) * ES, OY + (Math.floor(e / NX) + 0.5) * ES, 1, 60);
+        if (X[e] - XN[e] > 0.05 && X[e] > 0.35 && X[e] < 0.9 && Math.random() < 0.05) spark(OX + (e % NX + 0.5) * ES, OY + (Math.floor(e / NX) + 0.5) * ES, 1, 60);
         X[e] = XN[e];
       }
       if (span === 0) for (e = 0; e < NX; e++) X[e] = 1;   // 橋の道（いちばん上の段）は削らない
@@ -260,7 +263,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     var sagMax = 1e-12, lx = 0, ly = 0;
 
     supports();
-    optimize(); upload();
+    optimize(); optimize(); upload();
 
     function pin(x, y) {
       var r = 21 * unit;
@@ -292,9 +295,9 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         /* 材料の量は MASS で決まる。板いっぱいから少しずつ削る */
         var volT = recastT > 0 ? 1 : 0.2 + S.k.mass * 0.4;
         vol += (volT - vol) * Math.min(1, dt * (recastT > 0 ? 3 : 0.3));
-        if (recastT > 0) { recastT -= dt; if (recastT <= 0) since = 0; }
+        if (recastT > 0) recastT -= dt;
         /* しばらくすると板が埋め戻されて、また削り直す */
-        if (since > 80 && idle > 7) recastT = 2.2;
+        if (since > 80 && idle > 7) { recastT = 2.2; since = 0; }
         if (idle > 6) {
           /* 放っておくと、重りがゆっくり行き来する */
           autoT += dt;

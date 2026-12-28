@@ -86,9 +86,9 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     vec3 col = base * (.07 + .8 * df) * ao;
     col += base * sheen * .26 * ao + mix(base, uPal[5], .5) * sp * .45;
     col += uPal[4] * band * (sheen * .25 + sp * 1.1);
-    /* 触ったところは金糸が浮く */
-    float glint = pow(n2(vec2(gc.x * 9., gc.y * 1.3)), 4.);
-    col += uPal[4] * d0.w * (.1 + 1.3 * glint * (.3 + sheen));
+    /* 触ったところは少し明るくなり、金糸が浮く */
+    float glint = pow(n2(vec2(gc.x * 9., gc.y * 1.3)), 7.);
+    col += base * d0.w * .3 + uPal[4] * d0.w * 3.2 * glint * (.3 + sheen);
     col *= mix(1., .5, back);
     c = mix(c, col, cv);
   }
@@ -107,7 +107,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   make: function (S) {
     var W = S.W, H = S.H, portrait = H > W, g = S.g;
     var unit = Math.max(0.6, Math.min(1.3, Math.min(W, H) / 720));
-    function cOf(v) { return 0.95 - v * 0.36; }   // 留め具の間隔（1=ぴんと張る）
+    function cOf(v) { return 0.95 - v * 0.3; }   // 留め具の間隔（1=ぴんと張る）
     var cNow = cOf(S.k.gather), CMAX = 0.95;
     var restW = W * (portrait ? 1.1 : 1.06) / CMAX, bh = H * (portrait ? 0.72 : 0.8);
     var S0 = Math.sqrt(restW * bh / 1500);
@@ -157,7 +157,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     }
     function step(h) {
       t += h;
-      var wind = S.k.wind, grav = 900 * h * h, wz = (0.25 + wind * 1.5) * 1500 * h * h;
+      var wind = S.k.wind, grav = 900 * h * h, wz = (0.25 + wind * 1.2) * 1500 * h * h;
       var gust = 0.55 + 0.45 * Math.sin(t * 0.23) * Math.sin(t * 0.17 + 1.7);
       var swell = Math.sin(t * 0.33) * 0.9 + Math.sin(t * 0.19 + 2) * 0.5;   // 全体がふくらんだりしぼんだりする
       var ptrs = S.ptr, tr = 150 * unit, k, q;

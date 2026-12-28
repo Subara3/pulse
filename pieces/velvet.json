@@ -2,7 +2,8 @@
   "title": "VELVET",
   "ja": "風になびく毛並み",
   "group": "force",
-  "desc": "画面いっぱいに短い毛が生えていて、風が吹くたびに毛が帯になって倒れ、明るい筋と暗い筋が横切っていく。ときどき一筋だけ毛並みがなでつけられ、しばらくすると元の向きに戻る。押すとまわりの毛が外へ倒れて水色に光り、なぞると指の跡に沿って毛並みがそろって筋が残る。",
-  "desc_en": "Short hairs cover the whole screen, and gusts of wind lay them down in bands, so lighter and darker stripes sweep across. Now and then a single strip of fur gets smoothed in one direction, then slowly settles back. Press and the hairs around your finger fall outward and glow cyan; drag and the fur lies along your path, leaving a stripe.",
-  "added": "2026-11-05"
+  "desc": "青緑の毛並みが風を受けて帯になって倒れ、明るい筋が画面を横切っていく。光のほうへ寝た毛は青緑に照り、逆へ寝た毛は赤紫を返す。押すとまわりの毛が外へ倒れ、なぞると指の跡に沿って毛がなでつけられて毛先に金色が灯り、跡はしばらく残る。",
+  "desc_en": "Teal fur bends in bands under the wind, and bright streaks sweep across the screen. Hairs lying toward the light shine blue-green; hairs lying away return a magenta sheen. Press and the fur around your finger falls outward; drag to comb it along your path, lighting the tips gold and leaving a mark that lingers.",
+  "added": "2026-11-05",
+  "updated": "2026-12-29"
 }

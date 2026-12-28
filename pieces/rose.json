@@ -2,7 +2,8 @@
   "title": "ROSE",
   "ja": "花びらの形のバラ曲線",
   "group": "curve",
-  "desc": "花びらの形の曲線の上を一定の角度ずつ進んだ点を細い線で順に結び、画面いっぱいに網目の図形を描く。進む角度がごくわずかに揺れ続けるので、網目は外側からゆっくり組み変わり、しばらくすると次の図形に入れ替わる。押すと指のまわりの線が外へ押しのけられて水色に光り、なぞると指の通った跡に沿って線が曲がって、離すと元に戻る。",
-  "desc_en": "Points stepping around a petal-shaped curve by a fixed angle are joined in order with thin lines, filling the screen with a mesh. The step angle sways very slightly, so the mesh slowly rearranges from the outside in, and after a while it fades into the next figure. Pressing pushes the nearby lines aside and lights them cyan; dragging bends the lines along your path, and they settle back when you let go.",
-  "added": "2026-06-04"
+  "desc": "花びらの形の曲線の上を一定の角度ずつ進んだ点をまっすぐな線で結び、深紅と桃色の網目の花を描く。進む角度がわずかに揺れ続けるので網目はゆっくり組み変わり、30秒ほどで次の花に入れ替わる。押すと指のまわりの線が外へ押しのけられて金色に光り、なぞると通った跡に沿って線が曲がって、離すと元に戻る。",
+  "desc_en": "Points stepping around a petal-shaped curve by a fixed angle are joined with straight lines into a crimson and pink mesh flower. The step angle keeps swaying slightly, so the mesh slowly rearranges, and about every thirty seconds the next flower fades in. Press to push nearby lines aside and light them gold; drag to bend lines along your path, and they settle back when you let go.",
+  "added": "2026-06-04",
+  "updated": "2026-12-29"
 }

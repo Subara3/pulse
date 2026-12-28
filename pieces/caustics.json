@@ -1,8 +1,9 @@
 {
   "title": "CAUSTICS",
-  "ja": "水底に揺れる光の網目",
+  "ja": "プールの底に揺れる光の網目",
   "group": "light",
-  "desc": "水面の波で曲げられた光が、底に明るい網目の模様を作ってゆっくり揺れている。押すとその場所の水面がくぼんで光が寄り、そこから輪が広がって、網目に輪の形の光が加わる。",
-  "desc_en": "Light bent by the waves on the surface gathers into a bright net on the floor below, swaying slowly. Touch the water and a ring spreads from that spot, adding a ring of light to the net.",
-  "added": "2026-02-25"
+  "desc": "プールの底のタイルに、水面の波で集まった日の光が網目になって揺れている。水面には落ち葉が浮いて、底に影を落とす。押すとそこから輪が広がって光の輪が底を走り、落ち葉が押し流される。なぞると指の跡に波が立つ。",
+  "desc_en": "Sunlight gathered by the waves sways as a bright net over the tiles on the floor of a pool. Fallen leaves float on the surface and cast shadows below. Press and a ring spreads from that spot, sending a ring of light across the floor and pushing the leaves away; drag and waves rise along your finger.",
+  "added": "2026-02-25",
+  "updated": "2026-12-29"
 }

@@ -2,7 +2,8 @@
   "title": "MOBILE",
   "ja": "風で回るモビール",
   "group": "force",
-  "desc": "天井から吊った細い棒の両端に円い板が下がり、それが何段も重なって、つり合ったままゆっくり回っている。押すとそこから風が吹いて近くの板が揺れて回り出し、なぞると指の動いた向きに板が流されて、上の棒までつられて回る。",
-  "desc_en": "Thin rods hang from the ceiling with round plates at their ends, stacked level below level, slowly turning while they stay balanced. Press and a puff of air spreads from that point, setting nearby plates swaying and spinning; drag and the plates are carried along with your finger, turning the rods above them too.",
-  "added": "2026-10-16"
+  "desc": "天井から吊った針金の両端に赤・黄・青・白・黒の円い板が下がり、何段も重なってゆっくり回る。板が向きを変えるたびに、後ろの壁に落ちた影の形も変わる。押すとそこから風が吹いて近くの板が揺れて回り出し、なぞると指の動いた向きに板が流されて、上の針金までつられて回る。",
+  "desc_en": "Round plates painted red, yellow, blue, white and black hang from the ends of arched wires, level below level, all turning slowly. As each plate turns, its shadow on the wall behind changes shape. Press and a puff of air spreads from that point, setting nearby plates swinging and spinning; drag and the plates are carried along with your finger, turning the wires above them too.",
+  "added": "2026-10-16",
+  "updated": "2026-12-29"
 }

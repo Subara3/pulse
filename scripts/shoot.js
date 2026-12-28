@@ -5,6 +5,7 @@
  *   node scripts/shoot.js waves koi            → shots/waves.jpg, shots/koi.jpg
  *   node scripts/shoot.js --quick waves        → 待ち時間を短くする（2 秒 / 6 秒）
  *   node scripts/shoot.js --at=60 collatz      → 1 枚目を 60 秒後に撮る（育ちきった後を見たいとき。2 枚目はその 10 秒後）
+ *   node scripts/shoot.js --k=look.1,rain.800 waves → 設定を変えて撮る（選択肢は番号、スライダーは千分率）
  *
  * 1 枚の中身: 左上=5 秒後 / 右上=15 秒後 / 左下=なぞっている最中 / 右下=離して 1.5 秒後 / 右端=スマホ縦（390×844）
  * 標準出力に、JS の例外・シェーダーのエラー・fps・「5 秒後と 15 秒後の差」「触る前後の差」を出す。
@@ -24,7 +25,8 @@ catch (e) { console.error('playwright が見つからない。npm i playwright �
 const ROOT = path.resolve(__dirname, '..');
 const PORT = +(process.env.PULSE_PORT || 8931);
 const BASE = `http://127.0.0.1:${PORT}`;
-const URL_OF = (n, extra) => (process.env.PULSE_URL || `${BASE}/{name}.php?shot=1`).replace('{name}', n) + (extra || '');
+const KSET = (process.argv.slice(2).find(a => a.startsWith('--k=')) || '').slice(4);
+const URL_OF = (n, extra) => (process.env.PULSE_URL || `${BASE}/{name}.php?shot=1`).replace('{name}', n) + (extra || '') + (KSET ? '#k=' + KSET : '');
 const args = process.argv.slice(2);
 const quick = args.includes('--quick');
 const soft = args.includes('--soft');        // CI と同じソフト描画で撮る

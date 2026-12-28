@@ -88,52 +88,62 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
 
     function rmax() { var u = Math.random(); return (12 + 175 * Math.pow(u, 1.8) * (0.45 + S.k.size * 1.1)) * unit; }
     function life() { return S.rand(16, 46); }
-    /* (x, y) から、いちばん近い円の縁までの距離（中なら負） */
-    function gapAt(x, y, skip) {
-      var g = 1e9, hit = null;
-      for (var i = 0; i < cs.length; i++) {
-        var c = cs[i];
-        if (c === skip) continue;
-        var d = Math.hypot(x - c.x, y - c.y) - c.r;
-        if (d < g) { g = d; hit = c; }
+    /* 計算用の写し（型付き配列）。RS は育つ先まで含めた半径 */
+    var CAP = NMAX + 16, X = new Float32Array(CAP), Y = new Float32Array(CAP), R = new Float32Array(CAP), RS = new Float32Array(CAP);
+    var L = new Float32Array(CAP), G = new Float32Array(CAP), HD = new Uint8Array(CAP), ord = new Uint16Array(CAP), hitI = -1;
+    function put(i) { var c = cs[i]; X[i] = c.x; Y[i] = c.y; R[i] = c.r; RS[i] = c.r > c.rm ? c.r : c.rm; HD[i] = c.held ? 1 : 0; }
+    function sync() { for (var i = 0; i < cs.length; i++) put(i); }
+    /* (x, y) から、いちばん近い円の縁までの距離（中なら負）。その円の番号は hitI に入る */
+    function gapAt(x, y, now) {
+      var g = 1e9, rad = now ? R : RS, n = cs.length;
+      hitI = -1;
+      for (var i = 0; i < n; i++) {
+        var dx = x - X[i], dy = y - Y[i], d = Math.sqrt(dx * dx + dy * dy) - rad[i];
+        if (d < g) { g = d; hitI = i; }
       }
-      return [g, hit];
+      return g;
     }
     function add(x, y, r, age) {
       var c = { x: x, y: y, r: r, rm: rmax(), age: 0, life: life(), seed: Math.random(), flash: 1, held: false, dying: false, gap: 0 };
       if (age) { c.age = c.life * age; c.flash = 0; }
-      cs.push(c);
+      if (cs.length >= CAP) return cs[Math.max(0, hitI)];
+      cs.push(c); put(cs.length - 1);
       return c;
     }
     /* はじめから詰まった状態にしておく */
     (function fill() {
       for (var k = 0; k < 5200 && cs.length < NMAX - 60; k++) {
-        var x = S.rand(-20, W + 20), y = S.rand(-20, H + 20), g = gapAt(x, y)[0];
+        var x = S.rand(-20, W + 20), y = S.rand(-20, H + 20), g = gapAt(x, y);
         if (g < 3.5 * unit) continue;
         var c = add(x, y, 2, Math.random() * 0.92);
-        c.r = Math.min(c.rm, g);
+        c.r = c.rm = Math.min(c.rm, g); put(cs.length - 1);
       }
     })();
 
     return {
       frame: function (dt) {
         var pace = 0.35 + S.k.pace * 1.7, n = cs.length, i, j, a, b;
-        /* となりとのすき間を測る */
-        for (i = 0; i < n; i++) cs[i].gap = 40;
-        for (i = 0; i < n; i++) {
-          a = cs[i];
-          for (j = i + 1; j < n; j++) {
-            b = cs[j];
-            var dx = a.x - b.x, dy = a.y - b.y, lim = a.r + b.r + 40;
-            if (dx > lim || dx < -lim || dy > lim || dy < -lim) continue;
-            var g = Math.sqrt(dx * dx + dy * dy) - a.r - b.r;
+        /* となりとのすき間を測る。左端の順に並べて、届く相手だけを調べる */
+        sync();
+        for (i = 0; i < n; i++) { L[i] = X[i] - R[i]; G[i] = 40; ord[i] = i; }
+        ord.subarray(0, n).sort(function (p, q) { return L[p] - L[q]; });
+        for (var ii = 0; ii < n; ii++) {
+          i = ord[ii];
+          var xi = X[i], yi = Y[i], ri = R[i], reach = xi + ri + 40;
+          for (var jj = ii + 1; jj < n; jj++) {
+            j = ord[jj];
+            if (L[j] > reach) break;
+            var dy = Y[j] - yi, lim = ri + R[j] + 40;
+            if (dy > lim || dy < -lim) continue;
+            var dx = X[j] - xi, g = Math.sqrt(dx * dx + dy * dy) - ri - R[j];
             if (g < 40) {
               /* 押されている円は縮まない。ぶつかった相手だけが縮む */
-              if (g < a.gap && !(a.held && g < 0)) a.gap = b.held && g < 0 ? g * 2 : g;
-              if (g < b.gap && !(b.held && g < 0)) b.gap = a.held && g < 0 ? g * 2 : g;
+              if (g < G[i] && !(HD[i] && g < 0)) G[i] = HD[j] && g < 0 ? g * 2 : g;
+              if (g < G[j] && !(HD[j] && g < 0)) G[j] = HD[i] && g < 0 ? g * 2 : g;
             }
           }
         }
+        for (i = 0; i < n; i++) cs[i].gap = G[i];
         for (i = n - 1; i >= 0; i--) {
           a = cs[i];
           a.age += dt * pace; a.flash = Math.max(0, a.flash - dt * 1.6);
@@ -141,9 +151,10 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
             a.r = Math.min(a.r + dt * 70 * unit, Math.min(W, H) * 0.3);
             a.age = 0; a.flash = Math.min(0.45, a.flash + dt * 4);
           } else if (a.gap < 0) {
-            a.r += a.gap * 0.5; a.age += dt * 2;
+            a.r += a.gap * 0.5; a.rm = a.r; a.age += dt * 2;
           } else if (a.age > a.life) {
-            a.dying = true;
+            /* 消えるあいだも場所は取っておく。消えきると、空いた広さに大きな円が生まれる */
+            if (!a.dying) { a.dying = true; a.rm = a.r; }
             a.r -= dt * pace * (3 + a.r * 0.5);
           } else if (a.r < a.rm) {
             a.r += Math.min(dt * 16 * pace * unit, a.gap * 0.5);
@@ -151,10 +162,23 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           if (a.r < 1.2) { cs[i] = cs[cs.length - 1]; cs.pop(); }
         }
         /* 空いた場所に、新しい円が生まれる */
-        var tries = cs.length < NMAX ? 14 : 0;
-        for (i = 0; i < tries && cs.length < NMAX; i++) {
-          var x = S.rand(-10, W + 10), y = S.rand(-10, H + 10);
-          if (gapAt(x, y)[0] > 4.5 * unit) add(x, y, 1.6, 0);
+        sync();
+        for (var rep = 0; rep < 2 && cs.length < NMAX; rep++) {
+          var bx = 0, by = 0, bg = 0;
+          for (i = 0; i < 9; i++) {
+            var x = S.rand(-10, W + 10), y = S.rand(-10, H + 10), fg = gapAt(x, y);
+            if (fg > bg) { bg = fg; bx = x; by = y; }
+          }
+          /* となりから離れる向きへ少しずつ寄せて、すき間の真ん中を探す */
+          for (i = 0; i < 6 && bg > 5 * unit; i++) {
+            gapAt(bx, by);
+            var hx = bx - X[hitI], hy = by - Y[hitI], hl = Math.sqrt(hx * hx + hy * hy) || 1, st = Math.min(bg * 0.5 + 2, 26);
+            var ng = gapAt(bx + hx / hl * st, by + hy / hl * st);
+            if (ng <= bg) break;
+            bx += hx / hl * st; by += hy / hl * st; bg = ng;
+          }
+          /* いちばん広く空いている場所に生まれ、その広さまで育つ */
+          if (bg > 5 * unit) { a = add(bx, by, 1.6, 0); a.rm = Math.min(a.rm, bg); a.life *= 0.45 + Math.min(1, a.rm / (40 * unit)) * 0.75; put(cs.length - 1); }
         }
         ping += dt;
         if (ping > 4 && cs.length) { ping = 0; a = cs[cs.length - 1]; if (a.flash > 0.3) S.ping(a.x, a.y, 0.2); }
@@ -172,7 +196,8 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       uniforms: function () { return { uN: Math.min(NMAX, cs.length) }; },
       /* 押したところの円がふくらむ。すき間を押したら、そこに新しい円ができる */
       down: function (p) {
-        var g = gapAt(p.x, p.y), c = g[0] < 0 ? g[1] : add(p.x, p.y, 3, 0);
+        sync();
+        var g = gapAt(p.x, p.y, true), c = g < 0 ? cs[hitI] : add(p.x, p.y, 3, 0);
         c.held = true; c.dying = false; c.life = life() + 14; c.rm = c.r;
         held[p.id] = c;
       },

@@ -2,7 +2,8 @@
   "title": "QUASICRYSTAL",
   "ja": "準結晶の模様",
   "group": "tile",
-  "desc": "向きの違う7組の縞を重ねると、明るい点が七回対称の形に並ぶ。模様は中心から外へゆっくり動き続けるが、同じ並びはくり返さない。触るとそのまわりの点が大きく明るくなり、模様の並びがずれる。なぞった跡も同じように光る。",
-  "desc_en": "Seven sets of stripes at different angles overlap, and bright points line up in sevenfold-symmetric shapes. The pattern keeps moving slowly outward from the center without ever repeating. Touch to send out a ring that shifts the pattern wherever it passes.",
-  "added": "2026-05-13"
+  "desc": "向きの違う7組の縞を重ねた高さが、鋼色の板を段々に重ねた浮き彫りになり、頂が黄緑に光る。模様は七回対称の形を作りながらゆっくり組み変わり、同じ並びには戻らない。押すと指のまわりがふくらんで光り、そこから輪が広がって通ったあとの並びがずれ、なぞった跡も同じように変わる。",
+  "desc_en": "Seven sets of stripes at different angles are stacked into a relief of terraced steel plates whose peaks glow yellow-green. The pattern keeps forming sevenfold shapes and slowly rearranging, never returning to the same layout. Press to swell and light the area under your finger and send out a ring that shifts the pattern where it passes; dragging does the same along your path.",
+  "added": "2026-05-13",
+  "updated": "2026-12-29"
 }

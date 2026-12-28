@@ -2,7 +2,8 @@
   "title": "CHLADNI",
   "ja": "クラドニ図形",
   "group": "flow",
-  "desc": "震える四角い板の上で白い砂が跳ね、揺れない線の上に集まって模様になる。15秒ほどごとに振動が変わり、砂が次の模様へ移っていく。押すと押した点が揺れない振動に切り替わって模様が変わり、なぞると砂が払われて水色に光り、しばらくすると線に戻る。",
-  "desc_en": "White sand bounces on a vibrating square plate and settles along the lines that stay still. Every fifteen seconds or so the vibration changes and the sand flows into the next figure. Brush it with a finger and it scatters, then finds its way back to the lines.",
-  "added": "2026-02-26"
+  "desc": "紫に光ってふるえる金属の板の上で金色の砂が跳ね、揺れない線の上に集まって模様になる。振動は少しずつ変わり、13秒ほどごとに別の形へ移って、砂が舞い上がっては次の線に集まる。押すと指の下が揺れない線になるように模様が変わり、なぞると砂が払われて白く光る。",
+  "desc_en": "Gold sand bounces on a metal plate that glows violet as it vibrates, and settles into figures along the lines that stay still. The vibration drifts and switches about every thirteen seconds, tossing the sand up to gather on the next lines. Press and the figure reshapes so a still line runs under your finger; drag to sweep the sand aside.",
+  "added": "2026-02-26",
+  "updated": "2026-12-29"
 }

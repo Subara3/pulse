@@ -63,7 +63,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   vec3 vv = voro(p * 2.7 + vec2(uT * .012, -uT * .009));
   vec3 c = uPal[1] * smoothstep(.3, 0., vv.y) * .6;
   /* 泡の丸みに沿って、石けん膜の色が流れる */
-  float rr = length(xy - a1.xy) / R;
+  float rr = min(length(xy - a1.xy) / R, 1.4);
   float ph = rr * rr * .16 + .95 * fbm2(xy * .0032 + a1.w * 17. + vec2(uT * .03, -uT * .022)) + a1.w * 5. + uT * .03;
   vec3 ir = irid(ph);
   float rimw = pow(1. - sat(e * 1.5), 3.);
@@ -149,12 +149,12 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           if (!big || a.r > big.r) big = a;
           a.infl += ((a.hold ? 1 : 0) - a.infl) * Math.min(1, dt * (a.hold ? 2.6 : 1.4));
           a.flash = Math.max(0, a.flash - dt * 0.45);
-          var re = a.r * (1 + a.infl * 1.25);
+          var re = a.r * (1 + a.infl * 1.3);
           area += Math.PI * re * re;
         }
         burstT -= dt;
         if (big && burstT < 0 && cnt < n0 * 1.25 && (big.r > mean * 1.95 || cnt < n0 * 0.82)) { burst(big, mean); burstT = 1.4 / pace; }
-        var sc = Math.sqrt(A * 1.04 / Math.max(1, area));
+        var sc = Math.sqrt(A * 0.9 / Math.max(1, area));
         for (i = sites.length - 1; i >= 0; i--) {
           a = sites[i];
           if (a.dying) {
@@ -165,7 +165,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
             }
             continue;
           }
-          var tg = a.r * (1 + a.infl * 1.25) * sc, dw = tg - a.w, lim = dt * 90;
+          var tg = a.r * (1 + a.infl * 1.3) * sc, dw = tg - a.w, lim = dt * 90;
           a.w += Math.max(-lim, Math.min(lim, dw * Math.min(1, dt * 5)));
           /* 水がゆっくり巡る */
           a.x += Math.sin(a.y * 0.006 + S.t * 0.13 + a.seed * 6) * 5 * dt * pace;
@@ -174,7 +174,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           if (a.y < -M) a.y += (-M - a.y) * 0.2; if (a.y > H + M) a.y += (H + M - a.y) * 0.2;
         }
         pingT -= dt;
-        relax(0.24); relax(0.24); relax(0.24);
+        for (i = 0; i < 5; i++) relax(0.3);
         data.fill(0);
         var n = Math.min(NMAX, sites.length);
         for (i = 0; i < n; i++) {

@@ -53,7 +53,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     var SX = new Float32Array(N), SY = new Float32Array(N), FX = new Float32Array(N), FY = new Float32Array(N);
     var TW = 3.2, pat = S.rand(0, 6.28), CX = W / 2, CY = H / 2, R = 1, ci = 0.65, si = 0.76;
     var pa = H > W * 1.1 ? Math.PI / 2 + 0.22 : -0.2, cpa = Math.cos(pa), spa = Math.sin(pa), cpt = 1, spt = 0;
-    var nova = { i: -1, t: 0, next: 5 }, col = [0, 0, 0], held = 0, MAXH = Math.round(N * 0.035);
+    var nova = { i: -1, t: 0, next: 5 }, col = [0, 0, 0], held = 0, MAXH = Math.round(N * 0.05);
     function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) * 1.15; }
     /* 星の色: 内側は古い橙の星、腕は若い青白い星、ところどころに赤い星雲 */
     var COLS = [];
@@ -79,7 +79,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       CI[i] = u < 0.008 && !bulge ? 12 : u < 0.036 && u > 0.03 ? 13 : Math.round(young * 11);
       LUM[i] = (u < 0.036 && u > 0.03 ? 0.8 : 0.22 + Math.random() * 0.4) * (bulge ? 0.32 : A[i] < 0.12 ? 0.6 : 1);
       RAD[i] = (u < 0.036 && u > 0.03 ? 2.1 : 0.95 + Math.random() * 0.6) * unit;
-      if (i < NG) { RAD[i] = S.rand(16, 34) * unit; CI[i] = Math.random() < 0.55 ? 12 : 9; A[i] = A0[i] = S.rand(0.15, 0.85); Z[i] = 0; BL[i] = 1; }
+      if (i < NG) { RAD[i] = S.rand(16, 34) * unit; CI[i] = Math.random() < 0.55 ? 12 : 9; A[i] = A0[i] = S.rand(0.12, 0.7); Z[i] = 0; BL[i] = 1; }
       orbit(i);
     }
     function release(i) {   // 放された星は、いまの場所を通る円い軌道に乗る
@@ -107,7 +107,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         var ex = Math.sqrt(cpa * cpa + ci * ci * spa * spa), ey = Math.sqrt(spa * spa + ci * ci * cpa * cpa);
         R = Math.min(W / 2 / ex, H / 2 / ey) * 1.75;
         var kA = 1 - Math.exp(-dts / 45), kK = 1 - Math.exp(-dts / 24), kH = Math.exp(-dt / 13);
-        var Rc = 78 * unit, Rc2 = Rc * Rc, rate = held < MAXH ? dt * 1.8 : 0, lerp = Math.min(1, dt * 5.5);
+        var Rc = 95 * unit, Rc2 = Rc * Rc, rate = held < MAXH ? dt * 4 : 0, lerp = Math.min(1, dt * 7);
         var hot = S.pal[5], sw = Math.cos(dt * 1.2), sn = Math.sin(dt * 1.2);
 
         for (i = 0; i < N; i++) {
@@ -145,7 +145,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           }
           if (i < NG) {
             /* 星雲: 腕に入ると光る */
-            al = 0.03 * (D - 1.25);
+            al = 0.02 * (D - 1.25);
             if (al > 0.004) g.dot(sx, sy, rad, c, al);
             continue;
           }
@@ -163,20 +163,22 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         if (nova.i >= 0) {
           nova.t += dt;
           var e = Math.sin(Math.min(1, nova.t / 3.2) * Math.PI);
-          g.dot(SX[nova.i], SY[nova.i], (5 + 16 * e) * unit, S.pal[5], 0.5 * e);
-          g.dot(SX[nova.i], SY[nova.i], 2.4 * unit, S.pal[5], e, 0);
+          var nx = SX[nova.i], ny = SY[nova.i], nl = (6 + 22 * e) * unit;
+          g.dot(nx, ny, (4 + 9 * e) * unit, S.pal[2], 0.3 * e);
+          g.dot(nx, ny, 2.6 * unit, S.pal[5], e, 0);
+          g.line(nx - nl, ny, nx + nl, ny, 1.2 * unit, S.pal[5], 0.5 * e, 1); g.line(nx, ny - nl, nx, ny + nl, 1.2 * unit, S.pal[5], 0.5 * e, 1);
           if (nova.t > 3.2) nova.i = -1;
         }
-        for (j = 0; j < np; j++) g.dot(ptrs[j].x, ptrs[j].y, 70 * unit, S.pal[2], 0.035);
+        for (j = 0; j < np; j++) g.dot(ptrs[j].x, ptrs[j].y, 62 * unit, S.pal[3], 0.09);
       },
       uniforms: function () { return { uCtr: [CX, CY], uR: R, uPa: pa, uCi: ci, uPat: pat, uTw: TW }; },
       down: function (p) {
         /* 押した瞬間に、近くの星の半分がつかまる */
-        var Rc = 78 * unit;
+        var Rc = 95 * unit;
         for (var i = 0; i < N && held < MAXH; i++) {
           if (CAP[i]) continue;
           var dx = SX[i] - p.x, dy = SY[i] - p.y;
-          if (dx * dx + dy * dy < Rc * Rc && Math.random() < 0.4) grab(i, p.id);
+          if (dx * dx + dy * dy < Rc * Rc && Math.random() < 0.55) grab(i, p.id);
         }
       },
       up: function (p) { for (var i = 0; i < N; i++) if (CAP[i] === p.id + 1) release(i); },

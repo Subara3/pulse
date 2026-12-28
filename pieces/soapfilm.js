@@ -41,14 +41,14 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   h += (hb - h) * uDT * .09;
   /* 枠の下と横から、薄い膜が湧いて昇っていく */
   float band = smoothstep(.09, 0., 1. - uv.y) + .7 * smoothstep(.05, 0., min(uv.x, 1. - uv.x)) * smoothstep(.15, .5, uv.y);
-  float spot = smoothstep(.6, .76, n3(vec3(p * 8., uT * .3)));
-  h = mix(h, h * .5, sat(band * spot * uDT * 5.));
-  /* 押しているところは膜が厚くなる */
+  float spot = smoothstep(.5, .85, n3(vec3(p * 8., uT * .3)));
+  h = mix(h, h * .55, sat(band * spot * uDT * 3.5));
+  /* 押しているところは膜が厚くなる（縞が 1〜2 本増えるくらいまで） */
   for (int i = 0; i < 5; i++) {
     vec4 q = uPtrs[i];
     if (q.z < .5) continue;
     vec2 d = xy - q.xy;
-    h += exp(-dot(d, d) / 5000.) * uDT * 1.0;
+    h += exp(-dot(d, d) / 5000.) * uDT * 1.1 * sat((hb + .3 - h) / .3);
   }
   return vec4(clamp(h, 0., 2.2), 0., 0., 1.);
 }`

@@ -2,7 +2,8 @@
   "title": "MAZE",
   "ja": "迷路の自動生成",
   "group": "mind",
-  "desc": "1か所から通路がのびて迷路ができていく。できあがると光の点が入口から通路をたどり、行き止まりでは引き返しながら出口まで進む。触ると、そこから通路に沿って光が広がる。まだ迷路のない場所を触ると、そこから新しい通路が育つ。",
-  "desc_en": "Passages branch out from a single point until a maze fills the screen. Then a point of light sets off from the entrance, backing up at dead ends, until it reaches the exit and lights the path. Touch anywhere and light spreads out along the corridors from there.",
-  "added": "2026-01-29"
+  "desc": "生け垣の中に通路が枝分かれしながらのびて、画面いっぱいの迷路になる。できあがると金色の光が入口から通路をたどり、行き止まりで引き返しながら出口まで進んで、着くと生け垣が閉じてまた新しい迷路がのびる。押すとそこから通路に沿って青緑の光が広がり、まだ生け垣の場所をなぞると、そこに通路が掘られる。",
+  "desc_en": "Passages branch out through a hedge until a maze fills the screen. Then a golden light sets off from the entrance, backing up at dead ends, until it reaches the exit; the hedge closes behind it and a new maze starts to grow. Press and teal light spreads along the corridors from your finger; drag across uncut hedge to dig a passage there.",
+  "added": "2026-01-29",
+  "updated": "2026-12-29"
 }

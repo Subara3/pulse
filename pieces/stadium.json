@@ -2,7 +2,8 @@
   "title": "STADIUM",
   "ja": "スタジアムのウェーブ",
   "group": "swarm",
-  "desc": "上から見た楕円の客席で、観客が順に立ち上がっては座り、その波が客席をぐるりと回っていく。押すとそこの観客が水色になって立ち上がり、そこから両側へ波が走り出して、なぞると指の下の観客が次々に立つ。",
-  "desc_en": "In an oval stadium seen from above, spectators stand up and sit down one after another, and the wave travels all the way around the stands. Press and the people there stand up in cyan, sending waves running off in both directions; drag and the spectators under your finger rise one after another.",
-  "added": "2026-12-07"
+  "desc": "夜の競技場を見おろすと、青い客席を白いウェーブの帯が回っていく。観客は順に立ち上がって腕を上げ、照明を受けて白く光っては座る。押すとそこの観客が金色に光って立ち上がり、両側へ波が走り出して、なぞると指の下の観客が次々に立つ。",
+  "desc_en": "Looking down on a stadium at night, white bands of the wave travel around the blue stands. Spectators rise one after another with their arms up, catch the floodlights, and sit down again. Press and the people there stand up glowing gold, sending waves running off in both directions; drag and the spectators under your finger rise one after another.",
+  "added": "2026-12-07",
+  "updated": "2026-12-29"
 }

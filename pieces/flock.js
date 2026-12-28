@@ -92,6 +92,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     }
     /* 群れが巡る幅。狭い画面では横に振らず、縦に振る */
     var AX = Math.max(W * 0.07, W * 0.5 - 330 * unit), AY = Math.max(H * 0.1, Math.min(H * 0.24, H * 0.4 - 200 * unit));
+    var WL = Math.max(W * 0.1, 95 * unit);
     var sw = Math.max(0.6, Math.min(1, W / 1000)), PK = 0.3 / (sw * sw);
     var dark = S.pal[5], far = S.mix(5, 1, 0.5);
 
@@ -117,7 +118,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         head.fill(-1);
         for (i = 0; i < N; i++) { var c = cellOf(X[i], Y[i]); next[i] = head[c]; head[c] = i; }
         /* 群れが向かう先。ゆっくり画面の中を巡る */
-        var tx = W * 0.5 + AX * (0.82 * Math.sin(t * 0.11 + a0) + 0.18 * Math.sin(t * 0.37)), ty = H * 0.41 + AY * Math.sin(t * 0.17 + a0 * 2);
+        var tx = W * 0.5 + AX * (0.82 * Math.sin(t * 0.11 + a0) + 0.18 * Math.sin(t * 0.37)), ty = H * (W < H ? 0.47 : 0.41) + AY * Math.sin(t * 0.17 + a0 * 2);
         var ptrs = S.ptr, np = ptrs.length, FR = 230 * unit;
         for (i = 0; i < N; i++) {
           var x = X[i], y = Y[i], vx = VX[i], vy = VY[i];
@@ -148,7 +149,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           ax += Math.cos(na) * 62; ay += Math.sin(na) * 62;
           /* 水面と画面の端には近づかない */
           if (y > H * 0.68) ay -= (y - H * 0.68) * 5; else if (y < H * 0.15) ay += (H * 0.15 - y) * 5;
-          if (x < W * 0.1) ax += (W * 0.1 - x) * 7; else if (x > W * 0.9) ax -= (x - W * 0.9) * 7;
+          if (x < WL) ax += (WL - x) * 7; else if (x > W - WL) ax -= (x - W + WL) * 7;
           for (var q = 0; q < np; q++) {
             var fx = x - ptrs[q].x, fy = y - ptrs[q].y, f2 = fx * fx + fy * fy;
             if (f2 < FR * FR) { var fd = Math.sqrt(f2) || 1, ff = (1 - fd / FR) * 1700; ax += fx / fd * ff; ay += fy / fd * ff; }

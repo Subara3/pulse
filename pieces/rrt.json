@@ -2,7 +2,8 @@
   "title": "RRT",
   "ja": "経路探索アルゴリズム",
   "group": "mind",
-  "desc": "1つの点から白い直線の枝が四方へ伸び、丸い岩をよけながら画面を埋めていく。枝が水色の点に届くと、根元からそこまでの道が光り、次の木がその点から伸びはじめる。押すと枝がそこへ向かって一斉に伸び、なぞると指を追いかける。",
-  "desc_en": "Straight white branches spread out from a single point, steering around round rocks until they fill the screen. When a branch reaches the cyan dot, the route back to the root lights up, and the next tree starts growing from that dot. Press and the branches race toward that spot; drag and they chase your finger.",
-  "added": "2026-10-18"
+  "desc": "1つの点から青白い枝が岩をよけて広がり、金色の点に届くと根元からの道が金色に灯る。枝は根に近いほど太く明るく、しばらくすると届いた点から次の木が伸びはじめる。押すと枝がそこへ一斉に伸びて道がつながり、なぞると金色の道が指を追いかける。",
+  "desc_en": "Blue-white branches spread from a single point, steering around rocks, and when one reaches the gold dot the route back to the root lights up in gold. Branches are thicker and brighter near the root, and after a while the next tree starts from the dot that was reached. Press and branches race to that spot until a route connects; drag and the gold route follows your finger.",
+  "added": "2026-10-18",
+  "updated": "2026-12-29"
 }

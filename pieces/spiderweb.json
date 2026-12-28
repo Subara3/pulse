@@ -2,7 +2,8 @@
   "title": "SPIDERWEB",
   "ja": "クモの巣のでき方",
   "group": "force",
-  "desc": "画面いっぱいに張られた放射状の糸の上を、小さなクモが外側から内側へ回りながら、渦巻きの糸を1本ずつ張っていく。巣は風を受けてゆっくりたわみ、糸についた露が揺れる。押すとまわりの糸が指のほうへ寄せ集められて水色に光り、なぞると寄せた糸が指についてきて、離すと震えながら元に戻る。",
-  "desc_en": "Radial threads stretch across the whole screen, and a small spider circles from the outside in, laying the spiral thread one strand at a time. The web sways slowly in the wind and dew drops tremble on the threads. Press to gather the nearby threads toward your finger, glowing cyan; drag and they follow, then spring back trembling when you let go.",
-  "added": "2026-10-26"
+  "desc": "朝の林を背に、露をつけたクモの巣が逆光で光っている。クモが外から内へ回りながら横糸を張り足し、巣は風でたわんで、朝日の向きに合った糸と露が金色に照る。押すとまわりの糸が指へたぐり寄せられて露がこぼれ落ち、なぞると糸が指についてきて、離すと震えながら戻る。",
+  "desc_en": "A dew-covered spider web glows against the morning woods. The spider circles inward laying the spiral thread, the web bows in the wind, and threads and drops that catch the sunrise turn gold. Press to gather the nearby threads toward your finger and shake the dew loose; drag and the threads follow, then spring back trembling when you let go.",
+  "added": "2026-10-26",
+  "updated": "2026-12-29"
 }

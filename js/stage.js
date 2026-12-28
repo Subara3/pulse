@@ -144,7 +144,7 @@
   var FS_DOWN = [
     '#version 300 es', 'precision highp float;',
     'uniform sampler2D uTex;uniform vec2 uFB;uniform vec2 uSrcPx;uniform float uThr;out vec4 O;',
-    'vec3 S(vec2 o,vec2 uv){return texture(uTex,uv+o*uSrcPx).rgb;}',
+    'vec3 S(vec2 o,vec2 uv){return min(max(texture(uTex,uv+o*uSrcPx).rgb,0.),64.);}',   // 作品が NaN や桁外れの値を 1 画素でも出すと、縮めるたびに広がって黒い四角になる。ここで丸める
     'void main(){vec2 uv=gl_FragCoord.xy/uFB;',
     ' vec3 a=S(vec2(-2,-2),uv),b=S(vec2(0,-2),uv),c=S(vec2(2,-2),uv),d=S(vec2(-2,0),uv),e=S(vec2(0,0),uv),f=S(vec2(2,0),uv),',
     '  g=S(vec2(-2,2),uv),h=S(vec2(0,2),uv),i=S(vec2(2,2),uv),j=S(vec2(-1,-1),uv),k=S(vec2(1,-1),uv),l=S(vec2(-1,1),uv),m=S(vec2(1,1),uv);',
@@ -206,6 +206,7 @@
 
     this.vaoFull = gl.createVertexArray();
     this.batch = new Batch(this);
+    this.top = new Batch(this);       // 残像のかからない、いちばん上の層（S.top）
     this.ink = null; this.inkTex = null;
 
     canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); self.stop(); });
@@ -484,7 +485,8 @@
     var S = this.S = {
       W: this.W, H: this.H, t: 0, f: 0, dpr: this.dpr,
       pal: pal, hex: hex, k: K, look: look,
-      c: def.ink ? this.inkCtx : null, g: this.batch,
+      c: def.ink ? this.inkCtx : null, g: this.batch, top: this.top,
+      float: this.hdr, flin: this.flin,   // 小数の面に描けるか / 小数のテクスチャをなめらかに読めるか
       ptr: this.ptrs, p: this.primary, hov: this.hov,
       /** 作品の色 i を、2D キャンバス用の文字列にする */
       col: function (i, a) { var c = rgb[i] || rgb[0]; return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a == null ? 1 : a) + ')'; },
@@ -504,7 +506,7 @@
       rand: function (a, b) { return a + Math.random() * (b - a); }
     };
     this.t = 0; this.f = 0;
-    this.batch.reset();
+    this.batch.reset(); this.top.reset();
     try { this.inst = def.make ? (def.make(S) || {}) : {}; }
     catch (e) { this.err(name + '.make: ' + (e && e.stack || e)); this.inst = {}; }
     if (!keepFade) { this.fade = 0; this.fadeTo = 1; }
@@ -607,7 +609,7 @@
 
     /* 2D キャンバスを消してから、作品の番 */
     if (def.ink && !def.keep) this.inkCtx.clearRect(0, 0, this.W, this.H);
-    this.batch.reset();
+    this.batch.reset(); this.top.reset();
     this.call('frame', dt);
     this.custom = this.call('uniforms') || null;
 
@@ -634,6 +636,14 @@
     gl.uniform1f(this.progs.bg.u.uBgMode.loc, def.bg === 'flat' || def.bg === 'none' ? 0 : 1);
     if (def.bg === 'none') { gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); } else this.full();
 
+    /* 2D キャンバスの絵をテクスチャへ（どの層からも uInk で今のフレームの絵が読める） */
+    if (def.ink) {
+      gl.bindTexture(gl.TEXTURE_2D, this.inkTex.tex);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.ink);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    }
+
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     var order = (def.order || 'frag ink glow').split(' ');
@@ -641,11 +651,7 @@
       var L = order[o];
       if (L === 'frag' && pp.frag) {
         this.use(pp.frag, sc); this.common(pp.frag); this.full();
-      } else if (L === 'ink' && def.ink) {
-        gl.bindTexture(gl.TEXTURE_2D, this.inkTex.tex);
-        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.ink);
-        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      } else if (L === 'ink' && def.ink && def.ink !== 'data') {
         this.use(this.progs.ink, sc);
         this.bindTex(this.progs.ink, 'uTex', this.inkTex.tex);
         gl.uniform1f(this.progs.ink.u.uEmit.loc, look.emit);
@@ -670,6 +676,7 @@
         } else this.batch.draw(sc);
       }
     }
+    this.top.draw(sc);
     gl.disable(gl.BLEND);
 
     /* にじみ */

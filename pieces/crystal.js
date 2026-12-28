@@ -1,8 +1,8 @@
 /* CRYSTAL — 雪の結晶。六角格子の上で水蒸気が凍っていく計算を GPU で進め、
    シェーダーが光を受けた氷として描く。奥の雪と、触ったときのきらめきは光の層 */
 PULSE.piece('crystal', {
-  pal: ['#030712', '#0b1c3d', '#3f7fd9', '#bfe9ff', '#c8a8ff', '#ffe1a6', '#ffffff'],
-  look: { bloom: 0.9, thr: 0.74, grain: 0.03, vig: 0.4 },
+  pal: ['#020611', '#0a1d3f', '#2f78d6', '#a8e6ff', '#c9a2ff', '#ffdca0', '#ffffff'],
+  look: { bloom: 0.85, thr: 0.78, grain: 0.03, vig: 0.4 },
   music: { mood: 'glass', touch: 'bell' },
   ctl: [
     { k: 'speed', label: 'SPEED', v: 0.6 },
@@ -10,45 +10,55 @@ PULSE.piece('crystal', {
     { k: 'melt', label: 'MELT', act: true }
   ],
   sims: [{
-    /* 六角格子（列ごとに半マスずれる）。r=水蒸気の量（1 以上は氷） g=氷かそのとなり b=凍った時刻 a=氷 */
-    name: 'ice', scale: 0.5, max: 640, steps: 8, fmt: 'rgba32f', filter: 'nearest',
+    /* 六角格子（列ごとに半マスずれる）。r=水蒸気の量（1 以上は氷） b=凍った時刻 a=氷 */
+    name: 'ice', scale: 0.5, max: 640, steps: 4, fmt: 'rgba32f', filter: 'nearest',
     frag: `
 uniform float uInit;
 uniform float uRun;      // 1 のとき進める
-uniform vec3 uPrm;       // まわりの水蒸気, 凍る速さ, 育つ半径（px）
+uniform vec2 uPrm;       // まわりの水蒸気, 凍る速さ
 uniform float uClock;    // 育ちはじめてからの時刻 0..1
 uniform vec4 uSeed[4];   // 置く結晶: x, y（CSS px）, 腕の長さ（マス）, 0
 uniform vec4 uVap;       // 足す水蒸気: x, y, 半径（px）, 量
 vec2 cellPos(ivec2 c, float cw, float x0) { return vec2(x0 + (float(c.x) + .5) * .8660254 * cw, (float(c.y) + .5 + .5 * float(c.x & 1)) * cw); }
+/* 斜めの座標（六方向がまっすぐ並ぶ）で、となりのマスの量を読む */
+float at(ivec2 a) {
+  ivec2 c = ivec2(a.x, a.y + ((a.x - (a.x & 1)) >> 1)), sz = ivec2(uFB);
+  if (c.x < 1 || c.y < 1 || c.x >= sz.x - 1 || c.y >= sz.y - 1) return uPrm.x;
+  return texelFetch(uSelf, c, 0).r;
+}
 vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   ivec2 c = ivec2(gl_FragCoord.xy), sz = ivec2(uFB);
   float cw = uRes.y / uFB.y, x0 = (uRes.x - uFB.x * .8660254 * cw) * .5;
-  vec2 wp = cellPos(c, cw, x0), ctr = cellPos(sz / 2, cw, x0);
-  if (uInit > .5) return length(wp - ctr) / cw < 2.6 ? vec4(1., 1., 0., 1.) : vec4(uPrm.x, 0., 0., 0.);
+  vec2 wp = cellPos(c, cw, x0);
+  if (uInit > .5) return length(wp - cellPos(sz / 2, cw, x0)) / cw < 2.6 ? vec4(1., 0., 0., 1.) : vec4(uPrm.x, 0., 0., 0.);
   vec4 s = texelFetch(uSelf, c, 0);
-  int par = c.x & 1;
-  ivec2 nb[6] = ivec2[6](ivec2(0, -1), ivec2(0, 1), ivec2(-1, par - 1), ivec2(-1, par), ivec2(1, par - 1), ivec2(1, par));
-  float su = 0.;
-  bool rec = s.r >= 1.;
-  for (int i = 0; i < 6; i++) {
-    ivec2 q = c + nb[i];
-    vec4 n = (q.x < 0 || q.y < 0 || q.x >= sz.x || q.y >= sz.y) ? vec4(uPrm.x, 0., 0., 0.) : texelFetch(uSelf, q, 0);
-    if (n.r >= 1.) rec = true;
-    su += n.g > .5 ? 0. : n.r;
-  }
-  /* 育つ半径の外では、新しく凍らない（画面いっぱいで止まる） */
-  if (s.r < 1. && length(wp - ctr) > uPrm.z) rec = false;
   float r = s.r, b = s.b;
-  if (uRun > .5) {
+  bool edge = c.x < 3 || c.y < 3 || c.x >= sz.x - 3 || c.y >= sz.y - 3;
+  if (uRun > .5 && !edge) {
+    ivec2 a = ivec2(c.x, c.y - ((c.x - (c.x & 1)) >> 1));
+    ivec2 D[6] = ivec2[6](ivec2(1, 0), ivec2(1, -1), ivec2(0, -1), ivec2(-1, 0), ivec2(-1, 1), ivec2(0, 1));
+    float n1[6], n2r[6], n3[6];
+    bool rec = s.r >= 1.;
+    for (int i = 0; i < 6; i++) {
+      n1[i] = at(a + D[i]); n2r[i] = at(a + 2 * D[i]); n3[i] = at(a + D[i] + D[(i + 1) % 6]);
+      if (n1[i] >= 1.) rec = true;
+    }
+    /* 氷とそのとなりは水蒸気をためこみ、それ以外は広がる */
+    float su = 0.;
+    for (int i = 0; i < 6; i++) {
+      int j = (i + 1) % 6, k = (i + 5) % 6;
+      bool ri = s.r >= 1. || n1[i] >= 1. || n1[j] >= 1. || n1[k] >= 1. || n2r[i] >= 1. || n3[i] >= 1. || n3[k] >= 1.;
+      su += ri ? 0. : n1[i];
+    }
     float u = rec ? 0. : s.r;
     r = u + (su - 6. * u) / 12. + (rec ? s.r + uPrm.y : 0.);
-    if (c.x == 0 || c.y == 0 || c.x == sz.x - 1 || c.y == sz.y - 1) r = uPrm.x;
     if (r >= 1. && s.r < 1.) b = uClock;
   }
+  if (edge) r = uPrm.x;
   /* 押したところに、六方向へ腕を出した小さな結晶を置く */
   for (int i = 0; i < 4; i++) {
     vec4 sd = uSeed[i];
-    if (sd.z <= 0.) continue;
+    if (sd.z <= 0. || edge) continue;
     vec2 d = (wp - sd.xy) / cw;
     float rr = length(d);
     if (rr >= sd.z) continue;
@@ -56,16 +66,18 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     if (off < 1.25 - rr * .05 || rr < 1.8 || (abs(fract(rr / 4.) - .5) < .14 && off < rr * .42 && rr > 3.)) { if (r < 1.) b = uClock; r = max(r, 1.); }
   }
   /* なぞったところは水蒸気が増えて、そちら側の枝がよく伸びる */
-  if (uVap.w > 0. && !rec && r < .96) {
+  if (uVap.w > 0. && r < .96 && !edge) {
     float dv = length(wp - uVap.xy) / uVap.z;
     if (dv < 1.) r = min(r + uVap.w * (1. - dv * dv), .96);
   }
-  return vec4(r, rec ? 1. : 0., b, r >= 1. ? 1. : 0.);
+  return vec4(r, 0., b, r >= 1. ? 1. : 0.);
 }`
   }],
   frag: `
 uniform float uMelt;   // 0 = 育っている … 1 = 溶けきった
 uniform float uBeta;
+uniform float uClock;
+uniform float uRing;   // 育ちの縞の本数
 vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   ivec2 sz = textureSize(u_ice, 0);
   float cw = uRes.y / float(sz.y), cs = .8660254 * cw, x0 = (uRes.x - float(sz.x) * cs) * .5;
@@ -92,54 +104,77 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   vec2 grad = (gi - f / ws * gs) / ws;
   float a0 = age / max(f, 1e-4);
   f /= ws; vap /= ws;
-  float body = smoothstep(.22, .55, f);
+  float body = smoothstep(.22, .55, f), deep = smoothstep(.55, 1., f);
+  /* 凍った時期ごとの段。面の上に、育ちの跡が筋になって残る */
+  float ph = TAU * a0 * uRing;
+  vec2 rg = vec2(dFdx(a0), dFdy(a0)) * TAU * uRing * cos(ph) * deep * .7;
+  rg = rg / max(1., length(rg) / .9);
   /* 光はゆっくり回る。面の傾きで明るさが変わり、縁がきらめく */
   float la = uT * .13 + 1.;
-  vec3 L = normalize(vec3(cos(la), sin(la), .75));
-  vec3 n = normalize(vec3(-grad * 1.25, 1.));
-  float dif = dot(n, L);
-  float spec = pow(max(dot(n, normalize(L + vec3(0., 0., 1.))), 0.), 26.);
-  /* 氷の色: 凍った時期ごとに、淡い水色と藤色の層になる。芯は青く深い */
-  float band = .5 + .5 * sin(TAU * (a0 * 4.5 + .15 * sn2(xy * .01)));
-  vec3 col = mix(uPal[3], uPal[4], band * .75);
-  col = mix(col, uPal[2], smoothstep(.75, 1., f) * .5);
+  vec3 L = normalize(vec3(cos(la), sin(la), .8));
+  vec3 n = normalize(vec3(-grad * 1.3 - rg, 1.));
+  float dif = max(dot(n, L), 0.);
+  float spec = pow(max(dot(n, normalize(L + vec3(0., 0., 1.))), 0.), 30.);
+  /* 氷の色: 白っぽい水色と深い青の帯。傾いた面にだけ藤色がのる */
+  float band = .5 + .5 * sin(ph * .25 + 1.);
+  vec3 col = mix(uPal[3], uPal[2] * .8, band * .8);
+  col = mix(col, uPal[4], sat((1. - n.z) * 2.2) * .55);
+  vec3 c = col * (.1 + .5 * dif + .08 * sin(ph) * deep);
   float edge = smoothstep(.15, .7, length(grad));
-  vec3 c = col * (.42 + .5 * max(dif, 0.) + .25 * f);
-  c += uPal[5] * spec * 1.5 * edge + uPal[6] * edge * max(dot(normalize(grad + 1e-4), -L.xy), 0.) * .7;
+  c += uPal[5] * spec * 1.7 + uPal[6] * edge * max(dot(normalize(grad + 1e-4), -L.xy), 0.) * .75;
+  /* 育っている先は白く光る */
+  float young = smoothstep(.05, 0., uClock - a0) * (1. - uMelt);
+  c += uPal[3] * young * .55;
   /* 面の上を走る細かなきらめき */
-  float tw = step(.985, h21(floor(xy / 2.2))) * (.5 + .5 * sin(uT * 2.3 + h21(floor(xy / 2.2) + 9.) * 40.));
-  c += uPal[6] * tw * 1.6 * smoothstep(.5, 1., f);
+  vec2 gq = floor(xy / 2.4);
+  float tw = step(.988, h21(gq)) * (.5 + .5 * sin(uT * 2.3 + h21(gq + 9.) * 40.));
+  c += uPal[6] * tw * 1.7 * deep;
   c *= body;
   /* 水蒸気のもや。結晶のそばは吸われて暗い */
-  float mist = smoothstep(uBeta * .55, uBeta * 1.05, vap) * (1. - body);
-  vec3 bgc = uPal[1] * mist * (.35 + .5 * fbm2(p * 1.5 + uT * .02)) + uPal[2] * .05 * smoothstep(uBeta, .96, vap);
-  /* 結晶のまわりの淡い光 */
-  bgc += uPal[2] * smoothstep(.0, .25, f) * (1. - body) * .22;
-  float tg = exp(-dot(xy - uPtr.xy, xy - uPtr.xy) / 9000.) * uPtr.w;
-  bgc += uPal[3] * tg * .035;
-  return vec4(c * .93 + bgc, body * .93);
+  float mist = smoothstep(uBeta * .5, uBeta * 1.02, vap) * (1. - body);
+  vec3 bgc = uPal[1] * mist * (.3 + .55 * fbm2(p * 1.5 + uT * .02)) * (.75 + .5 * uv.y);
+  /* 結晶のまわりの淡い光と、指のまわりの明かり */
+  bgc += uPal[2] * smoothstep(.0, .25, f) * (1. - body) * .25;
+  vec2 dp = xy - uPtr.xy;
+  bgc += uPal[3] * exp(-dot(dp, dp) / 9000.) * uPtr.w * .03;
+  return vec4(c * .94 + bgc, body * .86);
 }`,
   make: function (S) {
-    var W = S.W, H = S.H, g = S.g, def = PULSE.defs.crystal;
+    var W = S.W, H = S.H, g = S.g, def = PULSE.defs.crystal, sd = def.sims[0];
     var unit = Math.max(0.7, Math.min(1.5, Math.min(W, H) / 720));
-    /* 形の種類: まわりの水蒸気と凍る速さで、枝の細さが決まる。st は 1 フレームに進める回数 */
-    var FERN = [{ b: 0.4, g: 0.001, st: 10 }, { b: 0.35, g: 0.0015, st: 12 }], PLATE = [{ b: 0.5, g: 0.02, st: 4 }, { b: 0.62, g: 0.012, st: 5 }];
-    var CYCLE = [FERN[0], PLATE[0], FERN[1], PLATE[1]], cyc = 0, prm = CYCLE[0];
-    var phase = 0, pt = 0, tg = 0, melt = 0, run = 1, first = true;
+    /* 格子の大きさ（エンジンと同じ決め方） */
+    var sw = Math.max(4, Math.round(W * 0.5)), sh = Math.max(4, Math.round(H * 0.5)), mx = Math.max(sw, sh);
+    if (mx > 640) { sw = Math.round(sw * 640 / mx); sh = Math.round(sh * 640 / mx); }
+    var cw = H / sh, LW = sw * 0.8660254 * cw, LX = (W - LW) / 2;
+    /* 形の種類: まわりの水蒸気 b と凍る速さ g で枝の細さが決まる。k, c は 1 マス伸びるのにかかる回数 */
+    var FERN = [{ b: 0.4, g: 0.001, k: 21, c: -81 }, { b: 0.35, g: 0.0015, k: 29, c: -134 }];
+    var PLATE = [{ b: 0.45, g: 0.004, k: 14, c: -49 }, { b: 0.55, g: 0.003, k: 8, c: -24 }];
+    var CYCLE = [FERN[0], PLATE[0], FERN[1], PLATE[1]], cyc = 3, prm;
+    var Rlim = Math.min(LW / 0.8660254, H) * 0.47, Rc = Rlim / cw;
+    var phase, pt, done, need, acc, melt, run = 1, mates;
     var seeds = new Float32Array(16), out = new Float32Array(16), ns = 0, vap = [0, 0, 0, 0];
-    var Rlim = Math.min(W * 0.866, H) * 0.46, TG = 34;
-    function pick() {
+    function seed(x, y, r) { if (ns < 4) { seeds.set([x, y, r, 0], ns * 4); ns++; } }
+    function steps(cells) { return Math.max(40, prm.k * cells + prm.c); }
+    function restart() {
       var f = S.k.form;
       prm = f === 1 ? FERN[(Math.random() * 2) | 0] : f === 2 ? PLATE[(Math.random() * 2) | 0] : CYCLE[cyc++ % 4];
+      S.resetSim('ice'); phase = 0; pt = 0; done = 0; acc = 0; melt = 0; need = steps(Rc);
+      /* 空いている側に、あとから小さな結晶が 2 つ育つ */
+      mates = [];
+      var wide = LW * 0.5 - Rlim * 0.866 > H * 0.5 - Rlim, half = wide ? LW * 0.5 : H * 0.5, gap = half - Rlim * (wide ? 0.866 : 1);
+      if (gap > 70 * unit) for (var i = 0; i < 2; i++) {
+        var rc = Math.min(gap * 0.5 - 6, Rlim * 0.5) * (i === (cyc & 1) ? 1 : 0.72), dc = (half - rc - 8 - Math.random() * (gap - 2 * rc - 12) * 0.5) * (i ? 1 : -1);
+        var side = ((wide ? H : LW) * 0.5 - rc - 14) * S.rand(-1, 1);
+        mates.push({ x: W / 2 + (wide ? dc : side), y: H / 2 + (wide ? side : dc), at: need - steps(rc / cw) });
+      }
     }
-    function restart() { pick(); S.resetSim('ice'); phase = 0; pt = 0; tg = 0; melt = 0; }
-    pick();
+    restart();
 
     /* 奥に降る、ぼやけた雪 */
-    var NS = 46, sx = new Float32Array(NS), sy = new Float32Array(NS), sr = new Float32Array(NS), sp = new Float32Array(NS);
-    for (var i = 0; i < NS; i++) { sx[i] = Math.random() * W; sy[i] = Math.random() * H; sr[i] = S.rand(5, 26) * unit; sp[i] = S.rand(0, 6.28); }
+    var NS = 54, sx = new Float32Array(NS), sy = new Float32Array(NS), sr = new Float32Array(NS), sp = new Float32Array(NS);
+    for (var i = 0; i < NS; i++) { sx[i] = Math.random() * W; sy[i] = Math.random() * H; sr[i] = S.rand(4, 24) * unit; sp[i] = S.rand(0, 6.28); }
     /* きらめきの粒 */
-    var PN = 260, px = new Float32Array(PN), py = new Float32Array(PN), pvx = new Float32Array(PN), pvy = new Float32Array(PN), pl = new Float32Array(PN), pm = new Float32Array(PN), np = 0;
+    var PN = 300, px = new Float32Array(PN), py = new Float32Array(PN), pvx = new Float32Array(PN), pvy = new Float32Array(PN), pl = new Float32Array(PN), pm = new Float32Array(PN), np = 0;
     function spark(x, y, v, life) {
       var q = np < PN ? np++ : (Math.random() * PN) | 0, a = Math.random() * 6.2832, sv = v * (0.2 + Math.random() * 0.8);
       px[q] = x; py[q] = y; pvx[q] = Math.cos(a) * sv; pvy[q] = Math.sin(a) * sv; pl[q] = pm[q] = life * (0.6 + Math.random() * 0.6);
@@ -148,37 +183,40 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
 
     return {
       frame: function (dt) {
-        var i;
+        var i, n = 0, f60 = Math.min(2, dt * 60);
         pt += dt;
         if (phase === 0) {
           /* 育つ。出だしだけ急いで、すぐに形が見えるようにする */
-          tg += dt * (0.4 + S.k.speed);
-          run = 1;
-          def.sims[0].steps = Math.round(prm.st * (pt < 1.6 ? 5 : 0.45 + S.k.speed * 0.9));
-          if (tg > TG) { phase = 1; pt = 0; }
+          acc += done < need * 0.4 ? 16 : need * 0.6 / (1500 / (0.4 + S.k.speed)) * f60;
+          n = Math.min(16, acc | 0); acc -= n;
+          for (i = 0; i < mates.length; i++) if (done >= mates[i].at) { seed(mates[i].x, mates[i].y, 3); mates.splice(i--, 1); }
+          if (done === 0) seed(W / 2, H / 2, 7);
+          done += n;
+          if (done >= need) { phase = 1; pt = 0; }
         } else if (phase === 1) {
-          run = 0; def.sims[0].steps = 1;
-          if (pt > 4) { phase = 2; pt = 0; }
+          /* 育ちきったら少し置く。触っているあいだは、まだ少し育つ */
+          if (S.ptr.length) n = 2;
+          if (pt > 8) { phase = 2; pt = 0; }
         } else {
           /* 新しく凍ったところから順に溶けて、次の結晶が育ちはじめる */
-          melt = Math.min(1, pt / 5.5);
-          if (Math.random() < dt * 26) { var a = Math.random() * 6.2832, r = Math.sqrt(Math.random()) * Rlim * (1.05 - melt); spark(W / 2 + Math.cos(a) * r, H / 2 + Math.sin(a) * r, 26, 2.2); }
-          if (pt > 5.7) { restart(); S.ping(W / 2, H / 2, 0.35); }
+          melt = Math.min(1, pt / 6);
+          if (Math.random() < dt * 30) { var a = Math.random() * 6.2832, r = Rlim * (1.03 - melt) * (0.8 + Math.random() * 0.2); spark(W / 2 + Math.cos(a) * r, H / 2 + Math.sin(a) * r, 26, 2.2); }
+          if (pt > 6.2) { restart(); S.ping(W / 2, H / 2, 0.35); }
         }
-        first = false;
+        run = n > 0 ? 1 : 0; sd.steps = Math.max(1, n);
 
-        var c3 = S.pal[3], c4 = S.pal[4], wh = S.pal[6];
+        var c3 = S.pal[3], c4 = S.pal[4], c5 = S.pal[5], wh = S.pal[6];
         for (i = 0; i < NS; i++) {
           sp[i] += dt * 0.5;
-          sy[i] += (9 + sr[i] * 0.9) * dt; sx[i] += Math.sin(sp[i]) * 7 * dt - 4 * dt;
+          sy[i] += (8 + sr[i] * 0.9) * dt; sx[i] += Math.sin(sp[i]) * 7 * dt - 4 * dt;
           if (sy[i] > H + 40) { sy[i] = -40; sx[i] = Math.random() * W; }
           if (sx[i] < -40) sx[i] = W + 40;
-          g.dot(sx[i], sy[i], sr[i], i & 1 ? c3 : c4, 0.035 + 0.02 * Math.sin(sp[i] * 1.7));
+          g.dot(sx[i], sy[i], sr[i], i % 5 === 0 ? c5 : i & 1 ? c3 : c4, 0.04 + 0.02 * Math.sin(sp[i] * 1.7));
         }
+        var dr = Math.pow(0.12, dt);
         for (i = 0; i < np; i++) {
           pl[i] -= dt;
           if (pl[i] <= 0) { np--; px[i] = px[np]; py[i] = py[np]; pvx[i] = pvx[np]; pvy[i] = pvy[np]; pl[i] = pl[np]; pm[i] = pm[np]; i--; continue; }
-          var dr = Math.pow(0.12, dt);
           pvx[i] *= dr; pvy[i] = pvy[i] * dr - 5 * dt;
           px[i] += pvx[i] * dt; py[i] += pvy[i] * dt;
           var fa = pl[i] / pm[i], tw = 0.6 + 0.4 * Math.sin(pl[i] * 9 + i);
@@ -188,34 +226,32 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         vap[3] = 0;
         if (S.ptr.length) {
           var p = S.ptr[0];
-          vap[0] = p.x; vap[1] = p.y; vap[2] = 95 * unit; vap[3] = 0.02 / Math.max(1, def.sims[0].steps) * (run ? 1 : 0.4);
+          vap[0] = p.x; vap[1] = p.y; vap[2] = 100 * unit; vap[3] = run ? 0.012 / sd.steps : 0;
           for (i = 0; i < S.ptr.length; i++) g.dot(S.ptr[i].x, S.ptr[i].y, 60 * unit, c3, 0.07);
         }
       },
-      /* 渡したら空にする */
+      /* 置く結晶は、渡したら空にする */
       uniforms: function () {
         out.set(seeds); seeds.fill(0); ns = 0;
-        return { uRun: run, uPrm: [prm.b, prm.g, Rlim], uClock: Math.min(1, tg / TG), uSeed: out, uVap: vap, uMelt: melt, uBeta: prm.b };
+        var clk = phase === 2 ? Math.max(0, 0.9 - melt * 1.1) : Math.min(1, done / need);
+        return { uRun: run, uPrm: [prm.b, prm.g], uClock: clk, uSeed: out, uVap: vap, uMelt: melt, uBeta: prm.b, uRing: Rc / 7 };
       },
       down: function (p) {
-        if (ns < 4) { seeds.set([p.x, p.y, S.rand(9, 13), 0], ns * 4); ns++; }
+        seed(Math.max(LX + 8, Math.min(W - LX - 8, p.x)), p.y, S.rand(12, 17));
         last[p.id] = { x: p.x, y: p.y };
-        for (var i = 0; i < 16; i++) spark(p.x, p.y, 150 * unit, 1.3);
+        for (var i = 0; i < 18; i++) spark(p.x, p.y, 160 * unit, 1.3);
       },
       drag: function (p) {
         var l = last[p.id];
         if (!l) return;
         var d = Math.hypot(p.x - l.x, p.y - l.y);
-        if (d > 16) { spark(p.x, p.y, 50 * unit, 1); }
+        if (d > 14) spark(p.x, p.y, 50 * unit, 1);
         /* なぞった跡に、小さな結晶が点々とできる */
-        if (d > 64 * unit) { if (ns < 4) { seeds.set([p.x, p.y, S.rand(5, 8), 0], ns * 4); ns++; } l.x = p.x; l.y = p.y; }
+        if (d > 58 * unit) { seed(Math.max(LX + 8, Math.min(W - LX - 8, p.x)), p.y, S.rand(6, 10)); l.x = p.x; l.y = p.y; }
       },
       up: function (p) { delete last[p.id]; },
-      set: function (k) {
-        if (k === 'melt' && phase < 2) { phase = 2; pt = 0; }
-        if (k === 'form' && phase < 2) { phase = 2; pt = 0; }
-      },
-      end: function () { def.sims[0].steps = 8; }
+      set: function (k) { if ((k === 'melt' || k === 'form') && phase < 2) { phase = 2; pt = 0; } },
+      end: function () { sd.steps = 4; }
     };
   }
 });

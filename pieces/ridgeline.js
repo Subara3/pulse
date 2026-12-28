@@ -86,7 +86,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     vec3 dark = mix(haze * .62, uPal[0] * .9 + uPal[1] * .1, pow(near, .6));
     vec3 mist = mix(haze * 1.35, uPal[1] * .95 + uPal[2] * .3, pow(near, .75));
     vec3 fill = mix(dark, mist, 1. - exp(-dn * 7.));
-    fill += uPal[3] * smoothstep(.0, 1.2, -m * sign(SUNX - uv.x)) * (.1 + .3 * far) * exp(-dn * 70.);
+    fill += uPal[3] * (.3 + .7 * smoothstep(-.4, 1.4, -m * sign(SUNX - uv.x))) * (.06 + .3 * far) * exp(-dn * 80.);
     fill += uPal[4] * t.b * .3 * exp(-dn * 8.);
     c = mix(c, fill, cover);
     /* 稜線: 奥は朝日の色で細く、手前は白く太い。線が混むところは暗くする。指が足した山は金色に光る */

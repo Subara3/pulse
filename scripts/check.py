@@ -164,10 +164,18 @@ def main():
     for n in sorted(info):
         if not (ROOT / 'img' / 'thumb' / f'{n}.jpg').exists() and '--strict' in sys.argv: warn(f'img/thumb/{n}.jpg がまだない（CI が撮る）')
     for w in warns: print('注意:', w)
-    if errors:
-        print(f'\n{len(errors)} 件の問題:')
-        for e in errors: print(' -', e)
+    shown = errors
+    if only:
+        # 名前を渡したときは、その作品の指摘だけを出す（ほかは件数だけ）
+        pat = re.compile(r'(?<![a-z0-9_-])(' + '|'.join(re.escape(n) for n in only) + r')(?![a-z0-9_-])')
+        shown = [e for e in errors if pat.search(e)]
+        if len(shown) < len(errors): print(f'（ほかの作品の指摘 {len(errors) - len(shown)} 件は出していない。全部見るには名前なしで実行）')
+    if shown:
+        print(f'\n{len(shown)} 件の問題:')
+        for e in shown: print(' -', e)
         sys.exit(1)
+    if only:
+        print('OK: ' + ' '.join(sorted(only))); return
     print(f'OK: 作品 {len(info)} 本')
 
 

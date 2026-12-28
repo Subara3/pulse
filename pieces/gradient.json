@@ -2,7 +2,8 @@
   "title": "GRADIENT",
   "ja": "勾配降下法",
   "group": "mind",
-  "desc": "等高線の地図の上に粒が落ち、いちばん急な下り坂の方向へ転がって、谷底を行き過ぎたり戻ったりしながら止まる。地形はゆっくり変わるので、止まった粒もまた動き出す。押したところに深いくぼみができて近くの粒が転がりこみ、なぞった跡にも浅いくぼみが残る。",
-  "desc_en": "Beads drop onto a contour map, roll down the steepest slope, and settle at the bottom of a valley after overshooting and swinging back. The terrain shifts slowly, so settled beads start rolling again. Press to sink a hollow and draw nearby beads into it.",
-  "added": "2026-05-08"
+  "desc": "色分けされた地形の上に金色の粒が落ち、いちばん急な下り坂へ尾を引いて転がって、谷底にたまる。山はゆっくり沈んで谷になり、谷は盛り上がるので、たまった粒もまた流れ出す。押したところに深いくぼみができて近くの粒が転がりこみ、なぞった跡にも浅いくぼみが残る。",
+  "desc_en": "Golden beads drop onto a coloured relief map, roll down the steepest slope with a glowing tail, and pool at the bottom of the valleys. Hills slowly sink into valleys and valleys rise, so the pooled beads start flowing again. Press to sink a deep hollow that draws nearby beads in; dragging leaves a row of shallow hollows.",
+  "added": "2026-05-08",
+  "updated": "2026-12-29"
 }
