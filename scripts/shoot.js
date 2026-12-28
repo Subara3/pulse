@@ -4,6 +4,7 @@
  *
  *   node scripts/shoot.js waves koi            → shots/waves.jpg, shots/koi.jpg
  *   node scripts/shoot.js --quick waves        → 待ち時間を短くする（2 秒 / 6 秒）
+ *   node scripts/shoot.js --at=60 collatz      → 1 枚目を 60 秒後に撮る（育ちきった後を見たいとき。2 枚目はその 10 秒後）
  *
  * 1 枚の中身: 左上=5 秒後 / 右上=15 秒後 / 左下=なぞっている最中 / 右下=離して 1.5 秒後 / 右端=スマホ縦（390×844）
  * 標準出力に、JS の例外・シェーダーのエラー・fps・「5 秒後と 15 秒後の差」「触る前後の差」を出す。
@@ -28,8 +29,9 @@ const args = process.argv.slice(2);
 const quick = args.includes('--quick');
 const soft = args.includes('--soft');        // CI と同じソフト描画で撮る
 const names = args.filter(a => !a.startsWith('--'));
+const at = +((args.find(a => a.startsWith('--at=')) || '').slice(5)) || 0;
 const OUT = path.join(ROOT, 'shots');
-const T1 = quick ? 2000 : 5000, T2 = quick ? 4000 : 10000;
+const T1 = at ? at * 1000 : quick ? 2000 : 5000, T2 = quick ? 4000 : 10000;
 
 function ping() {
   return new Promise(res => {

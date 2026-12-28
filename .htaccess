@@ -14,6 +14,14 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 # Sitemap: serve sitemap.php as sitemap.xml
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 
+# 作品のページは 1 枚の piece.php が受ける（/waves.php → piece.php?p=waves）。
+# 実在するファイル（index.php / contents.php / about.php など）はそのまま。
+# pieces/{name}.json がある名前だけを渡すので、廃止した作品は下の Redirect 301 にそのまま届く。
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} ^(.*)/([a-z0-9_-]+)\.php$
+RewriteCond %1/pieces/%2.json -f
+RewriteRule ^([a-z0-9_-]+)\.php$ piece.php?p=$1 [L,QSA]
+
 # 古い .html のURLは .php へ（301）。廃止したページは、下の Redirect がさらに今のページへ送る
 RewriteRule ^(?:en/)?index\.html$ / [R=301,L]
 RewriteCond %{REQUEST_FILENAME} !-f

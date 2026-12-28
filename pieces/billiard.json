@@ -2,7 +2,8 @@
   "title": "BILLIARD",
   "ja": "ビリヤード台の玉の軌跡",
   "group": "chaos",
-  "desc": "角の丸い長方形の台の中を、玉が壁で跳ね返りながら走り続け、通った跡の直線が重なって台を埋めていく。押したところからは玉が全方向へ一斉に走り出し、なぞるとその向きへ玉が流れ出す。台を楕円や円に替えると、跡の通る範囲が決まった帯に限られる。",
-  "desc_en": "Balls bounce around a rounded-rectangle table, and their straight paths pile up until the table fills in. Press and pull to launch a new ball in that direction; switch to an ellipse or circle and the paths stay inside fixed bands.",
-  "added": "2026-03-21"
+  "desc": "角の丸い緑の台の上を、白・黄・赤の玉が壁で跳ね返りながら走り続ける。通った跡は細い線になって重なり、台を楕円や円に替えると決まった帯の中だけを通るようになる。押すとそこから小さな光の玉が全方向へ走り出し、なぞるとその向きへ流れ出す。",
+  "desc_en": "White, yellow and red balls run across a green table with rounded ends, bouncing off the cushions. Their paths remain as thin lines that pile up; switch the table to an ellipse or a circle and the lines keep to fixed bands. Press to send small balls of light out in every direction; drag to launch them the way you move.",
+  "added": "2026-03-21",
+  "updated": "2026-12-29"
 }

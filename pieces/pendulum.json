@@ -2,7 +2,8 @@
   "title": "PENDULUM",
   "ja": "二重振り子のカオス",
   "group": "chaos",
-  "desc": "32本の二重振り子がほぼ同じ角度から同時に動き出す。はじめは重なって1本に見えるが、少しずつずれてばらばらに回るようになる。押さえると先端が指のまわりに集まり、なぞると腕が扇のように指の後をついてきて、放すと一斉に落ちる。",
-  "desc_en": "Forty double pendulums start together from almost the same angle. At first they overlap and look like one, then slowly drift apart and swing independently. Press to lift the tips to that point; release and all forty fall at once.",
-  "added": "2026-01-29"
+  "desc": "32本の二重振り子が1つの支点からほぼ同じ角度で動き出し、先端の光が青から桃色の尾を引く。はじめは重なって1本の帯に見えるが、少しずつずれて、ばらばらに回るようになる。押さえると先端が指のまわりに集まり、なぞると腕が扇のように指の後をついてきて、放すと一斉に落ちる。",
+  "desc_en": "Thirty-two double pendulums swing from one pivot, starting at almost the same angle, and their tips draw trails of light from blue to pink. At first they overlap like a single band, then drift apart until each swings its own way. Press to gather the tips at your finger, drag to fan the arms out behind it, and release to let them all fall.",
+  "added": "2026-01-29",
+  "updated": "2026-12-29"
 }

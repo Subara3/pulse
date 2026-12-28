@@ -1,196 +1,97 @@
 <?php
 require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/access_log.php';
+require_once __DIR__ . '/includes/works.php';
 recordPageView('about');
 
-require_once __DIR__ . '/includes/contents-data.php';
-
-$pageName = 'about';
-$workCount = count($works);
-$today = date('Y-m-d');
+$works = pulseWorks();
+$n = count($works);
+$count = [];
+foreach ($works as $w) $count[$w['group']] = ($count[$w['group']] ?? 0) + 1;
 
 $pageTitle = 'PULSE について | PULSE';
-$pageDesc = 'PULSE は、数式どおりに動く絵を' . $workCount . '本集めたサイトです。'
-    . '作るときに決めていることと、作品の分け方を説明しています。';
+$pageDesc = 'PULSE は、数式と規則で動く絵を' . $n . '本集めたサイトです。どの作品にも共通することと、作品の分け方を説明しています。';
 $pageCanonical = 'https://pulse.subara3.com/about.php';
-
-$extraStyle = '
-.about-hero { padding-block: clamp(2.8rem, 8vw, 5rem) clamp(1.5rem, 4vw, 2.5rem); }
-.about-hero h1 { font-size: clamp(2rem, 6.5vw, 3.4rem); letter-spacing: .03em; }
-
-/* 約束 */
-.promises { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.promise-item { background: var(--ink-1); padding: 1.6rem 1.4rem 1.8rem; }
-.promise-item .n { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .22em; color: var(--teal); }
-.promise-item h3 { margin-block: .7rem .55rem; font-size: 1.08rem; letter-spacing: .02em; }
-.promise-item p { font-size: .84rem; color: var(--text-2); line-height: 1.95; }
-
-/* 決めごと */
-.rules { display: grid; gap: 0; border-top: 1px solid var(--line); }
-.rule-row {
-  display: grid; grid-template-columns: 190px 1fr; gap: 1.2rem;
-  padding: 1.15rem 0; border-bottom: 1px solid var(--line);
-}
-@media (max-width: 640px) { .rule-row { grid-template-columns: 1fr; gap: .35rem; } }
-.rule-row dt {
-  font-family: var(--font-mono); font-size: .7rem; letter-spacing: .14em;
-  color: var(--teal); text-transform: uppercase; padding-top: .28rem;
-}
-.rule-row dd { font-size: .88rem; color: var(--text-2); line-height: 1.95; }
-.rule-row dd b { color: var(--text); font-weight: 500; }
-
-/* コレクション早見 */
-.coll-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.coll-row {
-  background: var(--ink-1); padding: 1rem 1.1rem; text-decoration: none; color: inherit;
-  display: grid; gap: .3rem; transition: background var(--dur) var(--ease);
-}
-.coll-row:hover { background: var(--ink-2); }
-.coll-row .en { font-family: var(--font-mono); font-size: .62rem; letter-spacing: .2em; color: var(--teal); }
-.coll-row .ja { font-weight: 700; font-family: var(--font-display); font-size: .98rem; }
-.coll-row .pr { font-size: .76rem; color: var(--text-3); line-height: 1.8; }
-';
-
-require_once __DIR__ . '/includes/header.php';
-require_once __DIR__ . '/includes/nav.php';
+$bodyClass = 'is-doc';
+require __DIR__ . '/includes/head.php';
 ?>
+<header class="top">
+  <a class="logo" href="./" aria-label="PULSE トップ"><span class="logo-dot"></span>PULSE</a>
+  <nav class="top-nav" aria-label="メニュー">
+    <a href="contents.php">一覧</a>
+    <a href="random.php">ランダムに1本</a>
+  </nav>
+</header>
 
-<main class="paper">
+<main class="doc">
+  <h1>PULSE について</h1>
+  <p class="lede">
+    PULSE は、水面の波や鳥の群れ、結晶の成長、マンデルブロ集合などを、数式と規則で動かして描いた作品集です。
+    どの作品も開くとすぐに動き出し、クリックやドラッグで動きが変わります。いまは <?= $n ?> 本あります。
+  </p>
 
-  <div class="wrap wrap--narrow about-hero">
-    <h1 style="margin-top:.9rem">PULSE について</h1>
-    <p class="lede" style="margin-top:1.2rem;max-width:none">
-      PULSE は、水面の波や鳥の群れ、結晶の成長、マンデルブロ集合などを、数式どおりに動かして描いたページの集まりです。
-      どのページも開くとすぐに動き出し、クリックやドラッグで動きが変わります。仕組みの説明は書いていません。
-      いまは <?php echo $workCount; ?> 本あります。
-    </p>
-  </div>
+  <h2>どの作品にも共通すること</h2>
+  <dl>
+    <dt>開くとすぐに動き出す</dt>
+    <dd>読み込みが終わるとすぐに描き始め、何もしなくても動き続けます。</dd>
+    <dt>触ると変わる</dt>
+    <dd>クリックやドラッグをすると、その場所に波が立ったり、粒が集まったりします。スマートフォンでは指でなぞります。点数や正解はありません。</dd>
+    <dt>文字とボタンは消える</dt>
+    <dd>題名とボタンは、しばらく触らないと消えて、作品だけが残ります。マウスを動かすか画面を押すと戻ります。</dd>
+    <dt>曲が流れ続ける</dt>
+    <dd>音を鳴らす設定にすると静かな曲が流れ、触ったときの音がその曲に重なります。作品を移っても曲は途切れません。最初は鳴らない状態で、右上の音のボタンか M キーで切り替えられます。</dd>
+    <dt>少しずつ増えて変わる</dt>
+    <dd>毎日 1 本ずつ足しながら、前からある作品にも手を入れています。見劣りするものは外すこともあります。</dd>
+  </dl>
 
-  <!-- ================= 約束 ================= -->
-  <section class="section section--tight">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 class="h-md" style="margin-top:.6rem">どのページにも共通すること</h2>
-        </div>
-      </div>
+  <h2>作りかた</h2>
+  <dl>
+    <dt>見た目</dt>
+    <dd>暗い地に、作品ごとに決めた数色で描いています。明るいところは、まわりに光がにじみます。</dd>
+    <dt>技術</dt>
+    <dd>WebGL2 と JavaScript で描いています。外部のライブラリは使っていません。</dd>
+    <dt>音</dt>
+    <dd>音はすべてブラウザの中で合成しています。音声ファイルは使っていません。曲の雰囲気と、触ったときの音色は作品ごとに決まっています。</dd>
+    <dt>キー操作</dt>
+    <dd>← → で前後の作品、R でランダムに 1 本、F でお気に入り、M で音の切り替えです。</dd>
+  </dl>
 
-      <div class="promises">
-        <div class="promise-item">
-          <span class="n">01</span>
-          <h3>開くとすぐに動き出す</h3>
-          <p>読み込みが終わるとすぐに描き始め、何もしなくても動き続けます。</p>
-        </div>
-        <div class="promise-item">
-          <span class="n">02</span>
-          <h3>クリックやドラッグで変わる</h3>
-          <p>クリックやドラッグをすると、その場所に波が立ったり、粒が集まったりします。スマートフォンでは指でなぞって操作します。点数や正解はありません。</p>
-        </div>
-        <div class="promise-item">
-          <span class="n">03</span>
-          <h3>画面に文字を出さない</h3>
-          <p>タイトルや数値、操作の説明は画面に出しません。速さなどを変えたいときは、右下のボタンから設定を開いてください。</p>
-        </div>
-        <div class="promise-item">
-          <span class="n">04</span>
-          <h3>少しずつ増えて、少しずつ変わる</h3>
-          <p>毎日 1 本ずつ足しながら、前からある作品にも手を入れています。見劣りするものは外すこともあります。</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <h2>分け方の一覧</h2>
+  <p>学問の分野ではなく、画面で何が起きるかで 12 のコレクションに分けています。</p>
+  <dl style="margin-top:1.4rem">
+<?php foreach ($PULSE_COLLECTIONS as $key => $col): if (empty($count[$key])) continue; ?>
+    <dt><a href="contents.php?g=<?= $key ?>" style="color:inherit;text-underline-offset:3px"><?= htmlspecialchars($col['name']) ?></a></dt>
+    <dd><?= htmlspecialchars($col['promise']) ?>（<?= $count[$key] ?> 本）</dd>
+<?php endforeach; ?>
+  </dl>
 
-  <!-- ================= 決めごと ================= -->
-  <section class="section section--tight">
-    <div class="wrap wrap--narrow" style="margin-inline:auto">
-      <div class="section-head">
-        <div>
-          <h2 class="h-md" style="margin-top:.6rem">作るときの決めごと</h2>
-          <p class="muted" style="margin-top:.6rem;font-size:.84rem">
-            どのページも同じ見た目と操作になるように、作る前に決めていることです。
-          </p>
-        </div>
-      </div>
+  <h2>このサイトについて</h2>
+  <dl>
+    <dt>運営</dt><dd><a href="https://subara3.com/">栖王ヴァルハラ３丁目</a></dd>
+    <dt>開始</dt><dd>2026年1月29日</dd>
+    <dt>いま</dt><dd><?= $n ?> 本 ／ 12 のコレクション</dd>
+  </dl>
 
-      <dl class="rules">
-        <div class="rule-row">
-          <dt>見た目</dt>
-          <dd>設計図の青焼きのように、<b>紺色の地に白い線</b>で描いています。色を付けるのはクリックしたところなど一部だけで、その色は水色にそろえています。</dd>
-        </div>
-        <div class="rule-row">
-          <dt>技術</dt>
-          <dd><b>Canvas 2D と JavaScript だけ</b>で描いています。外部のライブラリや WebGL は使っていません。1 ページが 1 ファイルで完結します。</dd>
-        </div>
-        <div class="rule-row">
-          <dt>音</dt>
-          <dd>音はすべてサイン波を<b>ブラウザ上で合成</b>しています。音声ファイルは使っていません。ページごとに調が決まっていて、クリックしたときの音もその調で鳴ります。最初は鳴らない状態で、左下の音のボタンか M キーで切り替えられます。</dd>
-        </div>
-        <div class="rule-row">
-          <dt>分類</dt>
-          <dd>学問の分野ではなく、<b>画面で何が起きるか</b>で 12 のグループに分けています。「流れるもの」「群れるもの」「育つもの」などです。</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- ================= コレクション ================= -->
-  <section class="section section--tight">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 class="h-md" style="margin-top:.6rem">分け方の一覧</h2>
-        </div>
-        <a href="contents.php" class="btn btn--ghost">作品をさがす &rarr;</a>
-      </div>
-
-      <div class="coll-list">
-        <?php foreach ($PULSE_COLLECTIONS as $key => $col):
-          $n = count(pulseByCollection($works, $key)); ?>
-        <a class="coll-row" href="contents.php?g=<?php echo $key; ?>#<?php echo $key; ?>">
-          <span class="en"><i class="fa-solid <?php echo $col['icon']; ?>" aria-hidden="true"></i> <?php echo $n; ?> 本</span>
-          <span class="ja"><?php echo $col['name']; ?></span>
-          <span class="pr"><?php echo $col['promise']; ?></span>
-        </a>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 運営 ================= -->
-  <section class="section section--tight">
-    <div class="wrap wrap--narrow" style="margin-inline:auto">
-      <div class="section-head">
-        <div>
-          <h2 class="h-md" style="margin-top:.6rem">このサイトについて</h2>
-        </div>
-      </div>
-      <dl class="rules">
-        <div class="rule-row"><dt>運営</dt><dd><a href="https://subara3.com/" target="_blank" rel="noopener" style="color:var(--cyan)">栖王ヴァルハラ３丁目</a></dd></div>
-        <div class="rule-row"><dt>開始</dt><dd>2026年1月29日</dd></div>
-        <div class="rule-row"><dt>いま</dt><dd><?php echo $workCount; ?> 本 ／ 12 のコレクション</dd></div>
-        <div class="rule-row"><dt>要望</dt><dd>見たいものがあれば<a href="index.php#feedback" style="color:var(--cyan)">トップページのフォーム</a>からどうぞ。</dd></div>
-      </dl>
-
-      <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:2rem">
-        <a href="random.php" class="btn btn--primary"><i class="fa-solid fa-shuffle"></i> ランダムに1本ひらく</a>
-        <a href="contents.php" class="btn">作品をさがす</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="wrap ad-slot">
-    <div class="ad-label">AD</div>
-    <ins class="adsbygoogle" style="display:block"
-         data-ad-client="ca-pub-7086371722392050"
-         data-ad-slot="4953305789"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-  </div>
-
+  <h2 id="feedback">見たいもの・気になったこと</h2>
+  <form class="fb" id="fb">
+    <textarea id="fbMsg" required rows="4" maxlength="1000" aria-label="見たいもの・気になったこと"></textarea>
+    <button type="submit" id="fbSend">送る</button>
+    <p id="fbNote" role="status"></p>
+  </form>
 </main>
-
-<?php require_once __DIR__ . '/includes/footer.php'; ?>
-<?php require_once __DIR__ . '/includes/page-end.php'; ?>
+<script>
+(function () {
+  var f = document.getElementById('fb'), msg = document.getElementById('fbMsg'), btn = document.getElementById('fbSend'), note = document.getElementById('fbNote');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!msg.value.trim()) return;
+    btn.disabled = true;
+    fetch('api/feedback.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: msg.value.trim(), page: 'about' }) })
+      .then(function (r) { if (!r.ok) throw 0; msg.value = ''; note.textContent = '受け取りました。ありがとうございます。'; })
+      .catch(function () { note.textContent = '送れませんでした。時間をおいてもう一度お試しください。'; })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
 </body>
 </html>

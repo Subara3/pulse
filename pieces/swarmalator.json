@@ -2,7 +2,8 @@
   "title": "SWARMALATOR",
   "ja": "群れながら同期する粒",
   "group": "swarm",
-  "desc": "短い線の粒が、向きの近いものどうしで集まって輪になり、全体の向きがゆっくり回り続ける。押したところの線は白く長くなって向きを変え、なぞると輪がそちらへ引き寄せられてたわむ。",
-  "desc_en": "Short line segments gather with the ones pointing the same way and form a ring. Going once around the ring turns the segments through a full circle, and all of them keep slowly rotating together. Touch to pull the ring toward your finger; let go and it settles back.",
-  "added": "2026-06-25"
+  "desc": "光る針の粒が向きの近いものどうしで集まり、向きごとに色の違う輪になってゆっくり回る。しばらくすると粒が輪の上を流れだして渦になり、全部が1色に揃い、ばらばらに散って、また輪に戻る。押すとまわりの粒が同じ色に染まって指のまわりに集まり、なぞると輪がそちらへ引かれてたわむ。",
+  "desc_en": "Glowing needles gather with the ones pointing the same way and settle into a ring whose colour follows their direction, slowly turning. After a while the needles start to stream around the ring, fall into a single colour, scatter, and form the ring again. Press to tint the needles near your finger one colour and draw them in; drag to pull the ring out of shape.",
+  "added": "2026-06-25",
+  "updated": "2026-12-29"
 }

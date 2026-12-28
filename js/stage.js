@@ -133,9 +133,11 @@
   var FS_BATCH = [
     '#version 300 es', 'precision highp float;',
     'in vec2 vL;in float vLen;in vec4 vRS;in vec3 vCol;uniform float uScale;out vec4 O;',
-    'void main(){float dx=vL.x-clamp(vL.x,0.,vLen);float d=length(vec2(dx,vL.y));float r=max(vRS.x,.01);',
+    'void main(){float dx=vL.x-clamp(vL.x,0.,vLen);bool butt=vRS.w>1.5;float d=butt?abs(vL.y):length(vec2(dx,vL.y));float r=max(vRS.x,.01);',
     ' float crisp=clamp((r-d)*uScale+.5,0.,1.);float q=d/r;float soft=exp(-q*q*1.15);',
-    ' float i=mix(crisp,soft,vRS.y)*vRS.z;O=vRS.w>.5?vec4(vCol*i,i):vec4(vCol*i,0.);}'
+    ' float i=mix(crisp,soft,vRS.y)*vRS.z;',
+    ' if(butt)i*=clamp(vL.x*uScale+.5,0.,1.)*clamp((vLen-vL.x)*uScale+.5,0.,1.);',   // 端を切り落とす。つないだ線の継ぎ目が二重に光らない
+    ' O=(vRS.w>.5&&!butt)?vec4(vCol*i,i):vec4(vCol*i,0.);}'
   ].join('\n');
 
   /* にじみ（ブルーム）: 明るいところだけを抜いて、半分ずつ縮めて、戻しながら足す */
@@ -759,6 +761,8 @@
   Batch.prototype.dot = function (x, y, r, c, a, soft) { this.push(x, y, x, y, r, soft == null ? 1 : soft, c, a == null ? 1 : a, 0); };
   /** 光る線（足し算で重なる）。w は太さ */
   Batch.prototype.line = function (x0, y0, x1, y1, w, c, a, soft) { this.push(x0, y0, x1, y1, w * 0.5, soft || 0, c, a == null ? 1 : a, 0); };
+  /** 折れ線の 1 区間（足し算で重なる）。端を丸めないので、つないでも継ぎ目が明るい点にならない */
+  Batch.prototype.seg = function (x0, y0, x1, y1, w, c, a, soft) { this.push(x0, y0, x1, y1, w * 0.5, soft || 0, c, a == null ? 1 : a, 2); };
   /** 塗りつぶした円（下を隠す） */
   Batch.prototype.disc = function (x, y, r, c, a) { this.push(x, y, x, y, r, 0, c, a == null ? 1 : a, 1); };
   /** 塗りつぶした線（下を隠す） */

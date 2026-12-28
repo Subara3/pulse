@@ -2,7 +2,8 @@
   "title": "MAGNETPENDULUM",
   "ja": "磁石と振り子のカオス",
   "group": "chaos",
-  "desc": "振り子のおもりが3つの磁石のあいだを揺れ、最後にどれか1つの上で止まる。背景は、どこから放すとどの磁石で止まるかを濃さで塗り分けた図になっている。押さえているあいだは、そこから放したときの道筋と、同じ磁石で止まる場所が明るく示され、放すと振り子が動き出す。",
-  "desc_en": "A pendulum bob swings among three magnets and finally comes to rest over one of them. The background shades every starting point by which magnet it ends at; press and release to start a pendulum from that spot.",
-  "added": "2026-03-18"
+  "desc": "3色の磁石のまわりで色が渦を巻いて揺れ、止まると入り組んだ模様の地図になる。画面の1点1点が「そこから放した振り子」で、いまいちばん近い磁石の色で塗られていて、しばらくすると中心から輪が広がって放し直される。押さえているあいだは、そこから放したときの道筋と同じ磁石に着く場所が明るくなり、放すとおもりが揺れ出す。",
+  "desc_en": "Colors swirl around three magnets and settle into an intricate map. Every point on the screen is a pendulum released from that spot, painted in the color of the magnet it is nearest to; after a while a ring spreads from the center and releases them all again. While you press, the path from that spot and every place that ends at the same magnet light up; release and the bob starts swinging.",
+  "added": "2026-03-18",
+  "updated": "2026-12-29"
 }

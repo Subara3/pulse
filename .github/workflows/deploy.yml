@@ -1,47 +1,61 @@
+# main が進んだら: 検査 → 絵のない作品・コードが変わった作品の静止画を撮る → FTP で本番へ。
+# 毎日の追加（daily/ ブランチ）は Daily PR がマージしたあと、ここを呼ぶ。
 name: Deploy to Lolipop
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Generate Preview Videos"]
-    types: [completed]
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write
 
 jobs:
-  test:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+  deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
 
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Run build tests
-        run: python tests/test_build.py
-
-  deploy:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
-    runs-on: ubuntu-latest
-    needs: test
-    timeout-minutes: 10
-
-    steps:
-      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          ref: main
+          node-version: '22'
+
+      - name: 検査
+        run: python scripts/check.py
+
+      # 一覧の絵（img/thumb）と共有の絵（img/ogp）。撮ったら main に戻す。
+      # GITHUB_TOKEN での push ではワークフローが起動しないので、ここが二重に走ることはない。
+      - name: 撮る作品を調べる
+        id: stale
+        run: echo "names=$(node scripts/stills.js --list)" >> "$GITHUB_OUTPUT"
+
+      - name: 静止画を撮る
+        if: ${{ steps.stale.outputs.names != '' }}
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          # 1 本撮れなくても公開は止めない（絵のない作品は、一覧で枠だけになる）
+          node scripts/stills.js --soft || echo "::warning::撮れなかった作品がある"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add img/thumb img/ogp img/stills.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: 静止画を撮り直す（${{ steps.stale.outputs.names }}）"
+            git push origin HEAD:main
+          fi
 
       - name: Deploy to Lolipop via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -55,8 +69,16 @@ jobs:
             **/.git*
             **/.git*/**
             .github/**
-            tests/**
+            **/node_modules/**
+            scripts/**
+            docs/**
+            shots/**
+            logs/**
+            CLAUDE.md
             README.md
-            PROJECT.md
+            package.json
+            package-lock.json
+            router.php
+            .coderabbit.yaml
             data/pulse.db
             data/stats.json

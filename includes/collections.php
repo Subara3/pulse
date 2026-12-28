@@ -2,8 +2,7 @@
 /**
  * PULSE コレクション定義（12分類）
  *
- * data/contents.json の "group" キーがここのキーと対応する。
- * 分類を増減するときは scripts/check_policy.py も必ず通すこと。
+ * pieces/{name}.json の "group" がここのキーと対応する。
  */
 
 $PULSE_COLLECTIONS = [
@@ -96,31 +95,12 @@ function pulseCollectionName(string $key): string
     return $PULSE_COLLECTIONS[$key]['name'] ?? $key;
 }
 
-/** そのコレクションに属する作品だけを返す */
-function pulseByCollection(array $contents, string $key): array
-{
-    return array_values(array_filter($contents, fn($c) => ($c['group'] ?? '') === $key));
-}
-
-/** プレビュー動画/静止画のパスを解決（無ければ null） */
-function pulsePreview(string $page, string $ext, string $base = ''): ?string
-{
-    $rel = 'img/previews/' . $page . '.' . $ext;
-    $abs = __DIR__ . '/../' . $rel;
-    return file_exists($abs) ? $base . $rel . '?v=' . filemtime($abs) : null;
-}
-
 /**
  * 日付から決まる「今日の1本」。同じ日なら誰が見ても同じ、日が変われば変わる。
  */
-function pulsePickOfTheDay(array $contents, string $ymd): ?array
+function pulsePickOfTheDay(array $works, string $ymd): ?array
 {
-    global $PULSE_COLLECTIONS;
-    $pool = array_values(array_filter(
-        $contents,
-        fn($c) => isset($c['group']) && isset($PULSE_COLLECTIONS[$c['group']])
-    ));
+    $pool = array_values($works);
     if (!$pool) return null;
-    $seed = crc32('pulse-' . $ymd);
-    return $pool[$seed % count($pool)];
+    return $pool[crc32('pulse-' . $ymd) % count($pool)];
 }

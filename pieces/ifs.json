@@ -2,7 +2,8 @@
   "title": "IFS",
   "ja": "シダのフラクタル",
   "group": "fractal",
-  "desc": "小さな点が集まってできたシダが左右にしなり、しばらくすると葉や木の形に少しずつ変わっていく。押したところやなぞった跡に同じ形の小さな芽が生えて数秒で消え、まわりの点は明るく光る。",
-  "desc_en": "A fern made of tiny dots sways from side to side, then slowly turns into a leaf or a tree. Press and hold, and the whole shape bends toward that side.",
-  "added": "2026-05-30"
+  "desc": "光の粒が集まってできた大きなシダの葉が、木漏れ日の森の中でゆっくりしなる。しばらくすると葉の形が別のシダへ少しずつ変わっていく。押したところやなぞった跡には同じ形の小さな芽が黄緑に光って生え、葉は指のあるほうへしなる。",
+  "desc_en": "A large fern frond made of points of light sways slowly in a forest lit by dappled sun. Now and then the frond changes little by little into another kind of fern. Where you press or drag, small sprouts of the same shape light up in yellow-green, and the fronds lean toward your finger.",
+  "added": "2026-05-30",
+  "updated": "2026-12-29"
 }

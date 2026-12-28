@@ -2,7 +2,8 @@
   "title": "CLIFFORD",
   "ja": "クリフォード・アトラクタ",
   "group": "chaos",
-  "desc": "1つの式で点を何十万回も打ち続け、点が多く集まるところほど白く描く。形は十数秒ごとに別の形へ入れ替わる。押さえると指のまわりの点が指のほうへ引き寄せられて水色に光り、なぞるとその跡に沿って形が引っぱられる。",
-  "desc_en": "One formula plots hundreds of thousands of points, drawing denser areas brighter. Every dozen seconds or so the shape is replaced by another; dragging shifts the coefficients so the shape bends, and points near your finger glow cyan.",
-  "added": "2026-03-10"
+  "desc": "1つの式で打ち続けた点が積もり、紅と橙の薄い布のような形になって光る。形はゆっくり揺れ、十数秒ごとに別の形へ入れ替わる。押さえるとまわりの布が指のほうへたぐり寄せられて明るくなり、なぞるとその向きに形が引っぱられる。",
+  "desc_en": "Points plotted over and over by one formula pile up into a glowing shape like thin cloth in crimson and orange. The shape sways slowly and gives way to another every dozen seconds or so. Press to gather the cloth toward your finger and brighten it; drag to pull the shape that way.",
+  "added": "2026-03-10",
+  "updated": "2026-12-29"
 }
