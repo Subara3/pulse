@@ -32,7 +32,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     return vec4(st0, st0, 0., 1.);
   }
   vec4 s = texelFetch(uSelf, ic, 0);
-  float st = s.r, pv = s.g, mk = s.b * .988;
+  float st = s.r, pv = s.g, mk = s.b * .993;
   if (uGo > .5) {
     /* まわりに「次の状態」のマスが足りていれば、1 つ進む */
     pv = st;
@@ -57,7 +57,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     vec4 v = uLine[i];
     if (v.z <= 0.) continue;
     float d = length(xy - v.xy) / cell;
-    if (d < v.z / cell) { st = d < 1.3 ? 0. : uN - 1.; pv = st; mk = 1.; }
+    if (d < v.z / cell) { st = 0.; pv = st; mk = 1.; }
   }
   return vec4(st, pv, mk, 1.);
 }`
@@ -121,8 +121,8 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   /* 波の先頭は細く光る */
   float crest = (smoothstep(.045, 0., w) + smoothstep(.975, 1., w) * .5) * amp;
   c += mix(uPal[5], uPal[4], .4) * crest * .55;
-  /* 触ったところは金色に染まり、波に乗って薄れる */
-  c = mix(c, uPal[6] * (lum(c) * 1.9 + .06 + crest * .5), mk * .9) + uPal[6] * mk * mk * .12;
+  /* 触ったところは金色に染まり、少しずつ元の色に戻る */
+  c = mix(c, uPal[6] * (.16 + t * 1.15 + crest * .5) * (.75 + .45 * dash), mk * .92);
   float pt = exp(-dot(xy - uPtr.xy, xy - uPtr.xy) / 9000.) * uPtr.w;
   c += uPal[6] * pt * .06;
   return vec4(c, 1.);
@@ -161,7 +161,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       down: function (p) { vortex(p.x, p.y, cell * 7); },
       drag: function (p) {
         var d = Math.hypot(p.x - p.px, p.y - p.py), n = Math.min(3, Math.ceil(d / (cell * 1.6)));
-        for (var i = 1; i <= n && nl < 6; i++, nl++) line.set([p.px + (p.x - p.px) * i / n, p.py + (p.y - p.py) * i / n, cell * 2.3, 0], nl * 4);
+        for (var i = 1; i <= n && nl < 6; i++, nl++) line.set([p.px + (p.x - p.px) * i / n, p.py + (p.y - p.py) * i / n, cell * 2.1, 0], nl * 4);
       },
       set: function (k) { if (k === 'shuffle' || k === 'net') init(); }
     };

@@ -22,7 +22,7 @@ vec4 gq;              // 当たった場所: 育った角度, 管のまわりの
 float sculpt(float ta, float ph) {
   float b = texture(u_bump, vec2(ta * 48. / TAU / 1024., ph / TAU)).r;
   float ax = .5 + .5 * cos(ta * 12.), sp = .5 + .5 * cos(ph * 12.);
-  return .07 * ax * ax * ax + .012 * sp + .5 * b * b;
+  return .07 * ax * ax * ax + .012 * sp + .32 * b * b;
 }
 float map(vec3 P) {
   float k = uSh.x, A = uSh.y, HS = uSh.z, BA = uSh.w, sq = min(1., BA);
@@ -35,8 +35,9 @@ float map(vec3 P) {
     float s = exp(k * t);
     vec2 dv = vec2(r - s, (P.z + s * HS) / BA);
     float l = length(dv), ph = atan(dv.y, dv.x), ta = t + uTh;
-    float de = l - s * A * (1. + sculpt(ta, ph)), ins = 0.;
-    if (t > -TAU) { float di = s * A * (1. - TK) - l; if (di > de) { de = di; ins = 1.; } }   // 口の巻きは中が空
+    float sa = s * A * (1. + .12 * exp(t * 5.));   // 口のふちは少し開く
+    float de = l - sa * (1. + sculpt(ta, ph)), ins = 0.;
+    if (t > -TAU) { float di = sa * (1. - TK) - l; if (di > de) { de = di; ins = 1.; } }   // 口の巻きは中が空
     de *= sq;
     if (de < d) { d = de; gq = vec4(ta, ph, s, ins); }
   }
@@ -44,7 +45,7 @@ float map(vec3 P) {
   if (P.y > 0. && P.x > 0.) {
     vec2 dv = vec2(P.x - 1., (P.z + HS) / BA);
     float ph = atan(dv.y, dv.x);
-    float dr = (abs(length(dv) - A * (1. - TK * .5)) - A * TK * .5) * sq;
+    float dr = (abs(length(dv) - A * 1.12 * (1. - TK * .5)) - A * 1.12 * TK * .5) * sq;
     float de = length(vec2(max(dr, 0.), P.y)) - .012;
     if (de < d) { d = de; gq = vec4(uTh, ph, 1., .5); }
   }
@@ -52,18 +53,19 @@ float map(vec3 P) {
 }
 vec3 shellCol(float ta, float ph) {
   float f = fbm2(vec2(ta * 1.6 + cos(ph) * .9, sin(ph) * 1.1));
-  float z = sin(ta * 6. + 2.2 * sin(ph * 2. + .6) + f * 3.);   // ジグザグの縞
+  float z = sin(ta * 9. + 2.6 * sin(ph * 2. + .6) + f * 3.5);   // ジグザグの縞
   vec3 c = mix(uPal[5], uPal[4], .1 + .6 * f);
-  c = mix(c, uPal[3], smoothstep(-.1, .55, z) * .9);
-  c = mix(c, uPal[2], smoothstep(.55, 1., z) * .75);
-  c = mix(c, uPal[2], smoothstep(.6, 1., cos(ph * 3. - 1.2)) * .3);
+  c = mix(c, uPal[3], smoothstep(.1, .6, z) * .9);
+  c = mix(c, uPal[2], smoothstep(.72, .98, z) * .8);
+  c = mix(c, uPal[3], smoothstep(.5, 1., cos(ph * 3. - 1.2)) * .35);
   return c;
 }
 vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   /* 海の中: 上から光の筋が差す */
   vec3 c = mix(uPal[1], uPal[0], sat(uv.y * 1.15 + .05 + .2 * (fbm2(p * 1.2 + uT * .02) - .5)));
   float ray = fbm2(vec2((p.x + p.y * .45) * 2.4 + uT * .04, uT * .06 + p.y * .15));
-  c += uPal[6] * pow(ray, 3.) * sat(1.15 - uv.y) * .22;
+  c += uPal[6] * pow(ray, 3.) * sat(1.15 - uv.y) * .4;
+  c += uPal[6] * pow(sat(1. - voro(p * 1.6 + vec2(uT * .03, uT * .05)).y * 2.), 5.) * .035 * uv.y;
   vec2 sc = (xy - uFit.xy) / uFit.z;
   float cr = cos(uFit.w), sr = sin(uFit.w);
   vec2 vv = vec2(sc.x * cr + sc.y * sr, -sc.x * sr + sc.y * cr);
@@ -102,17 +104,17 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         float ir = dot(n, rd) * 5. + h.y * 1.5 + h.x * .4;
         col = mix(uPal[4], mix(uPal[6], uPal[7], .5 + .5 * sin(ir)), .45 + .25 * cos(ir * 1.7));
         /* 奥へ行くほど暗い */
-        float dp = exp((h.x - uTh) * 1.7);
-        col *= (.1 + .75 * dif * sh + .5 * fr) * mix(.25, 1., ao) * (.06 + .94 * dp);
+        float dp = exp((h.x - uTh) * 3.2);
+        col *= (.1 + .75 * dif * sh + .5 * fr) * mix(.25, 1., ao) * (.03 + .97 * dp);
         col += uPal[5] * spc * sh * .7 * dp;
       } else {
         vec3 al = shellCol(h.x, h.y);
         float ax = .5 + .5 * cos(h.x * 12.);
         al = mix(al, uPal[5], ax * ax * ax * .3);
         al = mix(al, uPal[4], sat(.6 - h.z * 2.) * .6);   // 古い巻きは色が抜ける
-        col = al * (.09 + (.74 + .35 * cau) * dif * sh) * mix(.3, 1., ao);
-        col += al * uPal[1] * 1.3 * ao * (.3 + .7 * max(dot(n, -uL), 0.));   // 海の色の回りこみ
-        col += uPal[6] * fr * .2 * ao + uPal[5] * spc * sh * .22;
+        col = al * (.1 + vec3(1., .9, .77) * (1. + .35 * cau) * dif * sh) * mix(.4, 1., ao);
+        col += al * uPal[1] * 1.1 * ao * (.3 + .7 * max(dot(n, -uL), 0.));   // 海の色の回りこみ
+        col += mix(uPal[6], uPal[7], .5 + .5 * sin(h.y * 2. + h.x)) * fr * .3 * ao + uPal[5] * spc * sh * .25;
       }
       col += uPal[6] * heat * (1.2 + 1.5 * fr);
       c = col;
@@ -160,7 +162,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         if (s < 0.04) break;
         var ca = Math.cos(t), sa = Math.sin(t);
         for (var j = 0; j < 8; j++) {
-          var ph = j * TAU / 8, rr = s * A * 1.08, q = s + rr * Math.cos(ph);
+          var ph = j * TAU / 8, rr = s * A * (t ? 1.08 : 1.2), q = s + rr * Math.cos(ph);
           var x = q * ca, y = q * sa, z = -s * HS + rr * BA * Math.sin(ph);
           VX[n] = Mx[0] * x + Mx[1] * y + Mx[2] * z; VY[n] = My[0] * x + My[1] * y + My[2] * z;
           mx += VX[n]; my += VY[n]; n++;
@@ -180,7 +182,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         var X = VX[i] * rc - VY[i] * rs, Y = VX[i] * rs + VY[i] * rc;
         if (X < x0) x0 = X; if (X > x1) x1 = X; if (Y < y0) y0 = Y; if (Y > y1) y1 = Y;
       }
-      var ts = Math.min(W * (W < H ? 1.12 : 0.9) / (x1 - x0), H * (H < W ? 0.92 : 0.84) / (y1 - y0));
+      var ts = Math.min(W * (W < H ? 1.12 : 0.9) / (x1 - x0), H * (H < W ? 0.97 : 0.84) / (y1 - y0));
       var tx = W / 2 - ts * (x0 + x1) / 2, ty = H / 2 - ts * (y0 + y1) / 2;
       if (!fitted) { rho += d; fitted = true; scl = ts; ox = tx; oy = ty; }
       else {
@@ -202,8 +204,8 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         var t = th - TAU * (n0 + i);
         if (t > 0) t -= TAU * Math.ceil(t / TAU);
         var s = Math.exp(K * t), dr = r - s, dz = (z + s * HS) / BA, l = Math.hypot(dr, dz);
-        var de = l - s * A * 1.04;
-        if (t > -TAU) de = Math.max(de, s * A * (1 - TK) - l);
+        var sa = s * A * (1 + 0.12 * Math.exp(t * 5)), de = l - sa * 1.04;
+        if (t > -TAU) de = Math.max(de, sa * (1 - TK) - l);
         de *= sq;
         if (de < d) { d = de; ht = t; hp = Math.atan2(dz, dr); hs = s; }
       }

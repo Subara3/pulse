@@ -89,7 +89,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   float dR = (.42 + .3 * (fbm2(s / S * 2.6) - .5) - m.r) * S * .9;
   if (dR < d) { d = dR; nr = gr / (length(gr) + 1e-5); }
   nr = normalize(nr + 1e-5);
-  float id = fract(A.y * 7.3 + step(.2, sB) * B.y * 3.1 + step(.2, sC) * C.y * 1.7);
+  float id = A.y, tone = A.y + (B.y - .5) * smoothstep(.1, .4, sB) + (C.y - .5) * smoothstep(.1, .4, sC);
   float lit = dot(nr, SUN);
 
   /* 海: 氷のきわは水の下の氷が青緑に透け、離れると暗い。さざ波が低い日を拾う */
@@ -102,7 +102,9 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   float sn = fbm2(s / S * 1.7 + id * 9.);
   vec2 rq = s / S * 2.6 + id * 9., ro = SUN * .16;
   float rel = n2(rq + ro) - n2(rq) + .5 * (n2(rq * 2.3 + ro * 2.3) - n2(rq * 2.3));   // 雪の起伏に当たる日
-  vec3 top = mix(uPal[4], uPal[3], .5 + .7 * sn) * (.56 + .2 * id) * (1. + 1.5 * rel) + uPal[5] * max(rel, 0.) * .7;
+  vec3 top = mix(uPal[4], uPal[3], .5 + .7 * sn) * (.47 + .2 * tone) * (1. + 1.1 * rel) + uPal[5] * max(rel, 0.) * 1.1;
+  /* 低い日は左上から。日に近い氷は暖かく、遠い氷は青い */
+  top *= mix(vec3(.7, .9, 1.14), vec3(1.14, .94, .96), smoothstep(-1.1, 1.1, dot(p, SUN) + .5 * sin(T * .05)));
   /* 凍ってふさがった割れ目が、うっすら残る */
   float healed = smoothstep(2., 0., B.x * S * .92) * (1. - smoothstep(0., .25, sB));
   top = mix(top, uPal[4] * .6, healed * .4);
@@ -141,4 +143,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         if (chime > 9) { chime = 0; S.ping(S.rand(0.2, 0.8) * W, S.rand(0.2, 0.8) * H, 0.2); }
       },
       uniforms: function () { return { uG: [size, scroll, T], uVel: vel }; },
-      set: function (k) { if (k === 'freeze') S.rese
+      set: function (k) { if (k === 'freeze') S.resetSim('m'); }
+    };
+  }
+});

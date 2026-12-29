@@ -135,7 +135,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       if (p.y > YC - PH * 0.4) { if (first || c !== p.lastC) pluck(c, 1.3, true); p.lastC = c; return; }
       var sy = Math.max(-0.98, Math.min(0.98, (p.y - CY) / R)), u = roll - Math.asin(sy), du = PH / R;
       var slot = Math.round(u / du);
-      if (!first && c === p.lastC && slot === p.lastS) return;
+      if ((!first && c === p.lastC && slot === p.lastS) || hots > 300) return;
       p.lastC = c; p.lastS = slot;
       add(c, u, 1); hots++;
       if (first) { add(c - 1, u + du * 0.5, 1); add(c + 1, u + du * 0.5, 1); add(c - 1, u - du * 0.5, 1); add(c + 1, u - du * 0.5, 1); hots += 4; }
@@ -192,8 +192,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       uniforms: function () { return { uG: [CY, R, PH, X0], uQ: [C, YC, roll, 0] }; },
       down: function (p) { marks[p.id] = { lastC: -9, lastS: -9 }; var m = marks[p.id]; m.x = p.x; m.y = p.y; touch(m, true); },
       drag: function (p) { var m = marks[p.id]; if (!m) return; m.x = p.x; m.y = p.y; touch(m, false); },
-      up: function (p) { delete marks[p.id]; },
-      set: function () {}
+      up: function (p) { delete marks[p.id]; }
     };
   }
 });

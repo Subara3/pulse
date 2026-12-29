@@ -149,7 +149,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     /* 形の種類: まわりの水蒸気 b と凍る速さ g で枝の細さが決まる。k, c は 1 マス伸びるのにかかる回数 */
     var FERN = [{ b: 0.4, g: 0.001, k: 21, c: -81 }, { b: 0.35, g: 0.0015, k: 29, c: -134 }];
     var PLATE = [{ b: 0.45, g: 0.004, k: 14, c: -49 }, { b: 0.55, g: 0.003, k: 8, c: -24 }];
-    var CYCLE = [FERN[0], PLATE[0], FERN[1], PLATE[1]], cyc = 3, prm;
+    var CYCLE = [FERN[0], PLATE[0], FERN[1], PLATE[1]], cyc = (Math.random() * 4) | 0, prm;
     var Rlim = Math.min(LW / 0.8660254, H) * 0.47, Rc = Rlim / cw;
     var phase, pt, done, need, acc, melt, run = 1, mates;
     var seeds = new Float32Array(16), out = new Float32Array(16), ns = 0, vap = [0, 0, 0, 0];

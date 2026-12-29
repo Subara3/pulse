@@ -163,7 +163,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
 
     function shade(L, age) {
       var t = age / L.life, a = Math.min(1, age * 2.5) * (1 - t * t * t);
-      if (L.touch) { col[0] = P6[0]; col[1] = P6[1]; col[2] = P6[2]; return a; }
+      if (L.touch) { col[0] = P6[0]; col[1] = P6[1]; col[2] = P6[2]; return a * 1.7; }
       /* 火のそばでは橙に照らされ、昇るにつれて白から薄紫へ冷めていく */
       var m = Math.min(1, age / 8), w = Math.exp(-age * 1.3);
       col[0] = P3[0] + (P2[0] - P3[0]) * m; col[1] = P3[1] + (P2[1] - P3[1]) * m; col[2] = P3[2] + (P2[2] - P3[2]) * m;
@@ -190,7 +190,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
             g.seg(px, py, x, y, w, col, 0.21 * a * st * 2.4 / (w + 0.7), 0.6);
             if (i < veil) {
               var ex = N.x[k] - x, ey = N.y[k] - y, e = Math.sqrt(ex * ex + ey * ey);
-              if (e < 80) g.seg(x, y, x + ex, y + ey, 2 * d + 4 + o * 2, col, 0.085 * a * Math.min(1, 9 / (e + 1)) * st * (d + 1) / (d + 2 + o), 1);
+              if (e < 34 + o) g.seg(x, y, x + ex, y + ey, 2 * d + 4 + o * 2, col, 0.085 * a * Math.min(1, 9 / (e + 1)) * st * (d + 1) / (d + 2 + o), 1);
             }
           }
           px = x; py = y;
