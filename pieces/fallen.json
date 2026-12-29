@@ -2,7 +2,8 @@
   "title": "FALLEN",
   "ja": "舞い落ちる落ち葉",
   "group": "tile",
-  "desc": "落ち葉が1枚ずつ舞い落ちて下の葉を隠しながら地面を覆い、古い葉は暗く沈んで少しずつ土に還る。押すとまわりの葉が水色に光って舞い上がり、回りながら近くに落ち直し、なぞると葉が指の向きに掃き寄せられて地面の見える道ができる。",
-  "desc_en": "Leaves drift down one by one and cover the ground, each new leaf hiding the older ones, which darken and slowly return to the soil. Press and the leaves around your finger glow cyan, fly up and spin back down nearby; drag and they are swept aside, leaving a path of bare ground.",
-  "added": "2026-11-18"
+  "desc": "木もれ日のさす地面に、もみじやイチョウの葉が回りながら舞い落ちて重なっていく。古い葉は茶色く沈んで土に還り、ときどき風が何枚かを吹き上げる。押すとまわりの葉が舞い上がって近くに落ち直し、なぞると葉が両側へ掃き寄せられて、土と苔の見える道ができる。",
+  "desc_en": "Maple, ginkgo and other leaves spin down and pile up on ground dappled with sunlight. Older leaves turn brown and return to the soil, and now and then a gust lifts a few. Press and the leaves around your finger fly up and land nearby; drag and they are swept to both sides, leaving a path of bare soil and moss.",
+  "added": "2026-11-18",
+  "updated": "2026-12-29"
 }

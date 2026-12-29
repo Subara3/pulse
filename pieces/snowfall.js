@@ -71,14 +71,14 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
 
     /* 木: 下の段から上へ重ねて描く。段ごとに左右の枝と、手前へ出た枝 */
     function makeTree(x, base, h) {
-      var t = { x: x, base: base, h: h, b: [], sway: rnd(0, TAU) }, n = 11;
+      var t = { x: x, base: base, h: h, b: [], sway: rnd(0, TAU) }, n = 9;
       for (var i = 0; i < n; i++) {
-        var u = i / (n - 1), y = base - h * (0.12 + 0.84 * Math.pow(u, 0.92)), L = h * (0.31 * Math.pow(1 - u, 0.86) + 0.035);
+        var u = i / (n - 1), y = base - h * (0.12 + 0.84 * Math.pow(u, 0.92)), L = h * (0.32 * Math.pow(1 - u, 0.9) + 0.045);
         var as = [0.36, Math.PI - 0.36, 0.86, Math.PI - 0.86, Math.PI / 2 + rnd(-0.2, 0.2)];
         for (var k = 0; k < (i > n - 3 ? 4 : 5); k++) {
           var a = as[k] + rnd(-0.07, 0.07), len = L * (k < 2 ? 1 : k < 4 ? 0.84 : 0.6) * rnd(0.92, 1.08), pr = [];
-          for (var q = 0; q < 6; q++) pr.push(rnd(0.75, 1.2));
-          t.b.push({ y: y + (k < 2 ? 0 : L * 0.05), a: a, l: len, art: k < 2 ? i % 2 : 2 + i % 2, side: Math.cos(a) >= 0 ? 1 : -1, w: rnd(0.25, 0.95), max: rnd(0.95, 1.25), pr: pr,
+          for (var q = 0; q < 6; q++) pr.push(rnd(0.5, 1.3));
+          t.b.push({ y: y + (k < 2 ? 0 : L * 0.05), a: a, l: len, art: k < 2 ? i % 2 : 2 + i % 2, side: Math.cos(a) >= 0 ? 1 : -1, front: k === 4, w: rnd(0.08, 0.85), max: rnd(0.95, 1.25), pr: pr,
             bend: 0, vb: 0, out: 0, heat: 0, tx: 0, ty: 0, rate: rnd(0.7, 1.3) });
         }
       }
@@ -86,12 +86,20 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     }
     function puffs(x, b, x0, y0, a, dx, dy, scale) {
       x.beginPath();
-      for (var q = 0; q < 6; q++) {
-        var u = 0.2 + q * 0.155, r = b.l * 0.085 * scale * Math.sqrt(Math.min(1.3, b.w)) * b.pr[q] * (1.25 - 0.55 * Math.abs(u - 0.5)) + 0.5;
+      /* すき間なく重ねて、ひと続きのこんもりした雪にする。手前に出た枝は先のほうだけ */
+      var n = 14, from = b.front ? 0.5 : 0.16, full = Math.sqrt(Math.min(1.3, b.w));
+      for (var q = 0; q < n; q++) {
+        var v = q / (n - 1), u = from + (0.98 - from) * v, pi = Math.floor(v * 4.99), pf = v * 4.99 - pi;
+        var lump = b.pr[pi] + (b.pr[pi + 1] - b.pr[pi]) * pf * pf * (3 - 2 * pf);
+        var r = b.l * (b.front ? 0.125 : 0.092) * scale * full * lump * Math.pow(Math.sin(Math.PI * (0.1 + 0.84 * v)), 0.6);
         var px = x0 + Math.cos(a) * b.l * u + dx * r, py = y0 + Math.sin(a) * b.l * u - r * 0.35 + dy * r;
-        x.moveTo(px + r, py); x.ellipse(px, py, r * 1.18, r * 0.92, 0, 0, TAU);
+        x.moveTo(px + r, py); x.ellipse(px, py, r * 1.2, r * 0.85, 0, 0, TAU);
       }
       x.fill();
+      /* 雪が薄いうちも粒の並びに見えないよう、芯を 1 本通す */
+      x.strokeStyle = x.fillStyle; x.lineCap = 'round'; x.lineWidth = b.l * 0.13 * scale * full; x.beginPath();
+      x.moveTo(x0 + Math.cos(a) * b.l * (from + 0.06) + dx * r, y0 + Math.sin(a) * b.l * (from + 0.06) + (dy - 0.35) * b.l * 0.08 * full);
+      x.lineTo(x0 + Math.cos(a) * b.l * 0.93 + dx * r, y0 + Math.sin(a) * b.l * 0.93 + (dy - 0.35) * b.l * 0.08 * full); x.stroke();
     }
     function drawTree(x, t, sway) {
       var i, b, a, sx = t.h / 720;
@@ -121,8 +129,8 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       hg.addColorStop(0, S.mixc(1, 6, 0.25, 0.5 - k * 0.2)); hg.addColorStop(1, S.mixc(1, 2, 0.5, 0.72 - k * 0.24));
       bx.fillStyle = hg; bx.fillRect(0, 0, W, H); bx.globalCompositeOperation = 'source-over';
     }
-    var trees = (W > H ? [[0.5, 0.955, 0.74], [0.14, 0.975, 0.96], [0.83, 0.985, 0.9]] : [[0.8, 0.93, 0.6], [0.34, 0.965, 0.8]]).map(function (q) {
-      return makeTree(q[0] * W, q[1] * H, Math.min(q[2] * H, W * 1.25));
+    var trees = (W > H ? [[0.5, 0.955, 0.74], [0.14, 0.975, 0.96], [0.83, 0.985, 0.9]] : [[0.84, 0.92, 0.62], [0.33, 0.965, 0.84]]).map(function (q) {
+      return makeTree(q[0] * W, q[1] * H, Math.min(q[2] * H, W * 1.75));
     });
 
     /* 地面の雪 */
@@ -190,7 +198,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         var gg = c.createLinearGradient(0, H * 0.86, 0, H);
         gg.addColorStop(0, S.mixc(5, 2, 0.16)); gg.addColorStop(0.35, S.mixc(5, 6, 0.55)); gg.addColorStop(1, S.mixc(6, 1, 0.6));
         c.fillStyle = gg; c.beginPath(); c.moveTo(-10, H + 5);
-        for (i = 0; i < NG; i++) { G[i] += (G0[i] - G[i]) * dt * 0.05; c.lineTo(i * GS, H - G[i]); }
+        for (i = 0; i < NG; i++) { G[i] += (G0[i] - G[i]) * dt * 0.09; c.lineTo(i * GS, H - G[i]); }
         c.lineTo(W + 10, H + 5); c.fill();
         for (i = 1; i < NG - 1; i++) { var lap = G[i - 1] + G[i + 1] - 2 * G[i]; G[i] += lap * Math.min(0.24, dt * (Math.abs(lap) > 1 ? 7 : 0.4)); }
         c.fillStyle = S.mixc(1, 6, 0.3, 0.2);
@@ -201,7 +209,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           var q = clumps[i]; q.vy += 330 * unit * dt; q.vx += (wind * 0.3 - q.vx) * dt; q.x += q.vx * dt; q.y += q.vy * dt;
           var gy = H - (G[Math.max(0, Math.min(NG - 1, Math.round(q.x / GS)))] || 0), done = false;
           if (q.hit && q.y > q.hit.y + (q.hit.ty - q.hit.y) * Math.min(1, Math.abs(q.x - t.x) / (Math.abs(q.hit.tx - t.x) + 1)) * 0.6) { q.hit.w = Math.min(1.3, q.hit.w + q.amt * 0.7); q.hit.vb += 0.35; done = true; }
-          else if (q.y > gy) { pile(q.x, q.r * 0.55); done = true; }
+          else if (q.y > gy) { pile(q.x, q.r * 0.16); done = true; }
           if (done) { for (k = 0; k < 3; k++) puffDust(q.x, q.y, 34, q.hot); clumps.splice(i, 1); continue; }
           g.disc(q.x + q.r * 0.15, q.y + q.r * 0.25, q.r, S.pal[6], 0.9); g.disc(q.x - q.r * 0.1, q.y - q.r * 0.1, q.r * 0.8, q.hot ? S.pal[7] : S.pal[5], 1);
           if (Math.random() < dt * 9) puffDust(q.x, q.y, 8, q.hot);
@@ -210,7 +218,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           var d = dust[i]; d.t += dt; if (d.t > d.life) { dust.splice(i, 1); continue; }
           d.vx += (wind * 0.5 - d.vx) * dt * 1.4; d.vy += (16 - d.vy) * dt * 1.4; d.x += d.vx * dt; d.y += d.vy * dt;
           var u = d.t / d.life;
-          g.dot(d.x, d.y, d.r * (1 + u * 1.6), S.pal[d.hot ? 7 : 5], 0.16 * (1 - u) * Math.min(1, u * 8));
+          g.dot(d.x, d.y, d.r * (1 + u * 1.6), S.pal[d.hot ? 7 : 5], 0.07 * (1 - u) * Math.min(1, u * 8));
           if (d.hot) g.dot(d.x, d.y, 1.8, S.pal[7], 0.9 * (1 - u));
         }
         /* 降る雪。手前ほど大きく速い */
@@ -225,7 +233,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           fx[i] += (wind * (0.4 + z) + Math.sin(S.t * 0.8 + fp[i]) * 12 + ex[i]) * dt; fy[i] += ((24 + 74 * z) * unit + ey[i]) * dt;
           if (fy[i] > H + 8) { fy[i] = -8; fx[i] = rnd(-0.1, 1) * W; }
           if (fx[i] > W + 12) fx[i] -= W + 24; if (fx[i] < -12) fx[i] += W + 24;
-          g.dot(fx[i], fy[i], (1.5 + 5.5 * z * z) * Math.max(0.8, unit), S.pal[5], 0.75 - 0.42 * z, 0.4 + 0.6 * z);
+          g.dot(fx[i], fy[i], (1.5 + 3.6 * z * z) * Math.max(0.8, unit), S.pal[5], 0.75 - 0.42 * z, 0.4 + 0.6 * z);
         }
         for (k = 0; k < S.ptr.length; k++) g.dot(S.ptr[k].x, S.ptr[k].y, 120 * unit, S.pal[7], 0.1);
       },

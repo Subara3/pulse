@@ -2,7 +2,8 @@
   "title": "SNOWFALL",
   "ja": "もみの木に積もる雪",
   "group": "grow",
-  "desc": "もみの木の枝に雪が降り積もって丸く盛り上がり、重くなった枝はしなって雪を塊で落とし、塊は下の枝に積もり直すか地面の雪になる。押すとまわりの枝が揺れて雪が水色に光りながら落ち、なぞると降る雪が指の向きに流され、触れた枝から雪が払い落とされる。",
-  "desc_en": "Snow settles on the branches of fir trees and builds up into rounded caps; when a branch gets too heavy it bends and drops its snow in clumps, which land on the branches below or pile up on the ground. Press and the nearby branches shake, dropping their snow as it glows cyan; drag and the falling snow is swept along with your finger, and the branches you brush are shaken clean.",
-  "added": "2026-12-02"
+  "desc": "夕暮れの空の下、もみの木の枝に雪が降り積もって盛り上がっていく。重くなった枝はしなって雪を塊で落とし、塊は下の枝に積もり直すか地面の雪になる。押すとまわりの枝が揺れて雪が金色に光りながら落ち、なぞると降る雪が指の向きに流され、触れた枝から雪が払い落とされる。",
+  "desc_en": "Under a dusk sky, snow settles on the branches of fir trees and builds up. When a branch gets too heavy it bends and drops its snow in clumps, which land on the branches below or on the ground. Press and the nearby branches shake, dropping snow that glows gold; drag and the falling snow is swept along with your finger, and the branches you brush are shaken clean.",
+  "added": "2026-12-02",
+  "updated": "2026-12-29"
 }

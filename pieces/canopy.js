@@ -33,6 +33,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     /* 花の色を先に作っておく（桃色 → 淡い桃色 → 白） */
     var BC = [];
     for (i = 0; i < 8; i++) BC.push(i < 5 ? S.mix(3, 4, i / 4) : S.mix(4, 5, (i - 4) / 3));
+    var TWIG = S.mix(2, 1, 0.2);
     var push = [];   // 指が枝を押しのける力: {id, x, y, st, rel}
     var moon = [W * 0.5 + U * 0.16, H * 0.5 - U * 0.12];
 
@@ -160,7 +161,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           if (t.tier !== tier || t.alpha <= 0) continue;
           c.globalAlpha = Math.max(0, t.alpha) * (tier ? 1 : 0.8);
           for (var pass = 0; pass < 2; pass++) {
-            for (var b = NBK - 1; b >= (pass ? 4 : 0); b--) {
+            for (var b = NBK - 1; b >= (pass ? 4 : 3); b--) {
               var lw = 0.7 * Math.pow(1.75, b + 0.5);
               c.beginPath();
               for (i = 0; i < NN; i++) {
@@ -172,12 +173,23 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
                 else { c.moveTo(sx, sy); c.lineTo(t.X[i], t.Y[i]); }
               }
               c.lineWidth = pass ? lw * 0.3 : lw;
-              c.strokeStyle = pass ? S.mixc(7, 6, 0.25, tier ? 0.7 : 0.35) : tier ? S.mixc(2, 0, 0.1) : S.mixc(2, 1, 0.45);
+              c.strokeStyle = pass ? S.mixc(7, 6, 0.25, tier ? 0.4 : 0.2) : tier ? S.mixc(2, 0, 0.1) : S.mixc(2, 1, 0.45);
               c.stroke();
             }
           }
         }
         c.globalAlpha = 1;
+        /* 数の多い細い枝は、光の層の塗りでまとめて描く */
+        for (k = 0; k < NT; k++) {
+          t = trees[k];
+          if (t.alpha <= 0) continue;
+          for (i = 1; i < NN; i++) {
+            if (t.bk[i] > 2) continue;
+            var pi = (i - 1) >> 1;
+            if (t.X[pi] === t.X[i] && t.Y[pi] === t.Y[i]) continue;
+            g.bar(t.X[pi], t.Y[pi], t.X[i], t.Y[i], 0.7 * Math.pow(1.75, t.bk[i] + 0.5), TWIG, t.alpha * (t.tier ? 1 : 0.8));
+          }
+        }
         /* 花 */
         var np = push.length, R2 = U * U * 0.05;
         for (k = 0; k < NT; k++) {
