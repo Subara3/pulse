@@ -22,6 +22,7 @@ function pulseIcon(string $n): string
         'sliders' => '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
         'sound' => '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/>',
         'play' => '<path d="M7 4.5v15l12-7.5z"/>',
+        'check' => '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
         'x' => '<path d="M6 6l12 12M18 6L6 18"/>',
         'up' => '<path d="M5 15l7-7 7 7"/>',
         'search' => '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
@@ -41,7 +42,10 @@ function pulseIcon(string $n): string
     <a href="contents.php" data-act="browse">一覧</a>
     <button type="button" data-act="flow" aria-pressed="false"><?= pulseIcon('play') ?><span>流す</span></button>
     <a href="about.php">PULSE について</a>
-    <button type="button" class="ic" data-act="sound" aria-label="音" aria-pressed="false"><?= pulseIcon('sound') ?></button>
+    <span class="snd" id="snd">
+      <button type="button" class="ic" data-act="sound" aria-label="音" aria-pressed="false"><?= pulseIcon('sound') ?></button>
+      <span class="vol"><input type="range" id="vol" min="0" max="1" step="0.01" aria-label="音量"></span>
+    </span>
   </nav>
 </header>
 
@@ -57,6 +61,8 @@ function pulseIcon(string $n): string
   <button type="button" class="plate-ja" id="plJa" aria-expanded="false" aria-controls="plDesc"><span><?= $esc($cur['ja']) ?></span><?= pulseIcon('next') ?></button>
   <p class="plate-desc" id="plDesc"><?= $esc($cur['text']) ?></p>
 </section>
+
+<div class="ghost" id="ghost" aria-hidden="true"></div>
 
 <nav class="rail" aria-label="作品の操作">
   <button type="button" data-act="prev" aria-label="前の作品"><?= pulseIcon('prev') ?></button>
@@ -81,6 +87,10 @@ function pulseIcon(string $n): string
 <?php foreach ($PULSE_COLLECTIONS as $key => $col): if (empty($byGroup[$key])) continue; ?>
       <button type="button" data-g="<?= $key ?>"><?= $esc($col['name']) ?></button>
 <?php endforeach; ?>
+<?php if (array_filter($works, fn($w) => $w['isNew'])): ?>
+      <button type="button" data-g="new">新作</button>
+<?php endif; ?>
+      <button type="button" data-g="unseen">まだ見ていない</button>
       <button type="button" data-g="fav"><?= pulseIcon('star') ?>お気に入り</button>
     </div>
   </div>
@@ -98,9 +108,9 @@ function pulseIcon(string $n): string
     </div>
     <div class="tiles">
 <?php foreach ($ordered as $i => $w): $th = pulseThumb($w['page']); ?>
-      <div class="tile<?= $i === 0 ? ' tile--big' : '' ?>" data-n="<?= $w['page'] ?>" data-g="<?= $key ?>" data-a="<?= $esc($w['added'] ?? '') ?>" data-k="<?= $esc(mb_strtolower($w['title'] . ' ' . $w['ja'] . ' ' . pulseLead($w['text']) . ' ' . $col['name'])) ?>">
+      <div class="tile<?= $i === 0 ? ' tile--big' : '' ?>" data-n="<?= $w['page'] ?>" data-g="<?= $key ?>"<?= $w['isNew'] ? ' data-new' : '' ?> data-a="<?= $esc($w['added'] ?? '') ?>" data-k="<?= $esc(mb_strtolower($w['title'] . ' ' . $w['ja'] . ' ' . pulseLead($w['text']) . ' ' . $col['name'])) ?>">
         <a href="<?= $w['page'] ?>.php" data-t="<?= $esc($w['title']) ?>" data-j="<?= $esc($w['ja']) ?>">
-          <span class="tile-img"><?php if ($th): ?><img src="<?= $th ?>" alt="" width="640" height="336" loading="lazy" decoding="async"><?php endif; ?></span>
+          <span class="tile-img"><?php if ($th): ?><img src="<?= $th ?>" alt="" width="640" height="336" loading="lazy" decoding="async"><?php endif; ?><span class="tile-seen" role="img" aria-label="見た作品"><?= pulseIcon('check') ?></span></span>
           <span class="tile-cap"><b><?= $esc($w['title']) ?></b><i><?= $esc($w['ja']) ?></i><?php if ($i === 0): ?><span class="tile-lead"><?= $esc(pulseLead($w['text'])) ?></span><?php endif; ?></span>
           <?php if ($w['isNew']): ?><em class="tile-new">NEW</em><?php endif; ?>
         </a>

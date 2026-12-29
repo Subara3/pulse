@@ -429,9 +429,13 @@
   PULSE.MOODS = MOODS;
 
   /* ---------------------------------------------------- 画面から使う窓口 */
-  var KEY = 'pulse_audio', choice = null, eng = null, ctx = null, timer = 0, listeners = [], pending = null, VOL = 1.25;
+  var KEY = 'pulse_audio', choice = null, eng = null, ctx = null, timer = 0, listeners = [], pending = null, FULL = 1.25, VOL = FULL, level = 0.8;
   try { choice = localStorage.getItem(KEY); } catch (e) {}
   if (choice !== 'on' && choice !== 'off') choice = null;
+  try { var lv = parseFloat(localStorage.getItem('pulse_vol')); if (lv >= 0 && lv <= 1) level = lv; } catch (e) {}
+  /* 耳に自然な上がり方にする。0.8 で元の大きさ */
+  function gainOf(v) { return FULL * Math.pow(v / 0.8, 2); }
+  VOL = gainOf(level);
   var off = /[?&](shot|preview)=1/.test(location.search);
 
   function emit() { listeners.forEach(function (f) { try { f(choice); } catch (e) {} }); }
@@ -464,6 +468,12 @@
       fade(0.0001);
       if (ctx) setTimeout(function () { if (choice === 'off' && ctx.state === 'running') ctx.suspend(); }, 1600);
       emit();
+    },
+    volume: function (v) {
+      if (v === undefined) return level;
+      level = Math.max(0, Math.min(1, v)); VOL = gainOf(level);
+      try { localStorage.setItem('pulse_vol', String(level)); } catch (e) {}
+      if (eng && choice === 'on') eng.master.gain.setTargetAtTime(Math.max(0.0001, VOL), ctx.currentTime, 0.06);
     },
     toggle: function () { if (choice === 'on') api.disable(); else api.enable(); },
     setPiece: function (name, m) { pending = [name, m]; if (eng) eng.setPiece(name, m); },

@@ -158,6 +158,8 @@
     syncFav();
     $$('.tile.is-cur').forEach(function (t) { t.classList.remove('is-cur'); });
     if (info[name]) info[name].tile.classList.add('is-cur');
+    markSeen(name);
+    ghostStop(); if (!touched) ghostLater(2600);
   }
 
   /** 別の作品へ移る */
@@ -197,6 +199,48 @@
     if (n !== cur) go(n, { push: false, stay: true });
   });
 
+  /* ------------------------------------------------------------ 見た作品 */
+  var seen = store('pulse_seen'); if (!Array.isArray(seen)) seen = [];
+  seen.forEach(function (n) { if (info[n]) info[n].tile.classList.add('is-seen'); });
+  function markSeen(name) {
+    if (!info[name] || seen.indexOf(name) >= 0) return;
+    seen.push(name); store('pulse_seen', seen);
+    info[name].tile.classList.add('is-seen');
+  }
+
+  /* ------------------------------------------------------------ 見えない指
+     まだ一度も触っていない人には、作品をひとりでになぞって見せる。触ったら二度と出さない */
+  var touched = store('pulse_touched') === 1, ghostEl = $('#ghost'), ghostT = 0, ghostRaf = 0, ghostN = 0;
+  function ghostAt(x, y) { ghostEl.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
+  function ghostStop() {
+    clearTimeout(ghostT); cancelAnimationFrame(ghostRaf); ghostRaf = 0;
+    ghostEl.classList.remove('is-on'); stage.ghost('up');
+  }
+  function ghostLater(ms) { clearTimeout(ghostT); ghostT = setTimeout(ghostPlay, ms); }
+  function ghostPlay() {
+    if (touched || flowOn) return;
+    if (document.hidden || body.classList.contains('is-browsing') || !stage.running || busy) { ghostLater(2000); return; }
+    var W = window.innerWidth, H = window.innerHeight, dir = ghostN++ % 2 ? -1 : 1, t0 = performance.now(), LEN = 3000, pressed = false;
+    function pos(u) {
+      var e = u * u * (3 - 2 * u);
+      return [W * (0.5 + dir * (e - 0.5) * (W > H ? 0.36 : 0.56)), H * (0.44 + 0.11 * Math.sin(e * 6.28))];
+    }
+    var q = pos(0); ghostAt(q[0], q[1]); ghostEl.classList.add('is-on');
+    (function run(now) {
+      var t = Math.max(0, now - t0 - 450);          // 輪が見えてから押す
+      if (t > 0 && !pressed) { pressed = true; stage.ghost('down', q[0], q[1]); }
+      var u = Math.min(1, Math.max(0, (t - 350) / LEN));
+      q = pos(u); ghostAt(q[0], q[1]);
+      if (pressed && u > 0) stage.ghost('move', q[0], q[1]);
+      if (u >= 1) { ghostStop(); ghostLater(6500); return; }
+      ghostRaf = requestAnimationFrame(run);
+    })(t0);
+  }
+  canvas.addEventListener('pointerdown', function () {
+    if (touched) return;
+    touched = true; store('pulse_touched', 1); ghostStop();
+  }, true);
+
   /* ------------------------------------------------------------ お気に入り */
   function favs() { var f = store('pulse_fav'); return Array.isArray(f) ? f : []; }
   var favBtn = $('[data-act="fav"]');
@@ -220,7 +264,7 @@
     flowBtn.setAttribute('aria-pressed', on);
     body.classList.toggle('is-flow', on);
     if (on) {
-      toTop(); openPanel(false);
+      toTop(); openPanel(false); ghostStop();
       if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (w) { wake = w; }, function () {});
       flowT = setTimeout(flowNext, FLOW_SEC * 1000);
     } else if (wake) { wake.release(); wake = null; }
@@ -233,14 +277,26 @@
 
   /* ------------------------------------------------------------ 音 */
   var soundBtn = $('[data-act="sound"]'), ask = $('#soundAsk');
-  function syncSound() { soundBtn.setAttribute('aria-pressed', !!(music && music.isOn())); }
+  var snd = $('#snd'), vol = $('#vol'), volT = 0;
+  function syncSound() { var on = !!(music && music.isOn()); soundBtn.setAttribute('aria-pressed', on); snd.classList.toggle('is-on', on); }
+  /* 鳴らした直後は、触れる端末でも音量が見えるように少しのあいだ出しておく */
+  function showVol() { snd.classList.add('is-open'); clearTimeout(volT); volT = setTimeout(function () { snd.classList.remove('is-open'); }, 4000); }
   if (music) {
     music.onChange(syncSound); syncSound();
-    if (music.state() === null) ask.hidden = false;
+    vol.value = music.volume();
+    vol.addEventListener('input', function () { music.volume(+vol.value); showVol(); });
+    /* 音のことは、一度触ってから聞く */
+    if (music.state() === null) {
+      var askOnce = function () {
+        ['pointerup', 'pointercancel'].forEach(function (k) { canvas.removeEventListener(k, askOnce); });
+        setTimeout(function () { if (music.state() === null) { ask.hidden = false; awake(); } }, 900);
+      };
+      ['pointerup', 'pointercancel'].forEach(function (k) { canvas.addEventListener(k, askOnce); });
+    }
     ask.addEventListener('click', function (e) {
       var v = e.target.getAttribute && e.target.getAttribute('data-sound');
       if (!v) return;
-      if (v === 'on') music.enable(); else music.disable();
+      if (v === 'on') { music.enable(); showVol(); } else music.disable();
       ask.hidden = true;
     });
     stage.onPointer = function (kind, p) {
@@ -267,7 +323,7 @@
       case 'full': if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); break;
       case 'panel': openPanel(panel.hidden); break;
       case 'flow': flow(!flowOn); break;
-      case 'sound': if (music) { music.toggle(); ask.hidden = true; } break;
+      case 'sound': if (music) { music.toggle(); ask.hidden = true; if (music.isOn()) showVol(); } break;
       case 'browse': e.preventDefault(); $('#browse').scrollIntoView({ behavior: 'smooth' }); break;
       case 'top': toTop(); break;
     }
@@ -289,15 +345,15 @@
     else if (e.key === 'f') toggleFav(cur);
   });
 
-  /* しばらく触らなければ、文字と操作を消す。なぞっている間も消す */
-  var idleT = 0, dragT = 0;
+  /* しばらく触らなければ、文字と操作を消す。なぞっている間も消す。まだ一度も触っていない人には、消さずに見せておく */
+  var idleT = 0, dragT = 0, canHover = !!(window.matchMedia && matchMedia('(hover: hover)').matches);
   function awake() {
     body.classList.remove('is-idle');
     clearTimeout(idleT);
     idleT = setTimeout(function () {
-      if (!panel.hidden || !ask.hidden || document.activeElement && document.activeElement !== body && document.activeElement.matches('input')) { awake(); return; }
+      if ((!touched && !flowOn) || snd.classList.contains('is-open') || (!flowOn && canHover && $('.top:hover, .plate:hover, .rail:hover')) || !panel.hidden || !ask.hidden || document.activeElement && document.activeElement !== body && document.activeElement.matches('input')) { awake(); return; }
       body.classList.add('is-idle');
-    }, flowOn ? 2200 : 4200);
+    }, flowOn ? 3500 : 8000);
   }
   ['pointermove', 'pointerdown', 'keydown', 'focusin'].forEach(function (k) {
     document.addEventListener(k, function (e) {
@@ -323,11 +379,19 @@
 
   var q = $('#q'), filterG = '', none = $('#none');
   function applyFilter() {
-    var words = (q.value || '').toLowerCase().split(/\s+/).filter(Boolean), f = filterG === 'fav' ? favs() : null, any = false;
+    var words = (q.value || '').toLowerCase().split(/\s+/).filter(Boolean), any = false;
+    var f = filterG === 'fav' ? favs() : null;
+    function inG(t) {
+      if (!filterG) return true;
+      if (f) return f.indexOf(t.getAttribute('data-n')) >= 0;
+      if (filterG === 'new') return t.hasAttribute('data-new');
+      if (filterG === 'unseen') return !t.classList.contains('is-seen');
+      return t.getAttribute('data-g') === filterG;
+    }
     $$('.room').forEach(function (room) {
       var shown = 0;
       $$('.tile', room).forEach(function (t) {
-        var ok = (!filterG || (f ? f.indexOf(t.getAttribute('data-n')) >= 0 : t.getAttribute('data-g') === filterG));
+        var ok = inG(t);
         if (ok && words.length) { var k = t.getAttribute('data-k'); ok = words.every(function (w) { return k.indexOf(w) >= 0; }); }
         t.hidden = !ok; if (ok) shown++;
       });

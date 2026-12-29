@@ -376,8 +376,29 @@
     var self = this, cv = this.canvas;
     function find(id) { for (var i = 0; i < self.ptrs.length; i++) if (self.ptrs[i].id === id) return self.ptrs[i]; return null; }
     function xy(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    /* 見えない指: まだ誰も触っていないとき、枠（shell）が代わりになぞって見せる。音は鳴らさない */
+    this.ghost = function (kind, x, y) {
+      var p = find('ghost'), pr = self.primary;
+      if (kind === 'down') {
+        if (p || self.ptrs.length || !self.inst) return;
+        p = { id: 'ghost', x: x, y: y, px: x, py: y, dx: 0, dy: 0, vx: 0, vy: 0, x0: x, y0: y, t0: self.t || 0, tm: performance.now(), down: true };
+        self.ptrs.push(p); pr.x = x; pr.y = y; pr.down = 1; pr.vx = 0; pr.vy = 0;
+        self.call('down', p);
+      } else if (p && kind === 'move') {
+        var now = performance.now(), dt = Math.max(1, now - p.tm) / 1000;
+        p.px = p.x; p.py = p.y; p.dx = x - p.x; p.dy = y - p.y; p.x = x; p.y = y; p.tm = now;
+        p.vx += (p.dx / dt - p.vx) * 0.5; p.vy += (p.dy / dt - p.vy) * 0.5;
+        pr.x = x; pr.y = y; pr.vx = p.vx; pr.vy = p.vy;
+        self.call('drag', p);
+      } else if (p && kind === 'up') {
+        p.down = false; self.ptrs.splice(self.ptrs.indexOf(p), 1);
+        if (!self.ptrs.length) pr.down = 0;
+        self.call('up', p);
+      }
+    };
     cv.addEventListener('pointerdown', function (e) {
       if (e.button > 0) return;
+      self.ghost('up');
       var q = xy(e);
       if (self.ptrs.length >= 5 || find(e.pointerId)) return;
       var p = { id: e.pointerId, x: q[0], y: q[1], px: q[0], py: q[1], dx: 0, dy: 0, vx: 0, vy: 0, x0: q[0], y0: q[1], t0: self.t || 0, tm: performance.now(), down: true };

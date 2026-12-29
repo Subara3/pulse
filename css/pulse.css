@@ -65,6 +65,20 @@ body.is-shot { overflow: hidden; }
   .top-nav a, .top-nav button { padding: .4rem .62rem; }
 }
 
+/* 音量。音のボタンの下に出る */
+.snd { position: relative; display: inline-flex; }
+.vol { position: absolute; top: 100%; right: 0; padding-top: .7rem; opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+.vol input { -webkit-appearance: none; appearance: none; display: block; width: 9.5rem; height: 2.3rem; margin: 0; padding: 0 1rem; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); cursor: pointer; }
+.snd.is-on:hover .vol, .snd.is-on:focus-within .vol, .snd.is-on.is-open .vol { opacity: 1; visibility: visible; }
+.vol input::-webkit-slider-runnable-track { height: 2px; background: var(--line-2); }
+.vol input::-moz-range-track { height: 2px; background: var(--line-2); }
+.vol input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6px; border-radius: 50%; background: var(--ac); border: 0; }
+.vol input::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--ac); border: 0; }
+
+/* 見えない指が触れているところの、うすい輪 */
+.ghost { position: fixed; z-index: 5; left: -1.6rem; top: -1.6rem; width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .75); background: rgba(255, 255, 255, .1); box-shadow: 0 0 22px rgba(255, 255, 255, .22); opacity: 0; pointer-events: none; transition: opacity .35s; }
+.ghost.is-on { opacity: .8; }
+
 /* 音を鳴らすかを 1 度だけ聞く */
 .sound-ask { position: fixed; z-index: 31; top: calc(var(--pad) + 3.4rem); right: var(--pad); display: flex; align-items: center; gap: .5rem; padding: .55rem .6rem .55rem 1rem; border-radius: 14px; font-size: .84rem; animation: rise .4s var(--ease) both; }
 .sound-ask button { padding: .38rem .9rem; border-radius: 999px; border: 1px solid var(--line-2); font-size: .8rem; transition: background .2s, color .2s; }
@@ -165,6 +179,11 @@ body.is-flow #stickyAd { display: none; }
 .tile a:hover b { color: var(--ac); }
 .tile-lead { display: block; font-size: .8rem; color: var(--dim); margin-top: .5rem; line-height: 1.7; }
 .tile-new { position: absolute; top: .55rem; left: .55rem; font-family: var(--f-lat); font-style: normal; font-size: .6rem; font-weight: 700; letter-spacing: .16em; padding: .18rem .5rem; border-radius: 999px; background: var(--text); color: var(--ink); }
+/* 見た作品の印 */
+.tile-img { position: relative; }
+.tile-seen { position: absolute; right: .5rem; bottom: .5rem; width: 1.35rem; height: 1.35rem; display: none; place-items: center; border-radius: 50%; background: rgba(7, 8, 11, .72); color: var(--text); }
+.tile-seen svg { width: .8rem; height: .8rem; }
+.tile.is-seen .tile-seen { display: grid; }
 .tile-fav { position: absolute; top: .4rem; right: .4rem; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: rgba(7, 8, 11, .6); color: var(--text); opacity: 0; transition: opacity .2s, color .2s; }
 .tile:hover .tile-fav, .tile-fav:focus-visible, .tile-fav[aria-pressed="true"] { opacity: 1; }
 .tile-fav[aria-pressed="true"] { color: #ffd166; }
