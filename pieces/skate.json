@@ -2,7 +2,8 @@
   "title": "SKATE",
   "ja": "スケートの滑り跡",
   "group": "curve",
-  "desc": "氷のリンクをスケーターが何人も滑り、弧や8の字や渦巻きを描く。曲がったところには何本もの細い線と薄い膜でできた幅のある跡が扇の形に残り、整氷車がそれを帯の形に消していく。押すとそこでスケーターが回りはじめ、まわりのスケーターが水色になって指のまわりを滑り、なぞるとスケーターが指についてきて水色の跡を残す。",
-  "desc_en": "Skaters glide across an ice rink in arcs, figure-eights and spirals. Every turn leaves a wide mark of fine lines and thin film that fans out on the ice, until a resurfacer wipes it away in a band. Press and a skater starts spinning there while those nearby turn cyan and circle your finger; drag and the skater follows, leaving a cyan trail.",
-  "added": "2026-11-29"
+  "desc": "色とりどりの電球がともる夜のリンクを、大勢のスケーターが滑っている。弧や8の字や渦巻きの跡が氷に細い溝になって残り、電球の色を受けて光る。黄色い整氷車が通ると、跡は帯の形に消える。押すとそこにスポットライトがあたって新しいスケーターが回りはじめ、まわりの人も集まってくる。なぞると指についてきて、太い跡を残す。",
+  "desc_en": "Skaters glide across a rink at night under coloured bulbs. Their arcs, figure-eights and spirals stay in the ice as fine grooves that catch the light, until a yellow resurfacer wipes them away in a band. Press and a spotlight falls there as a new skater starts to spin and others gather round; drag and the skater follows your finger, leaving a wide trail.",
+  "added": "2026-11-29",
+  "updated": "2026-12-29"
 }

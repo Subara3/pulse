@@ -2,7 +2,8 @@
   "title": "RINGS",
   "ja": "惑星の環",
   "group": "force",
-  "desc": "惑星のまわりを何万もの小さな粒が回って斜めから見た何本もの環になり、環の中を回る小さな月のそばでは環の線がよけて曲がる。押すとそこに水色の月が置かれてまわりの環が円くよけ、なぞると月が指についてきて環に溝が引かれ、離すと溝が波打ちながら閉じていく。",
-  "desc_en": "Tens of thousands of small grains circle a planet as many rings seen at a slant, and the ring lines bend out of the way around the small moons orbiting inside them. Press to drop a cyan moon and the rings part around it, or drag and the moon follows your finger, cutting a groove that ripples shut after you let go.",
-  "added": "2026-12-20"
+  "desc": "青緑の縞の惑星を、銅色の細い環が何百本も重なって囲んでいる。環の粒は内側ほど速く回り、環の中を回る小さな月のそばでは環がよけて曲がる。押すとそこに桃色に光る月が置かれてまわりの環が円くよけ、なぞると月が指についてきて環に溝が引かれ、離すと溝が波打ちながら閉じていく。",
+  "desc_en": "Hundreds of thin copper rings circle a planet banded in blue-green. The grains nearer the planet travel faster, and the rings bend out of the way around the small moons orbiting inside them. Press to place a glowing pink moon and the rings part around it; drag and the moon follows your finger, cutting a groove that ripples shut after you let go.",
+  "added": "2026-12-20",
+  "updated": "2026-12-29"
 }

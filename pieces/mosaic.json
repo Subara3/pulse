@@ -2,7 +2,8 @@
   "title": "MOSAIC",
   "ja": "石を並べたモザイク",
   "group": "tile",
-  "desc": "小さな四角い石が、いくつかの曲線に沿って何列にも並んで床を埋めている。曲線がゆっくり動くと石の列も一緒に曲がり、ところどころで丸い列の模様が並べ直される。押すとまわりの石が水色に光って指を囲む輪の列に並び直し、なぞると指の跡に沿って石の列ができる。",
-  "desc_en": "Small square stones fill the floor in rows that follow a few curves, and as the curves slowly shift the rows bend with them while round patches of rows are laid again here and there. Press and the stones around your finger glow cyan and rearrange into rings around it; drag and a row of stones forms along your path.",
-  "added": "2026-12-04"
+  "desc": "桃色の石を敷いた床に、白や緑や金の石を輪に並べた丸い飾りがいくつもある。丸い飾りがゆっくり動くと石の列も一緒に曲がり、色の変わる石は裏返って並べ直される。押すとまわりの石が光って指を囲む輪になり、なぞると指の跡に沿って色の帯ができる。",
+  "desc_en": "A floor of pink stones holds round medallions laid in rings of white, green and gold. As the medallions slowly drift, the rows of stones bend with them, and stones that change colour flip over and are laid again. Press and the stones light up and form rings around your finger; drag to lay a coloured band along your path.",
+  "added": "2026-12-04",
+  "updated": "2026-12-29"
 }

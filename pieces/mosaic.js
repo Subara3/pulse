@@ -21,10 +21,10 @@ vec2 seek(vec2 xy, out vec2 q, out vec4 a, out vec4 m) {
     vec2 v = xy - A.xy; float c = cos(A.z), s = sin(A.z);
     v = vec2(v.x * c + v.y * s, v.y * c - v.x * s);
     vec4 r = fract(k * vec4(.7549, .5698, .3247, .9151));
-    vec2 h = vec2(A.w) * (.94 + .1 * r.xy) + v.yx * (r.zw - .5) * .22;   // 少しゆがんだ四角
+    vec2 mm = texelFetch(u_mat, t, 0).zw, h = A.w * mm * (.94 + .1 * r.xy) + v.yx * (r.zw - .5) * .22;   // 少しゆがんだ四角
     vec2 e = abs(v) - h + uSz * .07;
     float d = length(max(e, 0.)) + min(max(e.x, e.y), 0.) - uSz * .07;
-    if (d < best) { best = d; id = k; q = v / A.w; a = A; m = texelFetch(u_mat, t, 0); }
+    if (d < best) { best = d; id = k; q = v / (A.w * mm); a = A; m = texelFetch(u_mat, t, 0); }
   }
   return vec2(best, id);
 }
@@ -48,15 +48,15 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     float glass = m.x > 5.5 && m.x < 6.5 ? 1. : .4;
     c = mix(c, b * (.2 + 1.15 * dif / (1. + .22 * dist * dist)) * (.88 + .24 * n2(xy * .35 + r.xy * 40.)) + mix(b, uPal[5], .5) * sp * glass * 1.5, on);
     float g = m.y;
-    c += on * (b * 1.1 + uPal[6] * .16) * g * g * (.65 + .35 * r.x);
+    c += on * (b * .75 + uPal[6] * .07) * g * g * (.65 + .35 * r.x);
   }
   float f = exp(-dot(xy - uPtr.xy, xy - uPtr.xy) / (uSz * uSz * 26.)) * uPtr.w;
-  c += (c * 1.2 + uPal[6] * .03) * f;
+  c += (c * .55 + uPal[6] * .02) * f;
   return vec4(c, 1.);
 }`,
   make: function (S) {
     var W = S.W, H = S.H, M = Math.min(W, H), TAU = Math.PI * 2;
-    var D, CAP, N, X, Y, A, G, F, C, NC, FL, OV, AG, DE, head, next, HC, HR, pos, mat, map, md, MW, MH, ROWS;
+    var D, CAP, N, X, Y, A, G, F, C, NC, FL, OV, AG, DE, WD, head, next, HC, HR, pos, mat, map, md, MW, MH, ROWS;
     var gs = [], clock = S.rand(0, 200), autoT = 3, eD = 0, ex = 0, ey = 1, eG = null, eIn = false, users = {};
     /* 列の色。外側と内側（番号は pal） */
     var OUT = [[5, 3, 3, 6, 5, 7], [6, 7, 7, 5, 4, 3], [5, 4, 4, 3, 5, 6], [3, 6, 5, 7, 7, 5]];
@@ -103,7 +103,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         for (var j = head[z]; j >= 0; j = next[j]) { var dx = X[j] - x, dy = Y[j] - y; if (dx * dx + dy * dy < lim) return; }
       }
       var i = N++;
-      X[i] = x; Y[i] = y; A[i] = Math.atan2(ey, ex) + S.rand(-0.06, 0.06); F[i] = f; C[i] = NC[i] = tone(); FL[i] = 1; G[i] = glow(); OV[i] = AG[i] = DE[i] = 0;
+      X[i] = x; Y[i] = y; A[i] = Math.atan2(ey, ex) + S.rand(-0.06, 0.06); F[i] = f; C[i] = NC[i] = tone(); FL[i] = 1; G[i] = glow(); OV[i] = AG[i] = DE[i] = 0; WD[i] = 1;
       next[i] = head[c]; head[c] = i;
     }
     function relax(dt) {
@@ -111,7 +111,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         var x = X[i], y = Y[i]; near(x, y);
         var nx = ex, ny = ey, l = lev(), kn = Math.min(1, (5 + G[i] * 9) * dt), gl = glow();
         if (gl > G[i]) G[i] += (gl - G[i]) * Math.min(1, dt * 9); else G[i] = Math.max(0, G[i] - dt * 0.4);
-        var mx = -nx * (eD - l) * kn, my = -ny * (eD - l) * kn, fu = 0, over = false, c = cell(x, y);
+        var mx = -nx * (eD - l) * kn, my = -ny * (eD - l) * kn, fu = 0, lo = D * 1.45, hi = lo, over = false, c = cell(x, y);
         /* 色が変わる石は、いったん縮んで裏返る */
         var tn = tone(); if (tn !== NC[i]) NC[i] = tn;
         if (NC[i] !== C[i]) { FL[i] -= dt * 3.5; if (FL[i] <= 0) { FL[i] = 0; C[i] = NC[i]; } } else if (FL[i] < 1) FL[i] = Math.min(1, FL[i] + dt * 3.5);
@@ -121,10 +121,13 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
             if (j === i || DE[j]) continue;
             var dx = X[j] - x, dy = Y[j] - y, u = dy * nx - dx * ny, v = Math.abs(dx * nx + dy * ny), au = Math.abs(u);
             if (v < D * 0.55 && au < D * 0.98) fu += (u < 0 ? 1 : -1) * (D * 0.98 - au);
+            if (v < D * 0.5) { if (u < 0) { if (au < lo) lo = au; } else if (au < hi) hi = au; }
             if (au < D * 0.62 && v < D * 0.62 && AG[i] <= AG[j]) over = true;
           }
         }
-        fu *= Math.min(0.5, 2 * dt);
+        /* 列の中ですきまを均し、残ったぶんは石の幅を広げて埋める */
+        fu = (fu + (hi - lo) * 0.35) * Math.min(0.5, 2 * dt);
+        WD[i] += (Math.max(0.8, Math.min(1.42, Math.min(lo, hi) / D)) - WD[i]) * Math.min(1, dt * 5);
         X[i] = x + mx - ny * fu; Y[i] = y + my + nx * fu;
         var da = Math.atan2(ny, nx) - A[i]; da -= Math.round(da / (Math.PI / 2)) * Math.PI / 2;
         A[i] += da * Math.min(1, 5 * dt);
@@ -133,10 +136,10 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         F[i] = DE[i] ? F[i] - dt * 4 : Math.min(1, F[i] + dt * 3);
         AG[i] += dt;
       }
-      var arrs = [X, Y, A, G, F, C, NC, FL, OV, AG, DE], n = 0;
+      var arrs = [X, Y, A, G, F, C, NC, FL, OV, AG, DE, WD], n = 0;
       for (i = 0; i < N; i++) {
         if ((DE[i] && F[i] <= 0) || X[i] < -D * 1.6 || X[i] > W + D * 1.6 || Y[i] < -D * 1.6 || Y[i] > H + D * 1.6) continue;
-        if (n !== i) for (var b = 0; b < 11; b++) arrs[b][n] = arrs[b][i];
+        if (n !== i) for (var b = 0; b < 12; b++) arrs[b][n] = arrs[b][i];
         n++;
       }
       N = n;
@@ -165,7 +168,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       D = Math.max(12, Math.min(36, Math.sqrt(W * H / (5600 - S.k.size * 5000))));
       CAP = Math.ceil(W * H / (D * D) * 1.7) + 400; ROWS = Math.ceil(CAP / 64);
       var f = function () { return new Float32Array(CAP); };
-      X = f(); Y = f(); A = f(); G = f(); F = f(); C = f(); NC = f(); FL = f(); OV = f(); AG = f(); DE = f(); next = new Int32Array(CAP);
+      X = f(); Y = f(); A = f(); G = f(); F = f(); C = f(); NC = f(); FL = f(); OV = f(); AG = f(); DE = f(); WD = f(); next = new Int32Array(CAP);
       HC = Math.ceil(W / D) + 3; HR = Math.ceil(H / D) + 3; head = new Int32Array(HC * HR);
       pos = new Float32Array(ROWS * 256); mat = new Float32Array(ROWS * 256);
       MW = Math.ceil(W / D * 2) + 8; MH = Math.ceil(H / D * 2) + 8; map = new Float32Array(MW * MH); md = new Float32Array(MW * MH);
@@ -186,8 +189,12 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       var h = D * 0.5;
       for (var i = 0; i < N; i++) {
         var o = i * 4, gx = X[i] / h + 3, gy = Y[i] / h + 3, cx = Math.round(gx), cy = Math.round(gy);
-        pos[o] = X[i]; pos[o + 1] = Y[i]; pos[o + 2] = A[i]; pos[o + 3] = D * 0.44 * Math.max(0.02, F[i]) * (0.25 + 0.75 * FL[i]);
+        pos[o] = X[i]; pos[o + 1] = Y[i]; pos[o + 2] = A[i]; pos[o + 3] = D * 0.455 * Math.max(0.02, F[i]) * (0.25 + 0.75 * FL[i]);
         mat[o] = C[i]; mat[o + 1] = G[i];
+        /* 石のどちらの辺が列の向きか */
+        near(X[i], Y[i]);
+        var al = Math.abs(Math.cos(A[i]) * ex + Math.sin(A[i]) * ey) > 0.707;
+        mat[o + 2] = al ? 1 : WD[i]; mat[o + 3] = al ? WD[i] : 1;
         for (var y = Math.max(0, cy - 1); y <= Math.min(MH - 1, cy + 1); y++) for (var x = Math.max(0, cx - 1); x <= Math.min(MW - 1, cx + 1); x++) {
           var dd = (x - gx) * (x - gx) + (y - gy) * (y - gy), k = y * MW + x;
           if (dd < md[k]) { md[k] = dd; map[k] = i; }
