@@ -220,3 +220,11 @@ body.is-doc .top-nav { background: none; border-color: transparent; -webkit-back
   .logo-dot { animation: none; }
   * { transition-duration: .01s !important; }
 }
+
+/* 明るい作品の上でも題名と小さな文字が読めるように、うしろだけ淡く暗くする */
+.plate::before { content: ""; position: absolute; z-index: -1; inset: -3.2rem -5rem -2.6rem -3rem; pointer-events: none; opacity: 1; transform: none;
+  background: radial-gradient(closest-side, rgba(5, 6, 9, .62), rgba(5, 6, 9, .34) 55%, transparent); }
+.plate-where, .plate-n, .tagline { color: rgba(255, 255, 255, .86); }
+.room-head h3 { word-break: auto-phrase; text-wrap: balance; }
+@media (max-width: 1500px) { .room-head h3 { font-size: clamp(1.15rem, 1.55vw, 1.5rem); } }
+@media (max-width: 720px) { .browse { padding-top: 5.2rem; } .room-head h3 { font-size: 1.3rem; } }

@@ -348,7 +348,7 @@
     if (!d) { toast('読み込めませんでした'); return; }
     show(cur, d, location.hash);
   });
-  if (mode === 'list') { window.scrollTo(0, window.innerHeight); }
+  if (mode === 'list') { window.scrollTo(0, $('#browse').offsetTop); }
   if (/[?&]flow=1/.test(location.search)) flow(true);
   var gm = /[?&]g=([a-z]+)/.exec(location.search);
   if (gm) { var chip = $('#chips [data-g="' + gm[1] + '"]'); if (chip) chip.click(); }
