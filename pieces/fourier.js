@@ -1,7 +1,9 @@
-/* FOURIER — 円の上で円が回り、先端が図形を描く。線と円はすべて光の層。図形は大小に重ねて奥行きを出す */
+/* FOURIER — 円の上で円が回り、先端が図形を描く。図形は少しずつ回した紙の花びらのように
+   2D の面で何重にも重ね、その上に円と腕と、ペン先のなぞった線を光の層で置く */
 PULSE.piece('fourier', {
-  /*     0 地      1 紫の地    2 青紫     3 赤紫     4 金       5 白 */
-  pal: ['#06030d', '#110720', '#5a3df0', '#ff46c0', '#ffcf70', '#fff2fb'],
+  /*     0 地      1 紫の地    2 青紫     3 赤紫     4 金       5 白       6 影 */
+  pal: ['#06030d', '#110720', '#5a3df0', '#ff46c0', '#ffcf70', '#fff2fb', '#030108'],
+  ink: true,
   look: { bloom: 1.0, thr: 0.5, grain: 0.03, vig: 0.38 },
   music: { mood: 'glass', touch: 'keys' },
   ctl: [
@@ -31,7 +33,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     var curR = new Float64Array(NK), curI = new Float64Array(NK);
     var fromR = new Float64Array(NK), fromI = new Float64Array(NK), toR = new Float64Array(NK), toI = new Float64Array(NK);
     var morph = 1, morphDur = 9, hold = 30, userShape = false, shapeNo = Math.floor(Math.random() * 10);
-    var SYM = [5, 3, 7, 4, 6, 5, 8, 3, 6, 4];
+    var SYM = [5, 7, 6, 8, 5, 9, 6, 7, 4, 8];
     /* m 回対称の花: k ≡ 1 (mod m) の項だけを使う */
     function flower(outR, outI) {
       outR.fill(0); outI.fill(0);
@@ -43,10 +45,11 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         outR[k + K] += a * Math.cos(ph); outI[k + K] += a * Math.sin(ph);
       }
       put(1, 0.6, false);
-      put(1 - m, 0.14 + Math.random() * 0.2, Math.random() < 0.5);
-      put(1 + m, 0.03 + Math.random() * 0.1, Math.random() < 0.5);
-      if (Math.random() < 0.65) put(1 - 2 * m, 0.02 + Math.random() * 0.06, Math.random() < 0.5);
-      if (Math.random() < 0.35) put(1 + 2 * m, 0.01 + Math.random() * 0.03, Math.random() < 0.5);
+      var am = (0.7 + Math.random() * 0.55) / m, fl = Math.random() < 0.5;
+      put(1 - m, am, fl);
+      put(1 + m, am * (0.35 + Math.random() * 0.5), Math.random() < 0.5 ? fl : !fl);
+      if (Math.random() < 0.65) put(1 - 2 * m, (0.03 + Math.random() * 0.09) / m, Math.random() < 0.5);
+      if (Math.random() < 0.35) put(1 + 2 * m, (0.04 + Math.random() * 0.1) / m, Math.random() < 0.5);
     }
     /* 円の並び順は、移り変わりの前後で大きいほうの半径で決める（途中で順番が入れ替わらない） */
     var order = [], amp = new Float64Array(NK), nTerm = 1;
@@ -162,19 +165,35 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         var vs = view.s;
         for (j = 0; j <= DN; j++) { wp(CX + (OX[j] - view.cx) * vs, CY + (OY[j] - view.cy) * vs); OX[j] = wq[0]; OY[j] = wq[1]; }
 
-        /* 同じ図形を、少しずつ大きさを変え、少しずつ回して重ねる。内側は奥へ、外側は手前へ */
-        var tw = 0.16 * Math.sin(echoT * 0.21) + 0.05 * Math.sin(echoT * 0.083 + 1);
-        for (var gI = 16; gI >= -5; gI--) {
-          if (gI === 0) continue;
-          var sc = Math.pow(0.9, gI), ca = Math.cos(tw * gI) * sc, sa = Math.sin(tw * gI) * sc, al, lw;
-          if (gI > 0) { al = (gI % 4 === 0 ? 0.8 : 0.5) * (1 - gI / 20); lw = 1.5; mixTo(2, 3, gI % 4 === 0 ? 0.55 : 0.1, 1.2); }
-          else { al = 0.3 * (1 + gI / 7); lw = 2 - gI * 0.5; mixTo(2, 1, 0.2, 1); }
-          var x0 = CX + (OX[0] - CX) * ca - (OY[0] - CY) * sa, y0 = CY + (OX[0] - CX) * sa + (OY[0] - CY) * ca;
-          for (j = 1; j <= DN; j++) {
+        /* 同じ図形を、少しずつ大きさを変え、少しずつ回して重ねる。大きいものほど奥で暗く、芯に近いほど金に光る */
+        var tw = 0.13 * Math.sin(echoT * 0.21) + 0.05 * Math.sin(echoT * 0.083 + 1), cx2 = S.c;
+        var reach = Math.min(bw, bh) * vs * 0.5, diag = Math.hypot(W, H) * 0.5, gTop = -Math.min(13, Math.ceil(Math.log(diag / reach) / 0.15) + 2);
+        cx2.lineJoin = 'round';
+        for (var gI = gTop; gI <= 15; gI++) {
+          var sc = Math.exp(-0.15 * gI), an2 = tw * gI, ca = Math.cos(an2) * sc, sa = Math.sin(an2) * sc;
+          var R0 = Math.max(bw, bh) * vs * 0.55 * sc, dp = gI < 0 ? gI / gTop : 0, t0 = Math.max(0, gI) / 15;
+          cx2.beginPath();
+          for (j = 0; j < DN; j += 1) {
             var x1 = CX + (OX[j] - CX) * ca - (OY[j] - CY) * sa, y1 = CY + (OX[j] - CX) * sa + (OY[j] - CY) * ca;
-            g.seg(x0, y0, x1, y1, lw, col, al, gI < 0 ? 0.8 : 0.2);
-            x0 = x1; y0 = y1;
+            if (j) cx2.lineTo(x1, y1); else cx2.moveTo(x1, y1);
           }
+          cx2.closePath();
+          /* 影: ずらして暗く塗る */
+          cx2.save(); cx2.translate(3 + 5 * sc, 5 + 8 * sc); cx2.fillStyle = S.col(6, 0.5); cx2.fill(); cx2.restore();
+          /* 息をするように、明るさの波が芯から外へ渡る */
+          var wv = 0.5 + 0.5 * Math.sin(gI * 0.75 - echoT * 0.7), gr = cx2.createLinearGradient(CX - R0 * 0.7, CY - R0 * 0.7, CX + R0 * 0.7, CY + R0 * 0.7);
+          if (gI < 0) {
+            gr.addColorStop(0, S.mixc(2, 0, 0.42 + 0.5 * dp - 0.12 * wv, 1)); gr.addColorStop(1, S.mixc(1, 0, 0.3 + 0.6 * dp, 1));
+          } else if (t0 < 0.55) {
+            var h1 = t0 / 0.55;
+            gr.addColorStop(0, S.mixc(2, 3, h1 * 0.85 + 0.12 * wv, 1)); gr.addColorStop(1, S.mixc(1, 3, 0.18 + 0.4 * h1 + 0.1 * wv, 1));
+          } else {
+            var h2 = (t0 - 0.55) / 0.45;
+            gr.addColorStop(0, S.mixc(3, 4, 0.15 + 0.7 * h2 + 0.12 * wv, 1)); gr.addColorStop(1, S.mixc(1, 3, 0.6 + 0.4 * h2, 1));
+          }
+          cx2.fillStyle = gr; cx2.fill();
+          cx2.lineWidth = Math.max(0.8, 1.6 * Math.sqrt(sc)); cx2.strokeStyle = gI < 0 ? S.mixc(2, 3, 0.2, 0.55 * (1 - dp) + 0.08) : S.mixc(3, 4, t0, 0.35 + 0.35 * wv);
+          cx2.stroke();
         }
         /* 下書きの輪郭。つままれている間は赤紫に光る */
         draftA += ((morph < 1 ? 0.25 : 1) - draftA) * Math.min(1, dt * 2.4);
@@ -216,18 +235,18 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
             for (var c = 1; c < n; c++) {
               var kk = order[c], r = curR[kk + K], im = curI[kk + K], rad = Math.hypot(r, im) * vs;
               if (gh === 0 && rad > 3) {
+                g.dot(jx, jy, rad * 1.02, pal[4], 0.05, 0.1);
                 var seg = Math.max(18, Math.min(72, Math.round(rad * 0.45))), cxp = jx + rad, cyp = jy;
-                mixTo(2, 5, 0.45, 1);
                 for (j = 1; j <= seg; j++) {
                   var an = TAU * j / seg, nx = jx + Math.cos(an) * rad, ny = jy + Math.sin(an) * rad;
-                  g.line(cxp, cyp, nx, ny, 1.1, col, 0.2);
+                  g.seg(cxp, cyp, nx, ny, 1.8, pal[4], 0.55, 0.2);
                   cxp = nx; cyp = ny;
                 }
               }
               var t3 = TAU * kk * ss, co = Math.cos(t3), sn = Math.sin(t3);
               x += (r * co - im * sn) * vs; y += (r * sn + im * co) * vs;
               wp(x, y);
-              if (gh === 0) { g.line(jx, jy, wq[0], wq[1], 1.8, pal[4], 0.75, 0.2); if (rad > 4) g.dot(jx, jy, 2.6, pal[4], 0.9, 0.3); }
+              if (gh === 0) { g.line(jx, jy, wq[0], wq[1], 3, pal[4], 0.62, 0.15); if (rad > 4) g.dot(jx, jy, 5, pal[4], 0.8, 0.2); }
               else if (rad > 6) g.line(jx, jy, wq[0], wq[1], 1.4, pal[4], 0.16 * (1 - gh / 6));
               jx = wq[0]; jy = wq[1];
             }

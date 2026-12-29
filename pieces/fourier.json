@@ -2,8 +2,8 @@
   "title": "FOURIER",
   "ja": "フーリエ級数で描く図形",
   "group": "number",
-  "desc": "円の上で円が回り、その先でまた円が回る。先端がなぞるのは花の形。指で描いた線も、円だけで描き直してくれる。",
-  "desc_en": "Circles spin on circles, and the light at the tip traces a flower-like figure. Copies of the figure nest inside one another, each turned a little, and after a while it changes into the next shape. Press to pull the figure toward your finger, or draw a line and the chain of circles traces it back.",
+  "desc": "円の上で円が回り、その先の光が花の輪郭をなぞる。同じ花を少しずつ回して重ねると、花びらが渦を巻いた。指で描いた線も、円だけで描き直してくれる。",
+  "desc_en": "Circles spin on circles, and the light at the tip traces the outline of a flower. Copies of it are stacked like cut paper, each turned a little, so the petals coil from gold at the centre to deep violet at the edges. Press to pull the figure toward your finger, or draw a line and the chain of circles traces it back.",
   "added": "2026-02-06",
   "updated": "2026-12-29"
 }
