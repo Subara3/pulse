@@ -297,6 +297,11 @@ Redirect 301 /buddhabrot.php /fractal.php
 Redirect 301 /halo.php /moonpath.php
 # ---- ここまで ----
 
+# ---- 廃止した作品（scripts/retire.py が足す） ----
+# 2026-12-29 の見直しで廃止（なぞると縞が曲がる手ざわりが MARBLING と同じ）
+Redirect 301 /stir.php /marbling.php
+# ---- ここまで ----
+
 # Default charset
 AddDefaultCharset UTF-8
 
