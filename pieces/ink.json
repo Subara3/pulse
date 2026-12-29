@@ -2,8 +2,8 @@
   "title": "INK",
   "ja": "水に落ちるインク",
   "group": "flow",
-  "desc": "光のさす水の中へ色インクのしずくが落ち、輪になって沈んでいく。遅くなった輪は3つか4つに垂れて小さな輪に分かれ、それがまた分かれて、釣り鐘を束ねたような房になって薄れる。色は沈むにつれて、紫から桃、青緑から黄緑へと変わる。押すとそこに白く光るしずくが落ちてまわりのインクが押しのけられ、なぞると水が指の向きに流れて房が引き伸ばされる。",
-  "desc_en": "Drops of colored ink fall into sunlit water and sink as rings. Each ring slows, sags at three or four points and breaks into smaller rings that break up again, until the drop hangs as a tassel of little bells and fades, its color shifting from violet to pink or teal to lime on the way down. Press to drop a pale glowing bead that pushes the nearby ink aside; drag and the water flows with your finger, stretching the tassels.",
+  "desc": "水にインクを1滴。重いインクはきのこの形に巻いて沈み、ほどけて、ほかの色と混ざる。",
+  "desc_en": "A drop of ink in water. The heavy ink sinks, curls into a mushroom, comes apart and mixes with the other colors. Hold to pour more; drag to stir.",
   "added": "2026-12-14",
   "updated": "2026-12-29"
 }

@@ -2,8 +2,8 @@
   "title": "PANE",
   "ja": "窓ガラスを流れる雨粒",
   "group": "flow",
-  "desc": "夜の街の灯りがにじむ曇った窓ガラスに雨粒がつき、大きくなった粒が流れ落ちていく。粒は向こうの灯りを逆さに映し、流れた跡は曇りが取れて灯りがはっきり見え、小さな粒が点々と残る。押すとまわりの粒が指の下に集まり、なぞると曇りが拭われて、離すと集めた水が流れ落ちる。",
-  "desc_en": "Raindrops gather on a fogged window with city lights blurred behind it, and drops that grow heavy run down the glass. Each drop shows the lights upside down; each run clears a line through the fog where the lights turn sharp, leaving a row of small beads. Press to pull nearby drops under your finger, drag to wipe the fog, and let go to send the gathered water running down.",
+  "desc": "雨の夜、部屋の窓。くもったガラスは指で拭けて、そこだけ街の灯りがはっきり見える。",
+  "desc_en": "A window on a rainy night. The fogged glass wipes clear under your finger, and the city lights sharpen there.",
   "added": "2026-10-11",
   "updated": "2026-12-29"
 }

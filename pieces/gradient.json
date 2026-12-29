@@ -2,8 +2,8 @@
   "title": "GRADIENT",
   "ja": "勾配降下法",
   "group": "mind",
-  "desc": "色分けされた地形の上に金色の粒が落ち、いちばん急な下り坂へ尾を引いて転がって、谷底にたまる。山はゆっくり沈んで谷になり、谷は盛り上がるので、たまった粒もまた流れ出す。押したところに深いくぼみができて近くの粒が転がりこみ、なぞった跡にも浅いくぼみが残る。",
-  "desc_en": "Golden beads drop onto a coloured relief map, roll down the steepest slope with a glowing tail, and pool at the bottom of the valleys. Hills slowly sink into valleys and valleys rise, so the pooled beads start flowing again. Press to sink a deep hollow that draws nearby beads in; dragging leaves a row of shallow hollows.",
+  "desc": "丘に落ちた金色の玉が、いちばん急な下り坂を選んで谷へ転がる。山と谷はゆっくり入れ替わるので、玉はなかなか落ち着けない。",
+  "desc_en": "Golden balls land on the hills and roll down the steepest way into the valleys. Hills and valleys slowly trade places, so the balls never settle for long. Press to dig a hollow.",
   "added": "2026-05-08",
   "updated": "2026-12-29"
 }

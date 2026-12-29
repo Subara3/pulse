@@ -1,4 +1,4 @@
-/* PANE — 夜の街を背にした、曇った窓ガラスの雨粒。
+/* PANE — 部屋の窓。桟の向こうに、灯りのついた夜の街と、曇ったガラスを流れる雨粒。
    粒は JS で動かして 2D キャンバスに「レンズの傾き」として描き、シェーダーがそれを読んで向こうの灯りを屈折させる。
    曇りは GPU の上に覚えておき、粒が通ったところと指で拭いたところだけ晴れる */
 PULSE.piece('pane', {
@@ -79,16 +79,46 @@ vec3 lights(vec2 q, float soft) {
   }
   return acc * .85;
 }
+/* 向かいの建物。窓に灯りがついている。soft が大きいほどぼやける */
+vec4 city(vec2 q, float soft) {
+  vec4 o = vec4(0.);
+  for (int L = 0; L < 2; L++) {
+    float fl = float(L), w = .62 - .16 * fl, x = q.x / w + fl * 3.7 + 11.3, id = floor(x), fx = fract(x), h = h21(vec2(id, fl + 2.));
+    float s = mix(.006, .13, soft), top = mix(-.72, .12, h) + .22 * fl;
+    float m = smoothstep(top - s, top + s, q.y) * smoothstep(0., s / w + .01, fx - .03) * smoothstep(0., s / w + .01, .97 - fx);
+    vec3 b = mix(uPal[0], uPal[1], .35 + .5 * fl) * .8;
+    vec2 g = vec2((fx - .1) / .8 * 4., (q.y - top - .07) / .125), c = floor(g), f = abs(fract(g) - .5);
+    float on = step(.52, h21(c + id * 13. + fl * 57.)) * step(0., g.y) * step(0., g.x) * step(g.x, 4.);
+    float bx = smoothstep(.34 + .3 * soft, .3 - .28 * soft, f.x) * smoothstep(.36 + .3 * soft, .32 - .3 * soft, f.y);
+    vec3 lit = h21(c * 1.7 + id) < .78 ? mix(uPal[2], uPal[5], .35) : mix(uPal[4], uPal[7], .5);
+    b += lit * on * bx * (.32 + .4 * h21(c + 3.)) * mix(1., .55, soft);
+    o = mix(o, vec4(b, 1.), m);
+  }
+  return o;
+}
+/* 窓の桟と枠: x=桟までの距離（内側が負）, y=明るい縁の向き */
+float bars(vec2 xy, float u) {
+  float b = 13. * u, d = min(min(xy.x, uRes.x - xy.x) - 1.3 * b, xy.y - 1.3 * b);
+  d = min(d, abs(xy.x - uRes.x * .5) - b);
+  if (uRes.x > uRes.y) d = min(d, abs(xy.y - uRes.y * .4) - b);
+  else d = min(d, min(abs(xy.y - uRes.y * .3), abs(xy.y - uRes.y * .62)) - b);
+  return min(d, uRes.y - 2.6 * b - xy.y);
+}
+vec3 view(vec2 q, float soft) {
+  vec4 b = city(q, soft);
+  vec3 sky = mix(uPal[0], uPal[1], .3 + .6 * sat(q.y * .5 + .5)) * .9;
+  return mix(sky, b.rgb, b.a) + lights(q, soft) * smoothstep(-.1, .55, q.y) * .8;
+}
 vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   vec4 ink = texture(uInk, uv);
   float a = ink.a, fog = texture(u_fog, uv).r;
   vec3 night = mix(uPal[0], uPal[1], .25 + .6 * uv.y) + uPal[2] * .006 * exp(-(uv.y - .7) * (uv.y - .7) * 9.);
   /* 曇ったガラス越し: 灯りは大きくにじみ、全体に白い膜がかかる。細かい水の粒がざらつきになる */
-  vec3 far = lights(p, 1.);
+  vec3 far = view(p, 1.);
   float bead = n2(xy * 1.3) * .6 + n2(xy * .37 + 9.) * .4;
   vec3 fogged = night * 1.3 + mix(far, vec3(lum(far)), .25) * (.42 + .2 * bead) + uPal[7] * (.012 + .028 * bead) * (1. + 3. * lum(far));
   /* 拭いたところ: 暗く澄んで、玉ぼけの輪郭が見える */
-  vec3 clear = night * .6 + lights(p, .2) * 1.25;
+  vec3 clear = view(p, .1) * 1.35;
   vec3 c = mix(clear, fogged, fog);
   /* 曇りの縁に、押しのけられた水が細くたまる */
   c += uPal[7] * .05 * smoothstep(.0, .5, fog) * smoothstep(1., .5, fog);
@@ -98,7 +128,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     /* 粒はレンズ。向こうの景色を逆さに小さく映す */
     vec2 n = (ink.rg / a - .5) * 2.;
     float ed = length(n);
-    vec3 dc = night * .7 + lights(p - n * .55, .3) * 2.1 + far * .7 + uPal[7] * .02;
+    vec3 dc = view(p - n * .55, .25) * 1.9 + far * .5 + uPal[7] * .02;
     dc *= 1. - .45 * smoothstep(.55, 1., ed) * sat(.6 - n.y);
     dc += (far * 1.8 + uPal[7] * .09) * pow(sat(dot(n, vec2(.3, .95))), 2.5);                  // 下の縁に集まる光
     dc += uPal[5] * 2.2 * pow(sat(dot(n, vec2(-.55, -.8)) - .08), 6.);      // 上の縁の小さな照り返し
@@ -106,6 +136,14 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
   }
   float t = exp(-dot(xy - uPtr.xy, xy - uPtr.xy) / 8000.) * uPtr.w;
   c += uPal[7] * t * .03;
+  /* 桟: 部屋の中の灯りで、手前の面と縁がうっすら見える。ガラスには影が落ちる */
+  float u = min(uRes.x, uRes.y) / 720., bd = bars(xy, u);
+  c *= 1. - .55 * exp(-max(bd, 0.) / (9. * u));
+  vec2 bn = vec2(bars(xy + vec2(1., 0.), u) - bd, bars(xy + vec2(0., 1.), u) - bd);
+  vec3 wood = mix(uPal[1], uPal[2], .22) * (.34 + .16 * n2(xy * vec2(.02, .5)))
+            + uPal[2] * .16 * smoothstep(-6. * u, 0., bd) * sat(.35 - dot(bn, vec2(.4, .9)));
+  wood += far * .1 * smoothstep(-9. * u, 0., bd);
+  c = mix(c, wood, smoothstep(1., -1., bd));
   return vec4(c, 1.);
 }`,
   make: function (S) {
