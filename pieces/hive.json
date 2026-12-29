@@ -2,7 +2,7 @@
   "title": "HIVE",
   "ja": "ミツバチの巣作り",
   "group": "grow",
-  "desc": "枝から垂れた巣に、ミツバチが六角形の部屋を1つずつ足していく。部屋には蜜がたまって蝋でふたをされ、また空になり、巣のふちはゆっくり伸びたり縮んだりする。押すとそこに蜜の詰まった部屋がまとめてでき、近くの蜂が寄ってくる。なぞると指の跡に沿って部屋が並んで光る。",
+  "desc": "ミツバチが六角形の部屋を1つずつ足していく。蜜がたまるとふたをして、空になるとまた使う。",
   "desc_en": "Bees add hexagonal cells one at a time to combs hanging from a branch. Cells fill with honey, are sealed with wax and empty again, while the edges of the combs slowly grow and shrink. Press and a patch of honey-filled cells forms there and nearby bees gather; drag and glowing cells line up along your path.",
   "added": "2026-11-12",
   "updated": "2026-12-29"

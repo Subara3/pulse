@@ -2,7 +2,7 @@
   "title": "FLUTTER",
   "ja": "ひらひら落ちる紙片",
   "group": "chaos",
-  "desc": "白や朱色の紙片が、左右に揺れたり回ったりしながら夜の空から落ちてくる。奥の紙片は小さくぼやけ、手前は大きく明るい。押すと風が吹いて紙片が舞い上がり、同じ向きで放たれた金色の数枚がばらばらの道に分かれる。なぞると指の向きに流される。",
+  "desc": "紙片は、まっすぐには落ちない。揺れたり回ったり、同じ向きで放しても行き先はばらばら。",
   "desc_en": "White and vermilion slips of paper swing and spin as they fall through the night. Press for a gust and a few gold slips released the same way that soon part; drag to blow the paper along.",
   "added": "2026-10-19",
   "updated": "2026-12-29"

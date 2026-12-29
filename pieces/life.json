@@ -2,7 +2,7 @@
   "title": "LIFE",
   "ja": "ライフゲーム",
   "group": "lattice",
-  "desc": "暗い盤の上で、橙色の灯りの集まりが生まれたり消えたりしながら形を変えていく。押すとそこに大きな形が置かれ、なぞると灯りの線が引かれて、そこから形が増えていく。",
+  "desc": "隣の数だけで、灯りがついたり消えたりする。決まりは単純なのに、次にどんな形になるかは読めない。",
   "desc_en": "Clusters of warm lights appear, change and go out across a dark board. Press to place a large pattern; drag to draw a line of lights that spreads into new shapes.",
   "added": "2026-01-29",
   "updated": "2026-12-29"

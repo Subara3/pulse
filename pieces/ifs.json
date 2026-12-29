@@ -2,7 +2,7 @@
   "title": "IFS",
   "ja": "シダのフラクタル",
   "group": "fractal",
-  "desc": "光の粒が集まってできた大きなシダの葉が、木漏れ日の森の中でゆっくりしなる。しばらくすると葉の形が別のシダへ少しずつ変わっていく。押したところやなぞった跡には同じ形の小さな芽が黄緑に光って生え、葉は指のあるほうへしなる。",
+  "desc": "光の粒を打ち続けると、シダの葉が現れる。葉の一部を拡大しても、同じ形のシダ。",
   "desc_en": "A large fern frond made of points of light sways slowly in a forest lit by dappled sun. Now and then the frond changes little by little into another kind of fern. Where you press or drag, small sprouts of the same shape light up in yellow-green, and the fronds lean toward your finger.",
   "added": "2026-05-30",
   "updated": "2026-12-29"

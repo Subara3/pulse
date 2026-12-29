@@ -2,7 +2,7 @@
   "title": "SANDPILE",
   "ja": "砂山モデル",
   "group": "lattice",
-  "desc": "砂粒が落ち続け、4粒たまったマスが隣の4マスに崩れて、金と錆色の細かな模様が円く広がっていく。大きくなると吹き払われて、また積もりはじめる。押すとそこに砂がまとめて落ち、なぞると指の跡に沿って模様がつながる。",
+  "desc": "1マスに4粒たまると、隣へ1粒ずつ崩れる。それだけの決まりで、絨毯のような模様になる。",
   "desc_en": "Grains keep falling, and any square holding four spills to its neighbours, so round mosaics of gold and rust spread outward until they are blown away and begin again. Press to drop a heap; drag to join the patterns.",
   "added": "2026-02-10",
   "updated": "2026-12-29"

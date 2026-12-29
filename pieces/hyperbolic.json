@@ -2,7 +2,7 @@
   "title": "HYPERBOLIC",
   "ja": "双曲幾何のタイル張り",
   "group": "tile",
-  "desc": "円い色ガラスの窓に七角形のタイルが敷かれ、縁に近いタイルほど小さく描かれる。タイルはどれも同じ形で、1枚ずつ星の模様が入り、紫や桃色の並びがゆっくり流れて縁へ消えていく。押すとそのタイルから光がタイルを1枚ずつ渡って広がり、なぞるとつかんだ場所が指についてきて窓全体が動く。",
+  "desc": "縁に近いタイルほど小さく見えるが、じつは全部同じ大きさ。普通の平面には敷けない七角形のタイル張り。",
   "desc_en": "A round stained-glass window is tiled with heptagons that are drawn smaller the closer they sit to the rim. Every tile is the same shape with a star set in it, and the purple and pink pattern drifts slowly until it vanishes into the rim. Press and light spreads outward tile by tile; drag and the spot you grabbed follows your finger, moving the whole window.",
   "added": "2026-04-16",
   "updated": "2026-12-29"

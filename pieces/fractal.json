@@ -2,7 +2,7 @@
   "title": "FRACTAL",
   "ja": "マンデルブロ集合の拡大",
   "group": "fractal",
-  "desc": "紫の地に黒い図形が浮かび、桃色に光る縁の細かな枝模様へ画面がゆっくり潜り続ける。押すといちばん近い縁へ潜る先が移り、指の下の丸い窓にその点から決まる別の図形が映る。なぞると図形が指についてずれる（マンデルブロ集合とジュリア集合）。",
+  "desc": "マンデルブロ集合の縁へ、どこまでも潜る。拡大しても拡大しても、細かい枝が出てくる。",
   "desc_en": "A dark shape floats on violet, and the view keeps diving slowly into the fine branches that glow pink along its edge. Press and the dive heads for the nearest edge, while a round window under your finger shows a second shape set by that point. Drag and the shape slides along with your finger (the Mandelbrot and Julia sets).",
   "added": "2026-01-29",
   "updated": "2026-12-29"

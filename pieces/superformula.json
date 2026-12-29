@@ -2,7 +2,7 @@
   "title": "SUPERFORMULA",
   "ja": "スーパーフォーミュラの曲線",
   "group": "curve",
-  "desc": "紫から橙へ色を変えるガラスのような層が16枚重なり、星形、花形、角の丸い四角へと外の層から順に形を変えていく。押すと押した方角の縁が指の位置まで伸びて金色に光り、そこから輪が広がって全部の層を揺らす。なぞると伸びた縁が指についてくる。",
+  "desc": "星も、花も、角の丸い四角も、1つの式の数字を変えただけ。16枚の層が、外側から順に形を変える。",
   "desc_en": "Sixteen glassy layers shading from violet to orange are stacked, shifting between stars, flowers and rounded squares from the outermost layer inward. Press and the edges facing your finger stretch out to it and glow gold while a ring spreads and shakes every layer; drag and the stretched edges follow.",
   "added": "2026-03-22",
   "updated": "2026-12-29"

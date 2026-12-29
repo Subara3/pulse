@@ -2,7 +2,7 @@
   "title": "CUBES",
   "ja": "転がる立方体の段々の山",
   "group": "lattice",
-  "desc": "赤い立方体を積んだ段々の山を、黄色い立方体が1個ずつ転がっていく。着いた先でそこに積まれるので、山と谷と水色の池の形が少しずつ変わる。押すとまわりの柱が明るく光って持ち上がり、黄色い立方体が転がって集まる。なぞると山が指についてくる。",
+  "desc": "赤い段々の山を、黄色い立方体がころころ転がる。止まった場所に積まれるので、山の形が少しずつ変わる。",
   "desc_en": "Yellow cubes tumble one step at a time across a terraced hill of red blocks. Each is laid where it stops, so the hills, hollows and turquoise pools slowly change shape. Press and the columns around your finger light up and rise while the yellow cubes roll in; drag and the hill follows you.",
   "added": "2026-12-26",
   "updated": "2026-12-29"

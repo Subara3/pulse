@@ -2,7 +2,7 @@
   "title": "GALTON BOARD",
   "ja": "ゴルトンボード",
   "group": "number",
-  "desc": "赤い玉が真鍮の釘に当たるたびに左右へ跳ね、下の仕切りにたまって、まん中ほど高い山になる。玉の通った跡は光って残り、扇の形に重なっていく。押すとそこの釘が灯って玉がこぼれ出し、指を置いたままにすると近くの釘が玉を押しのけて流れが曲がる。",
+  "desc": "釘に当たった玉は、右か左へでたらめに跳ねる。それなのに、下にはいつも同じ形の山ができる。",
   "desc_en": "Red balls bounce left or right off every brass peg and collect in the slots below, piling highest in the middle. Their paths stay lit for a while and overlap into a glowing fan. Press and the pegs there light up and spill more balls; keep your finger down and nearby pegs push the balls aside, bending the flow.",
   "added": "2026-03-01",
   "updated": "2026-12-29"

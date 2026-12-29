@@ -2,7 +2,7 @@
   "title": "REACTION",
   "ja": "反応拡散の模様",
   "group": "lattice",
-  "desc": "珊瑚のような桃色と橙色の筋が、枝分かれしたり粒に分かれたりしながら、少しずつ形を変えていく。押したりなぞったりしたところは筋が消えて白い芽になり、数秒でまわりの模様に育ってつながる。",
+  "desc": "2つの薬品が反応して広がるだけで、珊瑚や魚の模様になる。こすって消しても、数秒で元どおり。",
   "desc_en": "Coral-like ridges in pink and orange branch, split into dots and slowly rearrange. Press or drag to clear a path; pale buds form there and grow back into the pattern within seconds.",
   "added": "2026-02-09",
   "updated": "2026-12-29"

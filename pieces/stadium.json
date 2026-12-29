@@ -2,7 +2,7 @@
   "title": "STADIUM",
   "ja": "スタジアムのウェーブ",
   "group": "swarm",
-  "desc": "夜の競技場を見おろすと、青い客席を白いウェーブの帯が回っていく。観客は順に立ち上がって腕を上げ、照明を受けて白く光っては座る。押すとそこの観客が金色に光って立ち上がり、両側へ波が走り出して、なぞると指の下の観客が次々に立つ。",
+  "desc": "夜の競技場でウェーブが回っている。客席を押すと、そこからも始まる。",
   "desc_en": "Looking down on a stadium at night, white bands of the wave travel around the blue stands. Spectators rise one after another with their arms up, catch the floodlights, and sit down again. Press and the people there stand up glowing gold, sending waves running off in both directions; drag and the spectators under your finger rise one after another.",
   "added": "2026-12-07",
   "updated": "2026-12-29"

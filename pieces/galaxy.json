@@ -2,7 +2,7 @@
   "title": "GALAXY",
   "ja": "渦巻銀河のシミュレーション",
   "group": "force",
-  "desc": "何万もの星が橙色の中心のまわりを回り、青白い2本の渦の腕は形を保ったままゆっくり回る。星は腕を通り抜けていき、腕に入った星雲は赤く光る。押すとまわりの星が指の下に集まって塊になり、離すと塊は内側ほど速く回って引き伸ばされ、細い筋になって腕に溶けていく。",
+  "desc": "星は渦の腕を通り抜けていくのに、腕の形は崩れない。押すと星が集まり、離すと引き伸ばされて腕に溶ける。",
   "desc_en": "Tens of thousands of stars circle an orange core while two blue-white spiral arms keep their shape and turn slowly. Stars pass through the arms, and gas clouds glow red as they enter one. Press and nearby stars gather under your finger in a cluster that follows as you drag; let go and it is sheared, inner stars faster than outer ones, into a thin streak that melts back into the arms.",
   "added": "2026-05-16",
   "updated": "2026-12-29"

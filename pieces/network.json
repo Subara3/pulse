@@ -2,7 +2,7 @@
   "title": "NETWORK",
   "ja": "点と線がつながるネットワーク",
   "group": "mind",
-  "desc": "紫の霧の中を漂う光の点が近くの点と線で結ばれ、小さなまとまりがつながって桃色の大きな網になる。水色の光が線を伝って点から点へ網じゅうに広がり、しばらくすると線がほどけて、また結び直される。押すといちばん近い点が指について、まわりの点と次々に結ばれ、そこから光が走り出す。",
+  "desc": "漂う点が近くの点と結ばれ、ある所から急に1つの大きな網になる。そこへ水色の光が走る。",
   "desc_en": "Points of light drifting in a violet haze link to their neighbours, and small clusters join into one large pink web. Cyan sparks run along the lines from point to point, and after a while the links come apart and form again. Press to grab the nearest point: it follows your finger, links to the points around it, and sends light out through the web.",
   "added": "2026-02-11",
   "updated": "2026-12-29"

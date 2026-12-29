@@ -2,7 +2,7 @@
   "title": "SMOKE",
   "ja": "線香の煙",
   "group": "chaos",
-  "desc": "並んだ線香の赤い火から、淡い紫の煙が何本も立ちのぼる。下ではまっすぐ上がるが、高くなるとゆらいで渦を巻く。押すとそこから緑の煙が出てまわりの煙が押しのけられ、なぞると煙が指の向きに流される。",
+  "desc": "線香の煙は、途中まではまっすぐ、そこから急に乱れる。息を吹くように、指で流せる。",
   "desc_en": "Pale violet smoke rises from a row of glowing incense sticks, straight at first and then curling into eddies. Press to release green smoke that pushes the rest aside; drag to sweep the smoke along.",
   "added": "2026-10-31",
   "updated": "2026-12-29"

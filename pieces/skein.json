@@ -2,7 +2,7 @@
   "title": "SKEIN",
   "ja": "雁のV字編隊",
   "group": "swarm",
-  "desc": "朝日のさす畑と川の上を、白い雁の群れがいくつもV字に並んで渡っていく。羽ばたきは先頭から後ろへ順に伝わり、先頭の鳥はしばらくすると列の後ろへ下がって次の鳥と替わる。押すと近くの鳥が列を離れ、翼の先に光の筋を引きながら指を先頭にしたV字に並び直し、なぞるとその列が指についてくる。",
+  "desc": "雁がV字で渡っていく。先頭は疲れるので、しばらくすると交代する。",
   "desc_en": "Flocks of white geese cross fields and a river in V formations in the morning light. Wingbeats pass from the front bird back along each line, and every so often the lead bird drops back while the next one takes over. Press and nearby birds leave their lines, trailing light from their wingtips, to form a new V with your finger at the point; drag and that V follows.",
   "added": "2026-11-27",
   "updated": "2026-12-29"

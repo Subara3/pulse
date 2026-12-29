@@ -2,7 +2,7 @@
   "title": "DROSTE",
   "ja": "ドロステ効果",
   "group": "fractal",
-  "desc": "赤い壁の廊下の奥に同じ廊下があり、渦を巻きながら中心の光へ果てしなく続いている。画面はその渦に沿って、ゆっくり回りながら奥へ進み続ける。押すとそこが丸くふくらんで明るくなり、渦の中心が指のほうへ寄って、なぞると渦が指の動いた向きへ引きずられる。",
+  "desc": "廊下の奥に同じ廊下があり、その奥にもまた同じ廊下がある。渦を巻いて進み続けるが、突き当たりには着かない。",
   "desc_en": "A red-walled corridor holds the same corridor at its far end, and the copies wind into one spiral that runs endlessly toward a light at the center. The view keeps travelling inward along that spiral, turning slowly as it goes. Press and the spot under your finger bulges and brightens while the center of the spiral drifts toward you; drag and the spiral is pulled the way you move.",
   "added": "2026-10-27",
   "updated": "2026-12-29"

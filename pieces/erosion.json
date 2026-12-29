@@ -2,7 +2,7 @@
   "title": "EROSION",
   "ja": "川の浸食のシミュレーション",
   "group": "grow",
-  "desc": "空から見た緑の島に、川が少しずつ谷を削り、上流へ枝分かれしながら伸びていく。押したりなぞったりするとそこに雨が降り、水の通る川筋が海まで青白く光る。",
+  "desc": "空から見た島を、川が少しずつ削っていく。雨を降らせると、水の通り道が海まで光る。",
   "desc_en": "On a green island seen from above, rivers slowly carve valleys and branch upstream. Press or drag to make it rain; the streams carrying that water glow all the way to the sea.",
   "added": "2026-04-15",
   "updated": "2026-12-29"

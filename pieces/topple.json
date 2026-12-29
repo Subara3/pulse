@@ -2,7 +2,7 @@
   "title": "TOPPLE",
   "ja": "ドミノ倒し",
   "group": "lattice",
-  "desc": "表が赤、裏が黄のドミノが床いっぱいに立ち、となりに倒されては次を倒していく。手前へ倒れると黄、奥へ倒れると赤の面が上を向き、倒れた列が曲がりくねった筋になって広がって、しばらくすると1枚ずつ起き上がる。押すとまわりのドミノが指を囲んで並び直し、内から外へ輪になって倒れ、なぞると指の動いた向きへ倒れていく。",
+  "desc": "倒れるのはドミノ、起き上がるのもドミノ。表は赤、裏は黄色で、倒れた向きが色で分かる。",
   "desc_en": "Dominoes with a red front and a yellow back stand across the floor, each one knocked over by its neighbour and knocking over the next. Those falling toward you show yellow and those falling away show red, so the fallen rows spread as winding streaks before standing back up one by one. Press and the dominoes around your finger turn to face outward and fall in a ring from the inside out; drag and they fall in the direction your finger moves.",
   "added": "2026-12-08",
   "updated": "2026-12-29"

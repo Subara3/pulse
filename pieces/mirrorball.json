@@ -2,7 +2,7 @@
   "title": "MIRROR BALL",
   "ja": "ミラーボールの光",
   "group": "light",
-  "desc": "天井から下がったミラーボールが回り、桃・橙・青緑の四角い光が部屋じゅうを流れていく。光は赤い幕のひだと磨いた床にも落ち、玉の鏡はときどききらりと光る。押すとまわりの光が指のところへ寄り集まって明るくなり、なぞると玉が回って、部屋じゅうの光がいっせいに流れる。",
+  "desc": "ミラーボールの光が、部屋じゅうを流れる。玉をなぞって回すと、光もいっせいに走る。",
   "desc_en": "A mirror ball turns on its rod and sends pink, amber and teal squares of light drifting over red curtains and a polished floor, while its small mirrors glint now and then. Press and the nearby light crowds in around your finger; drag and the ball turns, sweeping every patch across the room at once.",
   "added": "2026-12-27",
   "updated": "2026-12-29"

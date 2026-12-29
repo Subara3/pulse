@@ -2,7 +2,7 @@
   "title": "FROND",
   "ja": "渦巻くシダの芽",
   "group": "fractal",
-  "desc": "銅色に巻いたシダの芽が、根元から少しずつほどけて緑の葉を広げていく。葉の1枚1枚も小さな渦になっていて、茎のあとを追って開き、開ききると薄れて同じ場所からまた巻いた芽が出る。押すとまわりの葉が杏色に光って巻き戻り、なぞると指の跡に沿って巻いて、しばらくするとまたほどける。",
+  "desc": "丸まったシダの芽が、根元からほどけて葉になる。葉の1枚1枚も、同じように丸まっている。",
   "desc_en": "Copper-coloured fern buds slowly unroll from the base and spread green leaves. Every leaf is a smaller curl of its own that opens after the stem; once fully open a frond fades and a new curled bud rises in the same spot. Press and the leaves around your finger glow apricot and roll back up; drag and they curl along your path, then slowly unroll again.",
   "added": "2026-12-13",
   "updated": "2026-12-29"

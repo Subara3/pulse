@@ -2,7 +2,7 @@
   "title": "FOAM",
   "ja": "泡の膜のシミュレーション",
   "group": "tile",
-  "desc": "暗い水の上で泡が押し合い、境目の膜が桃色や水色や金色に光る。小さな泡は縮んで消え、大きくなりすぎた泡の中には小さな泡がまとまって湧く。押さえるとその泡が水色に光ってふくらみ、まわりの泡を押しのけ、なぞると指のまわりの泡が膜ごとついてくる。",
+  "desc": "泡どうしが押し合って、境目の膜が虹色に光る。小さい泡は縮んで消え、大きい泡がますます大きくなる。",
   "desc_en": "Bubbles press against each other on dark water, and the films between them shine pink, cyan and gold. Small bubbles shrink away, and clusters of tiny ones well up inside any bubble that grows too large. Press and hold to make a bubble glow cyan and swell, pushing its neighbors aside; drag to pull the nearby bubbles and their films along with your finger.",
   "added": "2026-07-16",
   "updated": "2026-12-29"

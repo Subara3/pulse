@@ -2,7 +2,7 @@
   "title": "PERCH",
   "ja": "電線にとまる小鳥",
   "group": "swarm",
-  "desc": "満月の町に電線が何本も渡り、小鳥が間をあけて並んでとまっている。ときどき何羽かが続けて飛び立ち、月の前を回って別の電線に降りる。押すとまわりの鳥が飛び立って電線が揺れ、なぞると鳥が指を追って飛ぶ。",
+  "desc": "満月の夜、電線に小鳥が並んでいる。ときどき何羽かが飛び立って、別の電線に移る。",
   "desc_en": "Small birds sit evenly spaced on power lines under a full moon, and now and then a few circle past the moon and settle on another wire. Press to startle the birds nearby; drag and they follow your finger.",
   "added": "2026-11-15",
   "updated": "2026-12-29"

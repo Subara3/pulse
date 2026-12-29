@@ -2,7 +2,7 @@
   "title": "WEAVE",
   "ja": "織物の綾模様",
   "group": "lattice",
-  "desc": "生成りの縦糸と、藍・茜・黄に染めた横糸が1本ずつ上下を入れ替え、綾や菱の模様を織っていく。模様は端から別の織り方に入れ替わり、回る明かりで縦糸と横糸が代わる代わる艶を帯びる。押すとまわりの糸が指のほうへ寄って黄金色に灯り、そこから新しい織り方が広がって、なぞると指の跡に沿って糸の上下が入れ替わる。",
+  "desc": "糸の上下を入れ替えるだけで、綾にも菱にもなる。1本ずつ織り進んで、いつの間にか柄が変わっている。",
   "desc_en": "Undyed warp threads and weft threads dyed indigo, madder red and yellow pass over and under one another, weaving twills and diamonds. New weaves sweep in from the edges, and a slowly circling light makes the warp and the weft take the sheen in turn. Press and the nearby threads are drawn toward your finger and glow gold while a new weave spreads from that point; drag and the threads swap over and under along your path.",
   "added": "2026-10-25",
   "updated": "2026-12-29"

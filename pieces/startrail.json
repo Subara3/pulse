@@ -2,7 +2,7 @@
   "title": "STAR TRAIL",
   "ja": "夜空を回る星の軌跡",
   "group": "light",
-  "desc": "森の上の星が空の一点を中心に回り、光の跡が何重もの円の弧になる。青白い星、金色の星、赤い星が、それぞれの色の線を引いていく。地面には灯りのついたテントが1つ。押すとまわりの星が明るくなって流れ星が飛び、なぞると空全体が指に引かれて、すべての跡が同じ形に曲がる。離すとゆっくり揺れて戻る。",
+  "desc": "カメラを一晩開けっぱなしにすると、星はこう写る。森の中にはテントが1つ。",
   "desc_en": "Stars turn around one point above the forest, each drawing an arc in its own color: pale blue, gold or red. A single lit tent sits on the ground. Press and nearby stars brighten as a shooting star leaves your finger; drag and the whole sky is pulled along, bending every trail into the same shape, then it sways back when you let go.",
   "added": "2026-12-19",
   "updated": "2026-12-29"

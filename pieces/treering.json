@@ -2,7 +2,7 @@
   "title": "TREE RING",
   "ja": "丸太の年輪",
   "group": "number",
-  "desc": "木漏れ日の当たる丸太の切り口で、年輪が外側に1本ずつ増えていく。よく育った年は広く、育たなかった年は狭い縞になり、枝の節のまわりで曲がる。押すとそこに節ができて年輪が盛り上がり、なぞると年輪が指の向きに引きずられる。",
+  "desc": "年輪が1本ずつ増えていく。よく育った年は広く、つらい年は狭い。節があると、そこで曲がる。",
   "desc_en": "Rings are added one by one to the cut face of a log in dappled light, wide in good years and narrow in poor ones, bending around knots. Press to form a knot; drag to pull the grain along your finger.",
   "added": "2026-11-22",
   "updated": "2026-12-29"

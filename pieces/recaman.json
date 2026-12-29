@@ -2,7 +2,7 @@
   "title": "RECAMÁN",
   "ja": "レカマンの数列",
   "group": "number",
-  "desc": "1本の線の上と下に、水色と珊瑚色の半円が大きさを変えながら次々に重なっていく。半円は、戻れるときは戻り、戻れないときは進むという決まりで1歩ずつ歩幅を広げた道筋。押した位置からは大きな半円の道がもう1本伸び、なぞると指の近くを通る弧が白く光る。",
+  "desc": "戻れるときは戻り、戻れないときは進む。歩幅を1ずつ広げて歩いた跡を、半円でつないだ。",
   "desc_en": "Aqua half-circles above a line and coral ones below pile up one after another, each a little wider than the last. They trace a walk whose stride grows by one each step: back if it can, forward if it can't. Press and a second path of bigger arcs starts from that spot; drag and the arcs near your finger glow white.",
   "added": "2026-04-25",
   "updated": "2026-12-29"

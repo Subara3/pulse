@@ -2,7 +2,7 @@
   "title": "MOONPATH",
   "ja": "夜の海に映る月の光",
   "group": "light",
-  "desc": "夜の海に月がのぼり、水平線から手前まで金色の光の道が波に揺れている。月は雲のあいだをゆっくり動き、光の道もついて動く。海を押すとそこから輪が広がって波がきらめき、なぞると跡に輪が続く。空を押すと月がそこへ移る。",
+  "desc": "月から自分のところまで、海に金色の道がのびる。空を押すと、月がそこへ移る。",
   "desc_en": "A moon hangs over a night sea, and a road of gold glints runs from the horizon to your feet, shifting with the waves. The moon drifts slowly between thin clouds and the road follows it. Press the sea and rings spread from that spot, catching the light; drag to leave a line of rings. Press the sky and the moon moves there.",
   "added": "2026-11-02",
   "updated": "2026-12-29"

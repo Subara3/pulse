@@ -2,7 +2,7 @@
   "title": "LANTERN",
   "ja": "川を流れる灯籠",
   "group": "flow",
-  "desc": "夜の川を灯籠が流れ、橙や紅の灯りが水面のさざ波に映る。岩のうしろではよどんでゆっくり回る。押すとそこに白い灯籠が浮かんで輪が広がり、なぞると水が指の向きに流れて灯籠がついてくる。",
+  "desc": "夜の川を灯籠が流れる。岩のうしろではよどんで、くるりと回る。",
   "desc_en": "Lanterns float down a river at night, their orange and red light broken by ripples, turning slowly in the eddies behind rocks. Press to set a white lantern afloat; drag to carry them on the current.",
   "added": "2026-11-30",
   "updated": "2026-12-29"

@@ -2,7 +2,7 @@
   "title": "WAVES",
   "ja": "雨の水面に広がる波紋",
   "group": "flow",
-  "desc": "月の映る暗い水面に雨が落ちて、輪がいくつも重なっては消えていく。押すとそこから大きな輪が広がり、なぞると指の跡に沿って波が立つ。",
+  "desc": "月の映る水面に、雨が落ちている。輪と輪は、ぶつかってもすり抜けていく。",
   "desc_en": "Rain falls on dark water that holds the moon, and the rings overlap and fade. Press to send out a large ring; drag to raise waves along your finger.",
   "added": "2026-01-29",
   "updated": "2026-12-29"

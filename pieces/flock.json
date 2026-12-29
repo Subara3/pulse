@@ -2,7 +2,7 @@
   "title": "FLOCK",
   "ja": "鳥の群れのシミュレーション",
   "group": "swarm",
-  "desc": "夕焼けの沼の上を、鳥の大群が黒い影になって形を変えながら旋回する。押すとそこから鳥がいっせいに逃げて群れに穴があき、なぞると指の動いた向きへ鳥があおられて、群れが帯のように伸びる。",
+  "desc": "夕焼けの沼に、鳥の大群。先頭はいないのに、群れはひとかたまりで向きを変える。押すと、いっせいに逃げる。",
   "desc_en": "Over a marsh at sunset, a huge flock of birds wheels across the sky as dark silhouettes, stretching and folding as it turns. Press and the birds burst away from your finger, opening a hole in the flock; drag and they are swept along your stroke into a long ribbon.",
   "added": "2026-02-03",
   "updated": "2026-12-29"

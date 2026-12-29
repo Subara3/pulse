@@ -2,7 +2,7 @@
   "title": "CANOPY",
   "ja": "見上げた夜桜の枝",
   "group": "fractal",
-  "desc": "夜桜を真下から見上げると、2つずつに分かれ続ける枝が月の空を覆い、花が風に揺れている。木は順に花びらを散らして、別の場所からまた伸びる。押すと枝が指をよけて花びらが舞い、なぞると枝がついて動く。",
+  "desc": "夜桜を真下から見上げたところ。枝は必ず2つに分かれ、それをくり返して空を覆う。",
   "desc_en": "Look straight up into cherry trees at night: branches that keep splitting in two cover the moonlit sky, and blossoms sway in the wind. Press to push the branches aside and shake petals loose; drag to move them.",
   "added": "2026-12-03",
   "updated": "2026-12-29"

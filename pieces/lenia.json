@@ -2,7 +2,7 @@
   "title": "LENIA",
   "ja": "なめらかなライフゲーム",
   "group": "lattice",
-  "desc": "緑に光る丸い生き物のような形が、後ろに跡を残しながらゆっくり進み、ぶつかると混ざったり消えたりする。押すとそこに桃色の形が生まれ、なぞった跡にも筋が残って形が育つ。",
+  "desc": "ライフゲームをなめらかにしたら、緑の生き物のようなものが泳ぎはじめた。ぶつかると混ざったり、消えたりする。",
   "desc_en": "Round, glowing green shapes glide along leaving trails, merging or vanishing when they meet. Press to place a pink one; drag to leave a streak that grows into more.",
   "added": "2026-04-03",
   "updated": "2026-12-29"

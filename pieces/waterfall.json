@@ -2,7 +2,7 @@
   "title": "WATERFALL",
   "ja": "滝の流れ",
   "group": "flow",
-  "desc": "苔のついた崖を水が何本もの筋になって落ち、岩で左右に割れて、滝つぼでしぶきを上げる。水の多いところは少しずつ横へ移っていく。押すとそこに岩が置かれて流れが割れ、なぞると岩が指についてくる。",
+  "desc": "苔の崖を落ちる滝。途中に岩を置くと、水が左右に割れる。",
   "desc_en": "Water falls in many strands down a mossy cliff, parting around rocks and throwing up spray in the pool. Press to place a rock that splits the flow; drag to move it.",
   "added": "2026-11-03",
   "updated": "2026-12-29"

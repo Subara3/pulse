@@ -2,7 +2,7 @@
   "title": "HINGE",
   "ja": "回って開く四角いタイル",
   "group": "lattice",
-  "desc": "緑の四角い板が角どうしでつながり、となりと逆向きに回って開いたり閉じたりする。板のあいだにできるひし形の穴から、下にある橙や桃色の灯りがもれ、開く波がゆっくり渡っていく。押すとまわりの板が大きく開いて灯りが強くなり、そこから輪が広がる。なぞると開いた穴が指についてくる。",
+  "desc": "角でつながった四角い板が、互い違いに回って開く。すき間から、下の灯りがもれる。",
   "desc_en": "Green square plates joined at their corners turn the opposite way to their neighbours, opening and closing. Orange and pink light from below shows through the diamond-shaped holes as slow waves cross the sheet. Press to open the plates wide, brighten the light and send a ring outward; drag and the open holes follow your finger.",
   "added": "2026-12-18",
   "updated": "2026-12-29"

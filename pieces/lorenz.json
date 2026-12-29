@@ -2,7 +2,7 @@
   "title": "LORENZ",
   "ja": "ローレンツ・アトラクタ",
   "group": "chaos",
-  "desc": "数千の光の粒が、橙と水色の2つの渦を行き来しながら回り続ける。同じ軌道は二度と通らない。押すとまわりの粒が指へ引き寄せられ、なぞると全体の向きが変わる。",
+  "desc": "蝶の羽のような2つの渦を、光の粒が行き来する。何周しても、同じ道は二度と通らない。",
   "desc_en": "Thousands of lights circle between an orange whirl and a blue one, never taking the same path twice. Press to draw nearby lights to your finger; drag to turn the whole shape.",
   "added": "2026-01-29",
   "updated": "2026-12-29"

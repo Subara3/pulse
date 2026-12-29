@@ -2,7 +2,7 @@
   "title": "CYCLIC",
   "ja": "循環セルオートマトン",
   "group": "lattice",
-  "desc": "暗い紫の中を、桃色に光る角ばった渦が外へ広がり続ける。押すとそこに新しい渦の中心ができ、なぞると金色の跡が残って、そこから波が両側へ広がる。",
+  "desc": "角ばった渦が、桃色に光って広がり続ける。マス目が隣を見て色を変えるだけの、単純な決まりで動いている。",
   "desc_en": "Angular spirals glow pink and keep spreading through dark purple. Press to start a new spiral; drag to leave a golden trail that sends waves out on both sides.",
   "added": "2026-08-24",
   "updated": "2026-12-29"

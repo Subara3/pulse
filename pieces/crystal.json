@@ -2,7 +2,7 @@
   "title": "CRYSTAL",
   "ja": "雪の結晶の成長",
   "group": "grow",
-  "desc": "藍色の空で雪の結晶が六つの方向へ枝を伸ばし、まわりにも小さな結晶が育つ。育ちきると溶けて、次の形が育ちはじめる。押すとそこに新しい結晶ができ、なぞると跡に沿って小さな結晶が並ぶ。",
+  "desc": "雪の結晶が、六方向へ枝を伸ばす。育ちきると溶けて、次は違う形になる。",
   "desc_en": "A snow crystal grows branches in six directions against a deep blue sky while smaller ones form around it, then melts to make way for the next. Press to plant a crystal; drag to leave a row of small ones.",
   "added": "2026-04-23",
   "updated": "2026-12-29"

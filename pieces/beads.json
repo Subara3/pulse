@@ -2,7 +2,7 @@
   "title": "BEADS",
   "ja": "つながる磁石の玉",
   "group": "force",
-  "desc": "暗い台の上で、金と銀に塗り分けた磁石の玉が引き合って、鎖や輪につながっている。ときどき台のどこかが揺れると、そこの鎖がほどけて別の形につながり直す。押すとまわりの玉が指に吸い寄せられて朱く灯り、なぞると玉の束が指についてきて、離すとほぐれて鎖に戻る。",
+  "desc": "金と銀の磁石の玉が、引き合って鎖や輪になる。台が揺れるとほどけて、さっきとは違う形につながる。",
   "desc_en": "On a dark table, magnetic beads painted half gold and half silver pull on each other and link into chains and rings. When a patch of the table shakes, the chains there come apart and relink in new shapes. Press and nearby beads are drawn to your finger and glow red-orange; drag and the cluster follows, then loosens back into chains when you let go.",
   "added": "2026-11-14",
   "updated": "2026-12-29"

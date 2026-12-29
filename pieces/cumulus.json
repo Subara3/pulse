@@ -2,7 +2,7 @@
   "title": "CUMULUS",
   "ja": "わき上がる積雲",
   "group": "fractal",
-  "desc": "夕日を横から受けた雲が、丸いふくらみを重ねながらわき上がり、横へ流れていく。ふくらみの縁にまた小さなふくらみが育ち、しぼんではまた別のところからわく。押すと指のほうへ雲が盛り上がり、なぞると跡に沿って雲がわく。",
+  "desc": "夕日を浴びて入道雲がわき上がる。もくもくの縁に、また小さいもくもく。",
   "desc_en": "Clouds lit from the side by the evening sun pile up in rounded puffs and drift past, each puff carrying smaller ones on its edge. Press to make the cloud swell toward you; drag to raise clouds along your path.",
   "added": "2026-11-06",
   "updated": "2026-12-29"

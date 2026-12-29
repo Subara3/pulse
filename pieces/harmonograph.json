@@ -2,7 +2,7 @@
   "title": "HARMONOGRAPH",
   "ja": "2つの振り子で描くハーモノグラフ",
   "group": "curve",
-  "desc": "縦と横の振り子につながったペンが、緑に光る細い線で輪を少しずつずらしながら重ねて描く。古い線は青緑に薄れて消え、1分ほどごとに揺れの比が変わって別の模様に移っていく。押さえるとペンが指の位置に来てなぞったとおりに線を引き、放すとそこから振り子が揺れ出して、だんだん大きく揺れていく。",
+  "desc": "揺れる振り子にペンをつなぐと、輪が少しずつずれて重なる。最初のひと振りは、自分の手でも描ける。",
   "desc_en": "A pen driven by one pendulum swinging sideways and one swinging up and down draws loop over slightly shifted loop in thin glowing green. Old lines fade to blue-green, and about once a minute the swing ratio changes and a new pattern takes over. Hold to grab the pen and draw with it; let go and the pendulums swing on from there, building back up.",
   "added": "2026-04-21",
   "updated": "2026-12-29"

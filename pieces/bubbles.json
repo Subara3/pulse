@@ -2,7 +2,7 @@
   "title": "BUBBLES",
   "ja": "水の中を上がる泡",
   "group": "flow",
-  "desc": "赤く光る水底の穴から泡が立ちのぼり、小さな泡はジグザグに、大きな泡は形を揺らしながら上がっていく。ぶつかった泡はくっついて、水面に浮いてから弾ける。押すとそこから泡がまとめて湧き、なぞると泡の列が指の向きに曲がる。",
+  "desc": "水底の穴から泡がのぼる。小さい泡はジグザグに、大きい泡はぐにゃぐにゃ揺れながら。水面に着くと弾ける。",
   "desc_en": "Bubbles rise from glowing red vents, small ones zigzagging and large ones wobbling, merging when they touch and popping at the surface. Press to release a burst; drag to bend the streams with the current.",
   "added": "2026-11-11",
   "updated": "2026-12-29"

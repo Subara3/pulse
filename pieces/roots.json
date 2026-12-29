@@ -2,7 +2,7 @@
   "title": "ROOTS",
   "ja": "植物の根の成長",
   "group": "mind",
-  "desc": "芽の下で、白い根が枝分かれしながら土の中を伸びていく。青く湿ったところへ向かって曲がり、吸って乾くとまた別の湿り気を探す。押すとそこに水がしみこんで近くの根が向かい、なぞると根の先が指についてくる。",
+  "desc": "土の中で、白い根が水を探して伸びる。湿ったところを見つけると、そちらへ曲がる。",
   "desc_en": "White roots branch through the soil beneath small sprouts, bending toward damp blue patches and searching again once they run dry. Press to water a spot and draw the roots; drag and the tips follow.",
   "added": "2026-12-15",
   "updated": "2026-12-29"

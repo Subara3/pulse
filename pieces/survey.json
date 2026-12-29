@@ -2,7 +2,7 @@
   "title": "SURVEY",
   "ja": "洞窟を測る探査機",
   "group": "mind",
-  "desc": "暗い洞窟を探査機が進み、灯りの届いた岩の壁と層が橙色の線で浮かんでいく。測ったところは少しずつ薄れるので、探査機はまだ暗い通路へ向かい続ける。押すと輪が広がってまわりの岩が青緑に浮かび、近くの探査機が向かってきて、なぞると1台が指についてくる。",
+  "desc": "真っ暗な洞窟を、探査機が照らして回る。見えたところもまた暗くなるので、仕事は終わらない。",
   "desc_en": "Probes move through a dark cave, and the rock walls and layers their lamps reach appear as orange lines. Surveyed areas slowly fade, so the probes keep heading for passages that are still dark. Press and a ring spreads, showing the rock around it in blue-green while nearby probes come toward you; drag and one probe follows your finger.",
   "added": "2026-10-28",
   "updated": "2026-12-29"

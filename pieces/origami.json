@@ -2,7 +2,7 @@
   "title": "ORIGAMI",
   "ja": "折り紙のミウラ折り",
   "group": "tile",
-  "desc": "山折りと谷折りの紙が画面を埋め、緑と紅の光を両側から受けて面ごとに明るさを変えている。深くたたまれるところが波になって渡っていく。押すとそこを中心に紙が深くたたまれ、なぞると跡に沿って折り目が深くなる。",
+  "desc": "人工衛星のパネルにも使われるミウラ折り。1か所をたたむと、まわりも一緒にたたまれる。",
   "desc_en": "A sheet of mountain and valley folds fills the screen, lit green from one side and crimson from the other, and waves of deeper folding pass through it. Press to fold the paper tighter there; drag to deepen the creases.",
   "added": "2026-10-22",
   "updated": "2026-12-29"

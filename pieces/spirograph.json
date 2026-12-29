@@ -2,7 +2,7 @@
   "title": "SPIROGRAPH",
   "ja": "歯車で描くスピログラフ",
   "group": "curve",
-  "desc": "歯のついた長円の輪の内側を歯車が転がり、3つの穴に差した黄・桃・青緑のペンが光る線を同時に描く。描き終えると穴を替えてもう一度描き、次は歯車を取り替えて、前の線は薄れていく。押すと歯車が指のところまで転がって指のまわりの線が明るくなり、輪に沿ってなぞると歯車がついてきて、戻すと線が消える。",
+  "desc": "歯車の穴にペンを差してぐるぐる回す、あの定規。穴を替えると、違う花になる。",
   "desc_en": "A gear rolls inside a toothed oval ring, and yellow, pink and teal pens in three of its holes draw glowing lines at once. When a pass is done the pens move to other holes, then the gear is swapped and the older lines fade. Press and the gear rolls to your finger while nearby lines brighten; drag along the ring to lead the gear, and roll it back to undraw.",
   "added": "2026-02-21",
   "updated": "2026-12-29"

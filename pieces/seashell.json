@@ -2,7 +2,7 @@
   "title": "SEASHELL",
   "ja": "巻き貝の成長",
   "group": "grow",
-  "desc": "海の底の光の中で、赤い縞の巻き貝がゆっくり回りながら口の縁を足して育っていく。形は平たい渦から高い塔まで少しずつ変わる。押すとそこの殻がふくらんで青く光り、なぞると跡に沿ってふくらみが並び、殻といっしょに奥へ巻かれていく。",
+  "desc": "巻き貝は、口の縁に殻を足して大きくなる。足し方が少し違うだけで、平たい渦にも高い塔にもなる。",
   "desc_en": "A red-striped shell turns in undersea light, growing at its lip and slowly changing from a flat coil to a tall spire. Press to raise a glowing blue bump; drag to leave a row that winds inward as the shell grows.",
   "added": "2026-10-20",
   "updated": "2026-12-29"

@@ -2,7 +2,7 @@
   "title": "BALLOONS",
   "ja": "風に揺れる風船の束",
   "group": "force",
-  "desc": "夕暮れの空に、糸で結ばれた風船の束が浮かんでいる。風が吹くたびに束ごと傾いてぶつかり合い、ときどき1つがほどけて昇ると、下で新しい風船がふくらむ。押すと近くの風船が指へ引かれて光り、なぞるとついてくる。",
+  "desc": "夕暮れの空に浮かぶ風船の束。風が吹くとぶつかり合い、ときどき1つだけほどけて昇っていく。",
   "desc_en": "Bunches of balloons float on strings in the dusk, leaning and bumping in the wind. Now and then one slips free and a new one swells below. Press to draw the nearest balloon to you; drag to lead it.",
   "added": "2026-12-01",
   "updated": "2026-12-29"

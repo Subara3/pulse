@@ -2,7 +2,7 @@
   "title": "COLLATZ",
   "ja": "コラッツ予想の木",
   "group": "number",
-  "desc": "光の差す海の中で、枝分かれした海藻が1つの根から伸びて揺れ、枝先から光の粒が根へ下りていく。枝は、偶数なら半分に、奇数なら3倍して1を足すことをくり返して1に着くまでの数の道筋を束ねたもの。触ると近くの枝の束が指のほうへ寄り、触れた枝から根元までの道が金色に光る。",
+  "desc": "偶数なら半分に、奇数なら3倍して1を足す。どの数から始めても1に着くらしい、その道筋を束ねたら海藻になった。",
   "desc_en": "In a sunlit sea, branching kelp grows from a single root and sways while beads of light run down from the tips to the root. Each strand is the route a number takes to 1 when you keep halving it if even, or tripling it and adding one if odd. Touch and nearby strands lean toward your finger, and the route from the touched strand down to the root glows gold.",
   "added": "2026-02-12",
   "updated": "2026-12-29"

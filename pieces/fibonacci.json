@@ -2,7 +2,7 @@
   "title": "FIBONACCI",
   "ja": "ひまわりの種の渦とフィボナッチ数列",
   "group": "number",
-  "desc": "ひまわりの花のまん中で種が一粒ずつ生まれ、外へ押し出されながら二方向の渦に並ぶ。押すとそこの種が押しのけられて穴があき、縁の種が金色に光って花粉が舞う。横になぞると種の角度がずれて渦がほどけ、離すと元に戻る。",
+  "desc": "ひまわりの種は、まん中で1粒ずつ生まれて外へ押し出される。角度をほんの少しずらすと、あの渦はほどけてしまう。",
   "desc_en": "Seeds are born one by one at the heart of a sunflower and pushed outward, lining up in two families of spirals. Press to shove the seeds aside and open a hole with a glowing golden rim and a puff of pollen. Drag sideways to nudge the angle between seeds so the spirals come apart, then let go and they wind back.",
   "added": "2026-01-29",
   "updated": "2026-12-29"

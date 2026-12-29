@@ -2,7 +2,7 @@
   "title": "FIREFLY",
   "ja": "ホタルの同期明滅",
   "group": "swarm",
-  "desc": "夜の池のほとりの草むらで、ホタルがばらばらに光りながら飛び、近いものどうしから光る時刻が揃っていく。光るたびにまわりの草と靄が黄緑に照らされ、ときどき風が渡ると、揃っていた拍子がまたばらばらに戻る。押すとまわりのホタルがいっせいに光って指に寄ってきて、なぞった跡には明かりが残って草が照らされる。",
+  "desc": "ばらばらに光っていたホタルが、隣につられて、だんだん同じ拍子になる。風が渡ると、また揃わなくなる。",
   "desc_en": "In the grass beside a pond at night, fireflies drift and blink on their own, and neighbours gradually fall into the same beat. Each flash lights the grass and mist around it yellow-green and shows on the water; now and then a breeze crosses the field and the rhythm scatters again. Press and the fireflies nearby flash together and gather at your finger; drag to leave a trail of light that brightens the grass.",
   "added": "2026-09-23",
   "updated": "2026-12-29"

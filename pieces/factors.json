@@ -2,7 +2,7 @@
   "title": "FACTORS",
   "ja": "素因数分解の図",
   "group": "number",
-  "desc": "数えた数だけの光の玉が、その数を掛け算に分けた形どおりに、小さな輪を入れ子にして並ぶ。数が1つずつ増えて列になって流れ、素数のときは1つの大きな輪になる。押すとまわりの玉がはじけ、なぞると玉が指についてきて、離すと元の並びに戻る。",
+  "desc": "12なら2と2と3、というふうに、数を掛け算に分けた形で玉が並ぶ。分けられない素数が来ると、大きな輪が1つだけ。",
   "desc_en": "Beads of light arrange themselves in nested rings that follow how each number splits into factors. Numbers count up as they drift by, and a prime becomes one large ring. Press to scatter the beads; drag to pull them along.",
   "added": "2026-10-17",
   "updated": "2026-12-29"

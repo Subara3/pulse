@@ -2,7 +2,7 @@
   "title": "L-SYSTEM GARDEN",
   "ja": "Lシステムで育つ草木",
   "group": "grow",
-  "desc": "夕暮れの野に草や木が枝分かれしながら伸び、花をつけて、風が吹くたびになびく。押すと綿毛が散ってそこに新しい芽が伸び、なぞると指の通った跡の枝が押される。",
+  "desc": "「枝を伸ばして2つに分ける」のような決まりをくり返すと、草や木になる。押した場所にも芽が出る。",
   "desc_en": "Plants branch, bloom and sway in the wind on a field at dusk. Press to scatter fluff and raise a new sprout; drag to brush the branches aside.",
   "added": "2026-03-03",
   "updated": "2026-12-29"

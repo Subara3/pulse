@@ -2,7 +2,7 @@
   "title": "WATERWHEEL",
   "ja": "カオス水車",
   "group": "chaos",
-  "desc": "木の水車が3台、上から水を受けて、右へ回ったり左へ回ったりを決まった順番なしにくり返す。ガラスの器の底からは水が糸になって漏れ、下の池に落ちて波を立てる。押すとそこから金色の水が落ちて下の器にたまり、水車をなぞるとその向きに水車が回る。",
+  "desc": "水を受けて回る水車が、急に逆へ回りだす。いつ逆になるかは、誰にも当てられない。",
   "desc_en": "Three wooden waterwheels fill from above and turn one way, then the other, in no fixed order. Water leaks from the glass cups in long threads and ripples the pool below. Press and golden water pours from your finger into the cups beneath; drag along a wheel to turn it.",
   "added": "2026-10-10",
   "updated": "2026-12-29"

@@ -2,7 +2,7 @@
   "title": "HUDDLE",
   "ja": "押し合うペンギンの群れ",
   "group": "swarm",
-  "desc": "吹雪の氷の上で、何百羽ものペンギンが押し合って1つの塊になっている。塊の奥は橙色に温まり、風上の縁で雪をかぶって白くなった鳥は、縁を歩いて風下へ回りこむ。押すとまわりのペンギンが指から離れてすき間があき、なぞると通り道が割れて、離すとまた埋まっていく。",
+  "desc": "吹雪の中のペンギン、数百羽。寒い風上の鳥が風下へ回りこみ、それをくり返して全員で暖まる。",
   "desc_en": "On wind-blown ice, hundreds of penguins press together into one big crowd. The core of the huddle glows warm orange, while birds on the windward edge turn white with snow and walk around the rim to the sheltered side. Press and the penguins around your finger back away, opening a gap; drag to split a path through them, and when you let go the gap fills in again.",
   "added": "2026-11-04",
   "updated": "2026-12-29"

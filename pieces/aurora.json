@@ -2,7 +2,7 @@
   "title": "AURORA",
   "ja": "湖に映るオーロラ",
   "group": "light",
-  "desc": "雪山と湖の上に、緑と紫のオーロラの幕が何枚もかかってゆっくり波打つ。幕は縦の細い光の筋でできていて、ひだの縁が明るく光り、湖にも逆さに映る。押すと近くの幕がそこへ引き寄せられ、明るいところが幕に沿って左右へ走る。なぞると幕が指についてくる。",
+  "desc": "雪山の湖に、緑と紫のオーロラがかかる。水面には逆さまのオーロラ。幕はつまんで引っぱれる。",
   "desc_en": "Curtains of green and violet aurora hang over snowy mountains and a lake, slowly rippling. Each curtain is made of thin vertical rays, brightest along the edges of its folds, and the lake mirrors them upside down. Press and the nearest curtain is pulled toward that point while a bright patch runs left and right along it; drag and the curtain follows your finger.",
   "added": "2026-10-24",
   "updated": "2026-12-29"

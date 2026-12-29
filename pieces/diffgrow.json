@@ -2,7 +2,7 @@
   "title": "DIFFGROW",
   "ja": "折りたたまれて育つ線",
   "group": "grow",
-  "desc": "光る線が少しずつ長くなり、線どうしが押し合って、曲がりくねった模様に折りたたまれていく。伸びたばかりのところは白く熱を持ち、古いところは橙色に沈む。押すと指のまわりの線が押しのけられ、なぞると跡に沿って線がよける。",
+  "desc": "1本の線が伸び続け、行き場をなくして折りたたまれる。白いところが、いま伸びたばかりの部分。",
   "desc_en": "A glowing line keeps lengthening and folds into winding ridges as its sides push against each other, white-hot where it has just grown. Press to push the line aside; drag to make it give way along your path.",
   "added": "2026-04-11",
   "updated": "2026-12-29"

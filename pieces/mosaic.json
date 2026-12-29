@@ -2,7 +2,7 @@
   "title": "MOSAIC",
   "ja": "石を並べたモザイク",
   "group": "tile",
-  "desc": "桃色の石を敷いた床に、白や緑や金の石を輪に並べた丸い飾りがいくつもある。丸い飾りがゆっくり動くと石の列も一緒に曲がり、色の変わる石は裏返って並べ直される。押すとまわりの石が光って指を囲む輪になり、なぞると指の跡に沿って色の帯ができる。",
+  "desc": "小さな石を輪に並べた、丸い飾りの床。飾りが動くと、石は裏返って並び直す。",
   "desc_en": "A floor of pink stones holds round medallions laid in rings of white, green and gold. As the medallions slowly drift, the rows of stones bend with them, and stones that change colour flip over and are laid again. Press and the stones light up and form rings around your finger; drag to lay a coloured band along your path.",
   "added": "2026-12-04",
   "updated": "2026-12-29"

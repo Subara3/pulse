@@ -2,7 +2,7 @@
   "title": "CIRCLE PACKING",
   "ja": "円充填",
   "group": "tile",
-  "desc": "すき間に明るい小さな円が生まれ、隣の円に触れるまでふくらんで止まる。円はガラス玉のように描かれ、白から黄、橙、赤へ冷めていき、古くなると縮んで消える。押すとそこの円が熱くなってふくらみ、ぶつかった円を縮ませ、なぞると指についてきて通り道を押し分ける。",
+  "desc": "すき間に円が生まれ、隣にぶつかるまでふくらむ。熱いうちは白く、冷めると赤い。",
   "desc_en": "Small bright circles appear in the gaps and swell until they touch a neighbor. Drawn like glass beads, they cool from white through yellow and orange to red, then shrink away when they grow old. Press to heat and inflate the circle under your finger so the ones it meets shrink back; drag and it follows you, pushing a path through the rest.",
   "added": "2026-02-18",
   "updated": "2026-12-29"

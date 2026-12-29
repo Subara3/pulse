@@ -2,7 +2,7 @@
   "title": "OCTOPUS",
   "ja": "タコの腕の動き",
   "group": "mind",
-  "desc": "光の網が揺れる海底で、赤いタコが8本の腕を伸ばして石を探っている。腕の先は巻いたりほどけたりしながら石の縁をたどり、しばらくすると次の石へ移る。押すと頭がそちらを向いて腕が3本、明るい色に変わって指のまわりに集まり、なぞると腕が指についてくる。",
+  "desc": "タコが8本の腕で石を探っている。腕は1本ずつ、勝手に考えているように動く。",
   "desc_en": "On a sea floor crossed by ripples of light, a red octopus stretches out its eight arms and feels its way from stone to stone. The tips curl and uncurl along the edge of a stone, then move on to another. Press and its head turns toward you while three arms brighten and gather around your finger; drag and the arms follow.",
   "added": "2026-12-23",
   "updated": "2026-12-29"

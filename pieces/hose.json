@@ -2,7 +2,7 @@
   "title": "HOSE",
   "ja": "水の勢いで暴れるホース",
   "group": "chaos",
-  "desc": "上の管から下がった色つきのホースが、噴き出す水の勢いでひとりでに暴れる。水は弧を描いて輪になり、粒にちぎれて下の池に落ち、しぶきの向こうに虹がかかる。押すといちばん近いホースの先が指まで引かれ、なぞると振り回せて、放すとまた暴れ出す。池を押すと水がはね上がり、上のホースの勢いが増す。",
+  "desc": "水の勢いで、ホースがひとりでに暴れる。つかまえて振り回すこともできるが、放すとまた暴れ出す。",
   "desc_en": "Colored hoses hanging from a pipe whip about on their own, driven by the water rushing out of them. The water loops and arcs, breaks into drops and falls into a pool, with a rainbow standing in the spray. Press and the nearest nozzle is pulled to your finger; drag to swing it, and let go to set it thrashing again. Press the pool to throw up a splash and push the hose above it harder.",
   "added": "2026-11-21",
   "updated": "2026-12-29"
