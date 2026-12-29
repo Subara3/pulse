@@ -26,7 +26,7 @@ const all = args.includes('--all'), soft = args.includes('--soft');
 const PAR = +(process.env.PULSE_PAR || (soft ? 2 : 4));
 const WAIT = soft ? 24000 : 9000;
 const OG = path.join(ROOT, 'img', 'ogp'), TH = path.join(ROOT, 'img', 'thumb'), MAN = path.join(ROOT, 'img', 'stills.json');
-const hashOf = n => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'pieces', n + '.js'))).digest('hex').slice(0, 12);
+const hashOf = n => crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'pieces', n + '.js'), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 12);
 let man = {};
 try { man = JSON.parse(fs.readFileSync(MAN, 'utf8')); } catch (e) {}
 const saveMan = () => fs.writeFileSync(MAN, JSON.stringify(Object.fromEntries(Object.entries(man).sort()), null, 0).replace(/","/g, '",\n"') + '\n');
