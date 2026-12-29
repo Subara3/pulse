@@ -2,7 +2,8 @@
   "title": "MIRROR BALL",
   "ja": "ミラーボールの光",
   "group": "light",
-  "desc": "天井から下がったミラーボールがゆっくり回り、はね返った四角い光が壁と床と天井を流れていく。押すとまわりの光が水色になって指に集まり、玉からそこへ光の筋が伸びる。なぞると玉が回って、部屋じゅうの光が指の向きに流れる。",
-  "desc_en": "A mirror ball hangs from the ceiling and turns slowly, sending square patches of light across the walls, floor and ceiling. Press and nearby patches turn cyan and gather at your finger, with beams reaching out from the ball; drag and the ball turns, so all the light in the room flows the way you move.",
-  "added": "2026-12-27"
+  "desc": "天井から下がったミラーボールが回り、桃・橙・青緑の四角い光が部屋じゅうを流れていく。光は赤い幕のひだと磨いた床にも落ち、玉の鏡はときどききらりと光る。押すとまわりの光が指のところへ寄り集まって明るくなり、なぞると玉が回って、部屋じゅうの光がいっせいに流れる。",
+  "desc_en": "A mirror ball turns on its rod and sends pink, amber and teal squares of light drifting over red curtains and a polished floor, while its small mirrors glint now and then. Press and the nearby light crowds in around your finger; drag and the ball turns, sweeping every patch across the room at once.",
+  "added": "2026-12-27",
+  "updated": "2026-12-29"
 }

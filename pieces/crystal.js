@@ -159,13 +159,14 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       var f = S.k.form;
       prm = f === 1 ? FERN[(Math.random() * 2) | 0] : f === 2 ? PLATE[(Math.random() * 2) | 0] : CYCLE[cyc++ % 4];
       S.resetSim('ice'); phase = 0; pt = 0; done = 0; acc = 0; melt = 0; need = steps(Rc);
-      /* 空いている側に、あとから小さな結晶が 2 つ育つ */
+      /* 空いている側に、大きさの違う結晶が 4 つ、時期をずらして育つ */
       mates = [];
       var wide = LW * 0.5 - Rlim * 0.866 > H * 0.5 - Rlim, half = wide ? LW * 0.5 : H * 0.5, gap = half - Rlim * (wide ? 0.866 : 1);
-      if (gap > 70 * unit) for (var i = 0; i < 2; i++) {
-        var rc = Math.min(gap * 0.5 - 6, Rlim * 0.5) * (i === (cyc & 1) ? 1 : 0.72), dc = (half - rc - 8 - Math.random() * (gap - 2 * rc - 12) * 0.5) * (i ? 1 : -1);
-        var side = ((wide ? H : LW) * 0.5 - rc - 14) * S.rand(-1, 1);
-        mates.push({ x: W / 2 + (wide ? dc : side), y: H / 2 + (wide ? side : dc), at: need - steps(rc / cw) });
+      if (gap > 70 * unit) for (var i = 0; i < 4; i++) {
+        var big = (i >> 1) === (i & 1), along = (wide ? H : LW) * 0.5;
+        var rc = Math.min(gap * 0.5 - 6, Rlim * 0.5) * (big ? 1 : 0.62), dc = (half - gap * (big ? 0.5 : 0.42) + S.rand(-8, 8) * unit) * (i & 1 ? 1 : -1);
+        var side = (along - rc - 14) * (i >> 1 ? 1 : -1) * S.rand(0.72, 1);
+        mates.push({ x: W / 2 + (wide ? dc : side), y: H / 2 + (wide ? side : dc), at: Math.max(20, need - steps(rc / cw) * 1.05 - need * 0.2) });
       }
     }
     restart();
@@ -187,8 +188,8 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         pt += dt;
         if (phase === 0) {
           /* 育つ。出だしだけ急いで、すぐに形が見えるようにする */
-          acc += done < need * 0.4 ? 16 : need * 0.6 / (1500 / (0.4 + S.k.speed)) * f60;
-          n = Math.min(16, acc | 0); acc -= n;
+          acc += done < need * 0.62 ? 40 : need * 0.38 / (1500 / (0.4 + S.k.speed)) * f60;
+          n = Math.min(40, acc | 0); acc -= n;
           for (i = 0; i < mates.length; i++) if (done >= mates[i].at) { seed(mates[i].x, mates[i].y, 3); mates.splice(i--, 1); }
           if (done === 0) seed(W / 2, H / 2, 7);
           done += n;

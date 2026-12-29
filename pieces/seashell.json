@@ -2,7 +2,8 @@
   "title": "SEASHELL",
   "ja": "巻き貝の成長",
   "group": "grow",
-  "desc": "巻き貝の殻が、口の縁に輪を1本ずつ足しながら育っていく。古い輪は巻きに沿って奥へ送られ、先端に向かって小さくなる。殻の形は、平たい渦巻きから高い塔まで、ゆっくり変わっていく。押すとそこの殻が外へふくらんで水色に光り、なぞると指の跡に沿ってふくらみが並ぶ。ふくらみは殻といっしょに奥へ巻かれていく。",
-  "desc_en": "A snail shell grows by adding one ring at a time to the edge of its opening. Older rings are carried back along the coil and shrink toward the tip. The shape slowly changes, from a flat coil to a tall spire. Press and the shell swells outward there and glows cyan; drag and a row of swellings forms along your finger. The swellings are wound back into the shell as it grows.",
-  "added": "2026-10-20"
+  "desc": "海の底の光の中で、赤い縞の巻き貝がゆっくり回りながら口の縁を足して育っていく。形は平たい渦から高い塔まで少しずつ変わる。押すとそこの殻がふくらんで青く光り、なぞると跡に沿ってふくらみが並び、殻といっしょに奥へ巻かれていく。",
+  "desc_en": "A red-striped shell turns in undersea light, growing at its lip and slowly changing from a flat coil to a tall spire. Press to raise a glowing blue bump; drag to leave a row that winds inward as the shell grows.",
+  "added": "2026-10-20",
+  "updated": "2026-12-29"
 }

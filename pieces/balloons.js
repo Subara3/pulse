@@ -197,7 +197,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           if (ang > Math.PI) ang -= Math.PI * 2;
           ang = Math.max(-0.55, Math.min(0.55, ang));   // 糸がたるんでも横倒しにしない
           var cs = Math.cos(ang), sn = Math.sin(ang), bx = px[k] + sn * r * 0.95, by = py[k] - cs * r * 0.95;
-          c.setTransform(cs, sn, -sn, cs, bx, by);
+          c.save(); c.transform(cs, sn, -sn, cs, bx, by);
           /* 結び目 */
           c.fillStyle = pt.knot;
           c.beginPath(); c.moveTo(0, r * 0.96); c.lineTo(-r * 0.13, r * 1.13); c.lineTo(r * 0.13, r * 1.13); c.closePath(); c.fill();
@@ -217,11 +217,11 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           c.beginPath(); c.ellipse(0, -r * 0.05, r * 0.8, r * 0.9, 0, 0.25, 1.35); c.stroke();
           c.fillStyle = S.col(7, 0.5 + 0.3 * Z[b]);
           c.beginPath(); c.ellipse(-r * 0.36, -r * 0.5, r * 0.11, r * 0.2, 0.6, 0, 6.2832); c.fill();
+          c.restore();
           /* 照りのにじみと、触られた風船の灯り */
           g.dot(bx - (cs * 0.36 - sn * 0.5) * r, by - (sn * 0.36 + cs * 0.5) * r, r * 0.42, S.pal[7], 0.16 + 0.2 * Z[b]);
           if (gl > 0.03) g.dot(bx, by, r * 1.7, pt.lin, gl * 0.5);
         }
-        c.setTransform(1, 0, 0, 1, 0, 0);
         for (i = 0; i < S.ptr.length; i++) g.dot(S.ptr[i].x, S.ptr[i].y, 60 * scale, S.pal[7], 0.05);
       },
       /* 押すと、いちばん近い風船が指へ引かれ、まわりは押しのけられる */

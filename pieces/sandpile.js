@@ -119,8 +119,8 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       /* 開いたときから大きな模様が見えるように、先に積んでおく */
       if (n === 1) newSrc(NX * 0.5, NY * 0.5, rm * 0.8);
       else if (n === 2) {
-        newSrc(wide ? NX * 0.36 : NX * 0.5, wide ? NY * 0.52 : NY * 0.33, rm * 0.82);
-        newSrc(wide ? NX * 0.78 : NX * 0.5, wide ? NY * 0.42 : NY * 0.78, rm * 0.5);
+        newSrc(wide ? NX * 0.27 : NX * 0.5, wide ? NY * 0.5 : NY * 0.27, rm * 0.88);
+        newSrc(wide ? NX * 0.74 : NX * 0.5, wide ? NY * 0.5 : NY * 0.74, rm * 0.72);
       } else for (var q = 0; q < 4; q++) newSrc(NX * (q & 1 ? 0.73 : 0.27), NY * (q & 2 ? 0.73 : 0.27), rm * (0.75 - q * 0.15));
       /* 崩しきれなかった分は、最初の数フレームで続きを解く */
       relax(1500000);

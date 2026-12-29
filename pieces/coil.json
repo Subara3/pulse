@@ -2,7 +2,8 @@
   "title": "COIL",
   "ja": "輪を描いて積もる糸",
   "group": "curve",
-  "desc": "上に並んだ口から細い糸が落ち、下へ流れる床の上に輪や8の字を描いて積もっていく。押すと近くの口が指の上へ寄って水色の糸を落とし、なぞると指の跡に沿って輪が並ぶ。",
-  "desc_en": "Thin threads fall from a row of spouts and coil into loops and figure-eights on a floor that keeps sliding downward. Press and the nearest spout slides above your finger and drops a cyan thread; drag and it follows, laying loops along your path.",
-  "added": "2026-11-07"
+  "desc": "上の口から金色の糸が落ち、流れる板の上に輪や8の字を描いて積もっていく。落ちる速さと板の速さで、模様が替わる。押すと近くの口が指の上へ寄って白く光る糸を落とし、なぞると指の跡に沿って輪が並ぶ。",
+  "desc_en": "Golden threads fall onto a moving board and pile up in loops and figure eights, the pattern set by their speeds. Press to call a nozzle to your finger; drag to lay loops along your path.",
+  "added": "2026-11-07",
+  "updated": "2026-12-29"
 }

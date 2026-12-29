@@ -2,7 +2,8 @@
   "title": "ROMANESCO",
   "ja": "ロマネスコのフラクタル",
   "group": "fractal",
-  "desc": "渦に並んだつぼみの1つ1つが、また同じ渦に並んだ小さなつぼみでできていて、画面はそのつぼみの1つへ回りながらゆっくり寄っていく。押すと指のまわりのつぼみがふくらんで水色に光り、なぞると指の跡に沿ってふくらみが並んで、しばらくすると元に戻る。",
-  "desc_en": "Buds sit in a spiral, each one made of smaller buds in the same spiral, and the view slowly turns and moves into one of them. Press and the buds around your finger swell and glow cyan; drag and the swelling follows your path, then settles back.",
-  "added": "2026-11-17"
+  "desc": "黄緑のつぼみが渦に並び、その1つ1つがまた小さなつぼみの渦でできている。画面はそのつぼみの1つへ、回りながらゆっくり寄り続ける。押すとまわりのつぼみがふくらんで明るくなり、なぞると跡に沿ってふくらむ。",
+  "desc_en": "Yellow-green buds line up in spirals, and each bud is itself a spiral of smaller buds. The view keeps turning and closing in on one of them. Press to make the buds swell and brighten; drag to raise a ridge along your path.",
+  "added": "2026-11-17",
+  "updated": "2026-12-29"
 }

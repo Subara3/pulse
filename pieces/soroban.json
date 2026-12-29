@@ -2,7 +2,8 @@
   "title": "SOROBAN",
   "ja": "ひとりでに動くそろばん",
   "group": "number",
-  "desc": "何段も並んだそろばんの玉がひとりでに上下に滑る。1つずつ数えたり、倍にしたり、前の2つを足したりして、繰り上がるたびに玉の動きが左の桁へ走っていく。押すとその桁に玉が足されて水色に光って繰り上がりが左へ伝わり、なぞると指が通った桁に次々と玉が足される。",
-  "desc_en": "Rows of abacus beads slide up and down on their own, counting by one, doubling, or adding the previous two numbers, and each carry sends a ripple of moving beads toward the left. Press a rod and beads are added there, glowing cyan as the carry runs left; drag across the rods and each one you pass gains a bead.",
-  "added": "2026-12-16"
+  "desc": "何段も並んだそろばんの青い玉が、ひとりでに上下に滑って数を数える。動いた玉は金色に光り、繰り上がるたびに光が左の桁へ走る。押すとその桁に玉が足され、なぞると指が通った桁に次々と足される。",
+  "desc_en": "Blue beads slide by themselves on rows of abacuses, counting on their own. Moving beads glow gold and each carry runs to the left. Press a column to add a bead; drag to add to every column you pass.",
+  "added": "2026-12-16",
+  "updated": "2026-12-29"
 }

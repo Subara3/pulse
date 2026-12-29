@@ -2,7 +2,8 @@
   "title": "BLOOM",
   "ja": "花が開く様子",
   "group": "grow",
-  "desc": "画面を埋めた大小の花が、つぼみから花びらを1枚ずつ開き、開ききると外側の花びらから散っていく。押すとそこで水色の花が開いてまわりの花が押しのけられ、なぞると指の跡に沿って花が次々に開き、散った花びらが指の向きに流される。",
-  "desc_en": "Flowers large and small fill the screen, opening petal by petal from the bud and shedding from the outside once fully open. Press and a cyan flower opens there, pushing its neighbours aside; drag and flowers open one after another along your path while loose petals drift the way you moved.",
-  "added": "2026-12-22"
+  "desc": "紫や珊瑚色の花が画面いっぱいに重なり、つぼみから花びらを1枚ずつ開いていく。開ききった花は外側の花びらから散り、花びらは風に流れて消え、同じ場所にまたつぼみが出る。押すとそこで黄色い花が開いてまわりの花を押しのけ、なぞると指の跡に沿って花が次々に咲き、漂う花びらが指の向きに流される。",
+  "desc_en": "Purple and coral flowers crowd the screen, opening petal by petal from the bud. Fully open flowers shed from the outside, the petals drift off on the wind, and a new bud forms in the same spot. Press and a yellow flower opens there, pushing its neighbours aside; drag and flowers bloom one after another along your path while loose petals are swept along.",
+  "added": "2026-12-22",
+  "updated": "2026-12-29"
 }

@@ -2,7 +2,8 @@
   "title": "MUSIC BOX",
   "ja": "オルゴールの筒と櫛",
   "group": "number",
-  "desc": "オルゴールの大きな筒が回り、並んだ突起が下の櫛の歯を1本ずつはじいていく。突起の並びは1周ごとに替わり、列ごとに1本ずつ増える並び、斜めの列、弓なりの列が順に出てくる。押すとそこに水色の突起がまとめて立ち、なぞると指の跡に沿って突起が並んで、筒が回るとその形のまま櫛をはじく。",
-  "desc_en": "The large cylinder of a music box turns, and its pins pluck the teeth of the comb below one by one. The pins are arranged differently on every turn: one more pin per column, slanted rows, or curved rows. Press and a cluster of cyan pins rises under your finger; drag and pins line up along your path, then pluck the comb in that same shape as the cylinder turns.",
-  "added": "2026-12-24"
+  "desc": "銀色の筒が回り、並んだ突起が下の櫛の歯を1本ずつはじいていく。はじかれた歯からは橙色の光の粒が立ちのぼり、突起の並びは1周ごとに替わる。押すとそこに突起がまとめて立ち、なぞると指の跡に沿って並んで、回ってくるとその形のまま櫛をはじく。",
+  "desc_en": "A silver cylinder turns and its pins pluck the comb below, sending up orange sparks. The pattern changes with every turn. Press to raise a cluster of pins; drag to draw a line of pins that will play when it comes around.",
+  "added": "2026-12-24",
+  "updated": "2026-12-29"
 }

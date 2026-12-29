@@ -128,7 +128,10 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     return {
       frame: function (dt) {
         var i, j, q, speed = 1 / (26 - S.k.speed * 20), nC = Math.round(3 + Math.pow(S.k.circles, 1.6) * 60);
-        s = (s + dt * speed) % 1; phase += dt * speed; echoT += dt;
+        /* 描いた線へ形が移りきるまでは、ペンを止めて待つ */
+        var still = userShape && morph < 1;
+        if (!still) { s = (s + dt * speed) % 1; phase += dt * speed; }
+        echoT += dt;
         pk.a = pk.hold ? Math.min(1, pk.a + dt * 7) : pk.a * Math.exp(-dt * 1.5);
         if (morph < 1) {
           morph = Math.min(1, morph + dt / morphDur);
@@ -180,14 +183,17 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
 
         /* ペン先がなぞった跡: 新しいほど白く、古いほど青紫に沈む */
         evalAt(s, n);
-        TX[th] = ev[0]; TY[th] = ev[1]; TP[th] = phase; th = (th + 1) % TN; if (tn < TN) tn++;
+        var penX = ev[0], penY = ev[1];
+        if (!still) { TX[th] = penX; TY[th] = penY; TP[th] = phase; th = (th + 1) % TN; if (tn < TN) tn++; }
         keep += ((morph < 1 ? 0.3 : 0.92) - keep) * Math.min(1, dt * 0.8);
         ghostA = Math.max(0, ghostA - dt / 1.1);
-        var first = true, lx = 0, ly = 0;
+        var first = true, lx = 0, ly = 0, old = false;
         for (i = tn - 1; i >= 0; i--) {
           q = (th - 1 - i + TN * 2) % TN;
           var u = (phase - TP[q]) / keep;
           if (u > 1) continue;
+          if (userShape && old && TP[q] > cut) first = true;   // 前の形の跡と、描いた線の跡はつながない
+          old = TP[q] <= cut;
           wp(CX + (TX[q] - view.cx) * vs, CY + (TY[q] - view.cy) * vs);
           if (!first) {
             var fade = (1 - u) * (TP[q] < cut ? ghostA : 1);
@@ -199,7 +205,8 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           }
           lx = wq[0]; ly = wq[1]; first = false;
         }
-        var tx = lx, ty = ly;
+        wp(CX + (penX - view.cx) * vs, CY + (penY - view.cy) * vs);
+        var tx = wq[0], ty = wq[1];
 
         /* 円と腕。少し前の腕も薄く残して、動きを見せる */
         if (S.k.look === 0) {

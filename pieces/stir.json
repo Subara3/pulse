@@ -2,7 +2,8 @@
   "title": "STIR",
   "ja": "かき混ぜた水の縞模様",
   "group": "chaos",
-  "desc": "縞模様の水を円を描いて回る棒がかき混ぜ、縞は細く伸びて折り返されて何重もの層になる。押すとそこに水色のしずくが落ちて渦が巻き、なぞると水が指についてきて縞が引きずられる。",
-  "desc_en": "Rods moving in circles stir striped water, stretching the stripes thin and folding them into many layers. Press to drop cyan ink with a swirl, and drag to pull the water and stripes along your finger.",
-  "added": "2026-11-09"
+  "desc": "青と白の縞模様の水を、円を描いて回る棒がかき混ぜる。縞は細く伸びて折り返され、何重もの層になって流れていく。押すとそこに橙色のしずくが落ちて渦が巻き、なぞると縞が指に引きずられる。",
+  "desc_en": "Rods moving in circles stir water striped in blue and white, stretching and folding the bands into many layers. Press to drop orange dye into a swirl; drag to pull the stripes along.",
+  "added": "2026-11-09",
+  "updated": "2026-12-29"
 }

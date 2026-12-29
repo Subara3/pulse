@@ -1,8 +1,9 @@
 {
   "title": "CANOPY",
-  "ja": "見上げた木の枝",
+  "ja": "見上げた夜桜の枝",
   "group": "fractal",
-  "desc": "木の下から見上げると、画面の縁から伸びた幹が2本ずつに何度も分かれて細い枝になって空を覆っている。風で揺れながらゆっくり育っては薄れて、別の場所からまた伸びてくる。押すとまわりの枝が指をよけて広がり水色に光り、なぞると枝の分かれ目が指についてきて、離すと揺れながら元に戻る。",
-  "desc_en": "Looking up from under the trees, trunks reach in from the screen edges and split in two again and again into fine twigs that cover the sky, swaying in the wind as trees slowly grow, fade, and return somewhere else. Press and the branches around your finger bend away and glow cyan; drag and the opening follows you, and the branches swing back when you let go.",
-  "added": "2026-12-03"
+  "desc": "夜桜を真下から見上げると、2つずつに分かれ続ける枝が月の空を覆い、花が風に揺れている。木は順に花びらを散らして、別の場所からまた伸びる。押すと枝が指をよけて花びらが舞い、なぞると枝がついて動く。",
+  "desc_en": "Look straight up into cherry trees at night: branches that keep splitting in two cover the moonlit sky, and blossoms sway in the wind. Press to push the branches aside and shake petals loose; drag to move them.",
+  "added": "2026-12-03",
+  "updated": "2026-12-29"
 }

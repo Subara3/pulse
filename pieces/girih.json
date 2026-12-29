@@ -2,7 +2,8 @@
   "title": "GIRIH",
   "ja": "イスラムの幾何学模様",
   "group": "tile",
-  "desc": "多角形で埋めた床の各辺の中点から線が2本ずつ伸び、となりの線と交わって星形の帯模様になる。線の角度がゆっくり変わり、星が細くなったり太くなったりする波が床を渡っていく。押すとまわりの星が鋭くとがって水色に光り、なぞると跡に沿って星の形が変わる。",
-  "desc_en": "Two lines leave the midpoint of every edge of a tiled floor and meet their neighbours, forming a pattern of stars drawn as bands. The angle of the lines slowly shifts, so a wave of fattening and thinning stars moves across the floor. Press and the stars around you sharpen and light up in cyan; drag to reshape the stars along your path.",
-  "added": "2026-10-14"
+  "desc": "金色の組紐が床いっぱいに交わり、青い釉薬の星を囲んでいる。線の角度がゆっくり変わり、星が細くなったり太くなったりする波が渡っていく。押すとまわりの星が鋭くとがって光り、なぞると跡に沿って星の形が変わる。",
+  "desc_en": "Interlaced gold bands cover the floor and frame stars of blue glaze. The angles shift slowly, so waves of thinner and fuller stars pass across. Press to sharpen and light the stars nearby; drag to reshape them along your path.",
+  "added": "2026-10-14",
+  "updated": "2026-12-29"
 }

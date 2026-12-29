@@ -2,7 +2,8 @@
   "title": "BALLOONS",
   "ja": "風に揺れる風船の束",
   "group": "force",
-  "desc": "地面の杭に糸で結ばれた何十もの風船が浮かんでいる。風が吹くたびに束ごと傾いてとなりとぶつかり、ときどき糸がほどけた1つが空へ昇って、杭のところで新しい風船がふくらむ。押すといちばん近い風船が指のほうへ引かれて水色に光り、まわりの風船は押しのけられ、なぞると風船が指についてくる。",
-  "desc_en": "Dozens of balloons tied by strings to stakes in the ground float overhead, whole bunches tipping and bumping in each gust, and now and then one comes loose and drifts off into the sky while a new one inflates at the stake. Press and the nearest balloon is pulled toward your finger and glows cyan while the others are pushed aside; drag and the balloons follow.",
-  "added": "2026-12-01"
+  "desc": "夕暮れの空に、糸で結ばれた風船の束が浮かんでいる。風が吹くたびに束ごと傾いてぶつかり合い、ときどき1つがほどけて昇ると、下で新しい風船がふくらむ。押すと近くの風船が指へ引かれて光り、なぞるとついてくる。",
+  "desc_en": "Bunches of balloons float on strings in the dusk, leaning and bumping in the wind. Now and then one slips free and a new one swells below. Press to draw the nearest balloon to you; drag to lead it.",
+  "added": "2026-12-01",
+  "updated": "2026-12-29"
 }

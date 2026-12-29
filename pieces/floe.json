@@ -2,7 +2,8 @@
   "title": "FLOE",
   "ja": "海を流れる流氷",
   "group": "tile",
-  "desc": "大小の流氷が海面を覆って横へ流れ、うねりが通るたびに氷のすき間が開いたり閉じたりする。押すと氷が放射状に割れて押し広げられ、なぞると指の跡に水路が開いて、しばらくすると閉じる。",
-  "desc_en": "Ice floes of many sizes cover the sea and drift sideways, their gaps opening and closing as each swell passes. Press and the ice breaks outward from your finger; drag and a channel of open water opens along your path, then closes again.",
-  "added": "2026-11-08"
+  "desc": "大小の流氷が海面を覆って流れ、うねりが通るたびに、すき間から青緑の水がのぞく。押すと氷が割れて押し広げられ、なぞると指の跡に暗い水路が開いて、しばらくすると閉じる。",
+  "desc_en": "Ice floes of every size drift over the sea, and teal water shows between them as the swell passes. Press to break and spread the ice; drag to open a dark channel that slowly closes.",
+  "added": "2026-11-08",
+  "updated": "2026-12-29"
 }

@@ -27,7 +27,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
 }`,
   make: function (S) {
     var c = S.c, g = S.g, W = S.W, H = S.H, U = Math.min(W, H);
-    var D = 9, NN = (1 << (D + 1)) - 1, NT = W > H * 1.2 ? 7 : 6, NBK = 8;
+    var D = 8, NN = (1 << (D + 1)) - 1, NT = W > H * 1.2 ? 7 : 6, NBK = 8;
     var dep = new Uint8Array(NN), i, k;
     for (i = 0; i < NN; i++) dep[i] = Math.floor(Math.log2(i + 1) + 1e-9);
     /* 花の色を先に作っておく（桃色 → 淡い桃色 → 白） */
@@ -63,9 +63,9 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       }
       t.bk[0] = NBK - 1;
       /* 花: 細い枝に沿って房になって付く */
-      var nb = 0;
+      var nb = 0, k;
       for (i = 15; i < NN; i++) {
-        var cnt = dep[i] >= D ? 4 : dep[i] >= 7 ? 3 : dep[i] >= 5 ? 2 : 1;
+        var cnt = dep[i] >= D ? 5 : dep[i] >= 7 ? 4 : dep[i] >= 5 ? 2 : 1;
         for (k = 0; k < cnt && nb < t.bn.length; k++) {
           t.bn[nb] = i; t.bt[nb] = dep[i] >= D ? S.rand(0.3, 1.1) : S.rand(0, 1);
           t.bo[nb] = S.rand(-1, 1) * U * 0.012;
@@ -97,7 +97,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       PX[i] = x; PY[i] = y; PVX[i] = vx; PVY[i] = vy; PA[i] = 0; PL[i] = S.rand(5, 10); PS[i] = S.rand(0.6, 1.5); PPH[i] = S.rand(0, 6.28);
     }
     function shed(t, vx, vy) {
-      var n = 255 + Math.floor(Math.random() * (NN - 255));
+      var n = 127 + Math.floor(Math.random() * (NN - 127));
       if (dep[n] + 1.5 > t.g * (D + 2)) return;
       petal(t.X[n], t.Y[n], vx + S.rand(-8, 8), vy + S.rand(-8, 8));
     }
@@ -160,7 +160,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           if (t.tier !== tier || t.alpha <= 0) continue;
           c.globalAlpha = Math.max(0, t.alpha) * (tier ? 1 : 0.8);
           for (var pass = 0; pass < 2; pass++) {
-            for (var b = NBK - 1; b >= (pass ? 3 : 0); b--) {
+            for (var b = NBK - 1; b >= (pass ? 4 : 0); b--) {
               var lw = 0.7 * Math.pow(1.75, b + 0.5);
               c.beginPath();
               for (i = 0; i < NN; i++) {
@@ -183,7 +183,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         for (k = 0; k < NT; k++) {
           t = trees[k];
           if (t.alpha <= 0) continue;
-          var G = t.g * (D + 2), base = (t.tier ? 0.3 : 0.13) * t.alpha;
+          var G = t.g * (D + 2), base = (t.tier ? 0.2 : 0.1) * t.alpha;
           for (i = 0; i < t.nb; i++) {
             n = t.bn[i];
             var op = G - dep[n] - 1.2;
@@ -195,7 +195,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
             var a = base * op * (0.72 + 0.28 * Math.sin(time * 0.7 + t.bp[i] * 3)), ci = t.bc[i];
             for (q = 0; q < np; q++) {
               var dx = x - push[q].x, dy = y - push[q].y, e = Math.exp(-(dx * dx + dy * dy) / R2) * Math.abs(push[q].st);
-              if (e > 0.05) { a *= 1 + e * 1.6; ci = Math.min(7, ci + Math.round(e * 4)); }
+              if (e > 0.05) { a *= 1 + e * 0.9; ci = Math.min(7, ci + Math.round(e * 4)); }
             }
             g.dot(x, y, t.br[i] * (0.6 + 0.4 * op), BC[ci], a, 0.55);
           }

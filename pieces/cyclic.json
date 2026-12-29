@@ -2,7 +2,8 @@
   "title": "CYCLIC",
   "ja": "循環セルオートマトン",
   "group": "lattice",
-  "desc": "短い線が画面いっぱいに並び、明るい帯が渦を巻きながら外へ広がっていく。押したところに新しい渦の中心ができ、なぞった跡からは新しい波が両側へ広がる。",
-  "desc_en": "Short strokes fill the screen, and bright bands spiral outward through them. Touch sets a new spiral centre, and bands start spreading from there too.",
-  "added": "2026-08-24"
+  "desc": "暗い紫の中を、桃色に光る角ばった渦が外へ広がり続ける。押すとそこに新しい渦の中心ができ、なぞると金色の跡が残って、そこから波が両側へ広がる。",
+  "desc_en": "Angular spirals glow pink and keep spreading through dark purple. Press to start a new spiral; drag to leave a golden trail that sends waves out on both sides.",
+  "added": "2026-08-24",
+  "updated": "2026-12-29"
 }

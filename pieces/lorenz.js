@@ -17,12 +17,12 @@ PULSE.piece('lorenz', {
     var cool = S.pal[2], warm = S.pal[3], col = [0, 0, 0];
     return {
       frame: function (dt) {
-        sc = Math.min(S.W / 50, S.H / 54); cx = S.W / 2; cy = S.H / 2;
+        sc = Math.min(S.W / 44, S.H / 49); cx = S.W / 2; cy = S.H / 2;
         yawV *= Math.pow(0.05, dt);
         yaw += (0.05 + S.k.spin * 0.3) * dt + yawV * dt;
         var cs = Math.cos(yaw), sn = Math.sin(yaw);
         var h = dt * (0.25 + S.k.speed * 0.9), sub = 2, hs = h / sub;
-        var ptrs = S.ptr, g = S.g;
+        var ptrs = S.ptr, g = S.g, bx = S.W > S.H ? 2.3 : 1.7;
         for (var i = 0; i < N; i++) {
           var x = X[i], y = Y[i], z = Z[i];
           for (var s = 0; s < sub; s++) {
@@ -44,7 +44,10 @@ PULSE.piece('lorenz', {
             var sp = Math.hypot(sx - px, sy - py);
             var w = 1 / (1 + Math.exp(-x * 0.35));
             col[0] = cool[0] + (warm[0] - cool[0]) * w; col[1] = cool[1] + (warm[1] - cool[1]) * w; col[2] = cool[2] + (warm[2] - cool[2]) * w;
-            g.line(px, py, sx, sy, 1.2, col, Math.min(0.2, 0.012 + sp * 0.006));
+            var al = Math.min(0.2, 0.012 + sp * 0.006);
+            g.line(px, py, sx, sy, 1.2, col, al);
+            /* 奥に、同じ渦を大きくぼかして重ねる */
+            if (i % 3 === 0) g.line(cx + (px - cx) * bx, cy + (py - cy) * 1.7, cx + (sx - cx) * bx, cy + (sy - cy) * 1.7, 5, col, al * 0.16, 1);
           }
           PX[i] = sx; PY[i] = sy;
         }
