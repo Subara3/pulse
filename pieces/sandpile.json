@@ -2,7 +2,8 @@
   "title": "SANDPILE",
   "ja": "砂山モデル",
   "group": "lattice",
-  "desc": "中心に砂粒が1粒ずつ落ち、4粒たまったマスは隣の4マスに1粒ずつ崩れる。高さの境目を線で描いた模様が円く広がり、画面の上下に届くと横へ伸びて画面を埋めていく。押すとそこに砂がまとめて落ちて、まわりに水色の小さな模様の円が広がり、なぞると指の跡に沿って砂が落ちて模様がつながる。",
-  "desc_en": "Grains fall one by one onto the centre and any square holding four spills a grain to each neighbour, so a round pattern drawn along the boundaries between heights grows outward, then spreads sideways across the screen once it reaches the top and bottom. Press and a heap of sand drops there, opening a small cyan pattern of its own; drag and sand falls along your path, joining the patterns together.",
-  "added": "2026-02-10"
+  "desc": "砂粒が落ち続け、4粒たまったマスが隣の4マスに崩れて、金と錆色の細かな模様が円く広がっていく。大きくなると吹き払われて、また積もりはじめる。押すとそこに砂がまとめて落ち、なぞると指の跡に沿って模様がつながる。",
+  "desc_en": "Grains keep falling, and any square holding four spills to its neighbours, so round mosaics of gold and rust spread outward until they are blown away and begin again. Press to drop a heap; drag to join the patterns.",
+  "added": "2026-02-10",
+  "updated": "2026-12-29"
 }

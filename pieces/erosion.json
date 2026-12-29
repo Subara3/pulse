@@ -2,7 +2,8 @@
   "title": "EROSION",
   "ja": "川の浸食のシミュレーション",
   "group": "grow",
-  "desc": "等高線で描いた島を、川が少しずつ谷を削り、上流へ枝分かれしながら伸びていく。押したりなぞったりするとそこに雨が降り、その水が通る川筋が海まで水色に光って、水の粒が谷を下っていく。",
-  "desc_en": "An island drawn in contour lines, where rivers slowly carve their valleys and branch further upstream. Trace across it to make rain fall there; the drops run down the valleys to the sea and that river swells.",
-  "added": "2026-04-15"
+  "desc": "空から見た緑の島に、川が少しずつ谷を削り、上流へ枝分かれしながら伸びていく。押したりなぞったりするとそこに雨が降り、水の通る川筋が海まで青白く光る。",
+  "desc_en": "On a green island seen from above, rivers slowly carve valleys and branch upstream. Press or drag to make it rain; the streams carrying that water glow all the way to the sea.",
+  "added": "2026-04-15",
+  "updated": "2026-12-29"
 }

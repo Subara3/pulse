@@ -2,7 +2,8 @@
   "title": "LIFE",
   "ja": "ライフゲーム",
   "group": "lattice",
-  "desc": "方眼の上で、隣り合う点どうしを線で結んだ形が、生まれたり消えたりしながら変わっていく。押したところには脈を打つ大きな形が置かれ、なぞった跡には点の線が引かれる。指を離すと、その線から形が増えていく。",
-  "desc_en": "On graph paper, living cells are drawn as nodes joined to their neighbours by thin lines, appearing and fading as the generations pass. Touch scatters new cells that spread from there.",
-  "added": "2026-01-29"
+  "desc": "暗い盤の上で、橙色の灯りの集まりが生まれたり消えたりしながら形を変えていく。押すとそこに大きな形が置かれ、なぞると灯りの線が引かれて、そこから形が増えていく。",
+  "desc_en": "Clusters of warm lights appear, change and go out across a dark board. Press to place a large pattern; drag to draw a line of lights that spreads into new shapes.",
+  "added": "2026-01-29",
+  "updated": "2026-12-29"
 }

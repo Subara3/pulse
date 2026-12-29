@@ -2,7 +2,8 @@
   "title": "REACTION",
   "ja": "反応拡散の模様",
   "group": "lattice",
-  "desc": "白い線で描いた模様が、枝分かれしたり丸い粒に分かれたりしながら、少しずつ形を変えていく。押したところには同心円の輪が描かれ、なぞったところには線に沿った筋ができる。どちらも数秒でまわりの模様に溶けていく。",
-  "desc_en": "Patterns drawn in thin white lines slowly change shape, branching like coral or splitting into round cells. Touch clears a small spot and plants a seed, and a new pattern grows out from it.",
-  "added": "2026-02-09"
+  "desc": "珊瑚のような桃色と橙色の筋が、枝分かれしたり粒に分かれたりしながら、少しずつ形を変えていく。押したりなぞったりしたところは筋が消えて白い芽になり、数秒でまわりの模様に育ってつながる。",
+  "desc_en": "Coral-like ridges in pink and orange branch, split into dots and slowly rearrange. Press or drag to clear a path; pale buds form there and grow back into the pattern within seconds.",
+  "added": "2026-02-09",
+  "updated": "2026-12-29"
 }

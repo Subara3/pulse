@@ -2,7 +2,8 @@
   "title": "LORENZ",
   "ja": "ローレンツ・アトラクタ",
   "group": "chaos",
-  "desc": "数千の白い点が、左右2つの渦のあいだを行き来しながら回り続ける。触ったところの点が水色に光り、時間がたつと別々の道に分かれて全体に散らばる。なぞると、なぞったところの点が押し出され、光りながら渦に戻っていく。",
-  "desc_en": "Thousands of white dots circle back and forth between two whirls; drag to turn the view. Touching lights up a small cluster of neighbouring dots in cyan, and over time they split onto separate paths and spread across the whole shape.",
-  "added": "2026-01-29"
+  "desc": "数千の光の粒が、橙と水色の2つの渦を行き来しながら回り続ける。同じ軌道は二度と通らない。押すとまわりの粒が指へ引き寄せられ、なぞると全体の向きが変わる。",
+  "desc_en": "Thousands of lights circle between an orange whirl and a blue one, never taking the same path twice. Press to draw nearby lights to your finger; drag to turn the whole shape.",
+  "added": "2026-01-29",
+  "updated": "2026-12-29"
 }

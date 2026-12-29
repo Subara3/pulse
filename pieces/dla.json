@@ -2,7 +2,8 @@
   "title": "DLA",
   "ja": "拡散律速凝集",
   "group": "grow",
-  "desc": "小さな粒がでたらめに動き回り、円の縁や先に止まった粒にふれるとそこで止まる。止まった粒が積もって、中心へ向かう枝が伸びていく。押すとそこに粒が集まって小さな枝がすぐに育ち、なぞると指の跡に沿って枝の列ができる。",
-  "desc_en": "Tiny grains drift randomly and stop when they touch the edge of a ring or grains already stuck there. They build up into branches reaching toward the center. A tap places a new seed; dragging releases grains from your finger.",
-  "added": "2026-02-15"
+  "desc": "桃色の粒がでたらめに漂い、紫の枝にふれるとそこで止まって、枝が四方へ伸びていく。くっついたばかりの先は金色に光る。押すとそこに新しい枝が育ちはじめ、なぞると指の跡に沿って枝の列ができる。",
+  "desc_en": "Pink grains drift at random and stick when they touch the violet branches, which spread in every direction with golden tips. Press to start a new branch; drag to leave a line of them.",
+  "added": "2026-02-15",
+  "updated": "2026-12-29"
 }
