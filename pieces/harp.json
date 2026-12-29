@@ -2,7 +2,8 @@
   "title": "HARP",
   "ja": "風で鳴る弦",
   "group": "curve",
-  "desc": "縦に張った何十本もの弦が、吹き抜ける風を受けてひとりでに震え、ふくらみとくびれが並んだ形で揺れる。押すといちばん近い弦が水色になって指のところまで引かれ、離すとはじかれて震え、なぞると指が横切った弦が次々にはじかれる。",
-  "desc_en": "Dozens of upright strings shiver on their own as gusts of wind pass through, swaying in shapes of bulges and narrow points. Press and the nearest string turns cyan and is pulled to your finger, then rings when you let go; drag across and every string you cross is plucked in turn.",
-  "added": "2026-12-21"
+  "desc": "竪琴に張った何十本もの弦が、吹き抜ける風を受けてひとりでに震える。風の通った所から、ふくらみとくびれの並んだ光の帯になって揺れ、綿毛が弦のあいだを流れていく。押すといちばん近い弦が指につままれ、離すとはじけて光が散る。なぞると、横切った弦が次々にはじかれる。",
+  "desc_en": "Dozens of harp strings shiver on their own as the wind passes through. Where a gust goes by they blur into bands of light with bulges and narrow points, and tufts of down drift between them. Press to pinch the nearest string, let go and it springs back with a scatter of light; drag across to pluck every string you cross.",
+  "added": "2026-12-21",
+  "updated": "2026-12-29"
 }
