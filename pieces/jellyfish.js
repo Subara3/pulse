@@ -1,7 +1,7 @@
 /* JELLYFISH — 深い青の水を昇る橙のクラゲ。水と光の筋はシェーダー、傘と口腕は 2D キャンバス、触手と光る粒は光の線で描く */
 PULSE.piece('jellyfish', {
-  pal: ['#02050f', '#0a2c62', '#ff8436', '#ffdcb4', '#c2431f', '#5cbcf0', '#f2fbff'],
-  look: { bloom: 0.9, thr: 0.6, grain: 0.035, vig: 0.42, emit: 0.55 },
+  pal: ['#02050f', '#0a2c62', '#ff8436', '#ffdcb4', '#c2431f', '#5cbcf0', '#f2fbff', '#c46cf0'],
+  look: { bloom: 0.75, thr: 0.66, grain: 0.035, vig: 0.42, emit: 0.3 },
   music: { mood: 'deep', touch: 'drop' },
   ink: true,
   ctl: [
@@ -29,8 +29,8 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     var W = S.W, H = S.H, c = S.c, g = S.g, PI = Math.PI, TAU = PI * 2;
     var unit = Math.max(0.75, Math.min(1.45, Math.min(W, H) / 720));
     var NK = 9, NA = 7, FX = 0, FY = 0, i, k;
-    var jel = [], puffs = [];
-    var base = Math.max(8, Math.min(22, W * H / 50000));
+    var jel = [], puffs = [], born = 0;
+    var base = Math.max(7, Math.min(20, W * H / 62000));
 
     function lay(J) {   // 触手と口腕を、傘の後ろへまっすぐ垂らす
       var bx = Math.cos(J.a), by = Math.sin(J.a), t, k;
@@ -43,15 +43,15 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       }
     }
     function mk(z, x, y, baby) {
-      var R = (baby ? S.rand(12, 17) : 23 + 56 * Math.pow(z, 1.7)) * unit, nt = baby ? 6 : z > 0.45 ? 12 : 8;
+      var R = (baby ? S.rand(24, 32) : 26 + 96 * Math.pow(z, 1.6)) * unit, nt = baby ? 8 : z > 0.45 ? 16 : 10;
       var J = { x: x, y: y, z: z, R: R, a: -PI / 2 + S.rand(-0.5, 0.5), sp: S.rand(6, 18) * unit, ph: Math.random(), per: (2.3 + 2.1 * z) * S.rand(0.9, 1.1),
-        sd: S.rand(0, 100), nt: nt, seg: R * 0.34, sq: 0, baby: baby, T: new Float32Array(nt * NK * 2), A: new Float32Array(4 * NA * 2) };
+        sd: S.rand(0, 100), nt: nt, seg: R * 0.34, sq: 0, baby: baby, glow: baby ? 1 : 0, kind: born++ % 3 === 1 ? 1 : 0, T: new Float32Array(nt * NK * 2), A: new Float32Array(4 * NA * 2) };
       lay(J);
       jel.push(J); jel.sort(function (p, q) { return p.z - q.z; });
       return J;
     }
     function count() { var n = 0; for (var i = 0; i < jel.length; i++) if (!jel[i].baby) n++; return n; }
-    for (i = 0; i < Math.round(base * (0.5 + 0.8 * S.k.count)); i++) mk(Math.pow(Math.random(), 0.8), S.rand(0.04, 0.96) * W, S.rand(0.05, 1.05) * H, false);
+    for (i = 0; i < Math.round(base * (0.5 + 0.8 * S.k.count)); i++) mk((i * 0.618 + 0.55) % 1, ((i * 0.7549 + 0.2) % 1 * 0.92 + 0.04) * W, ((i * 0.5698 + 0.3) % 1 * 1.05 + 0.05) * H, false);
 
     /* 水の粒（指で水が動くと光る） */
     var NP = Math.round(Math.min(220, W * H / 5200));
@@ -80,12 +80,12 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       }
     }
     function startle(x, y) {
-      var rad = 235 * unit;
+      var rad = 330 * unit;
       for (var i = 0; i < jel.length; i++) {
         var J = jel[i], dx = J.x - x, dy = J.y - y, d = Math.sqrt(dx * dx + dy * dy);
         if (d > rad) continue;
         var da = Math.atan2(dy, dx) - J.a; da = Math.atan2(Math.sin(da), Math.cos(da));
-        J.a += da * 0.75 * (1 - d / rad * 0.5); J.ph = Math.floor(J.ph); J.sp += 22 * unit;
+        J.a += da * 0.75 * (1 - d / rad * 0.5); J.ph = Math.floor(J.ph); J.sp += 34 * unit; J.glow = Math.max(J.glow, 1.2 - d / rad);
       }
     }
     function light(x, y, rad, v) {
@@ -95,46 +95,61 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       }
     }
 
+    /* 傘: 奥の縁 → 透ける丸み → 筋 → 内側の灯り → ひらひらの縁 の順に重ねる */
     function bell(J, al, fog) {
-      var R = J.R, sq = J.sq, w = R * (1 - 0.3 * sq), h = R * 1.02 * (1 + 0.24 * sq), n = 8, i;
+      var R = J.R, sq = J.sq, w = R * (1 - 0.3 * sq), h = R * 1.02 * (1 + 0.24 * sq), n = 12, e = R * 0.2 * (1 - 0.35 * sq), i, a, x, m = J.kind, gl = Math.min(1, J.glow);
+      function col(q, k, al2) { return S.mixc(q, 1, k, al2 * al); }
       c.save(); c.translate(J.x, J.y); c.rotate(J.a + PI / 2);
-      c.beginPath();
-      c.moveTo(-w, 0);
-      c.bezierCurveTo(-w * 1.1, -h * 0.72, -w * 0.58, -h, 0, -h);
-      c.bezierCurveTo(w * 0.58, -h, w * 1.1, -h * 0.72, w, 0);
-      for (i = 0; i < n; i++) { var x0 = w - (i + 0.5) * 2 * w / n, x1 = w - (i + 1) * 2 * w / n; c.quadraticCurveTo(x0, R * 0.17 * (1 - 0.4 * sq), x1, 0); }
-      var gr = c.createRadialGradient(0, -h * 0.6, R * 0.05, 0, -h * 0.4, R * 1.25);
-      gr.addColorStop(0, S.mixc(3, 1, fog * 0.6, 0.82 * al)); gr.addColorStop(0.45, S.mixc(2, 1, fog, 0.5 * al)); gr.addColorStop(1, S.mixc(4, 1, fog, 0.74 * al));
-      c.fillStyle = gr; c.fill();
-      c.strokeStyle = S.mixc(3, 1, fog, 0.6 * al); c.lineWidth = Math.max(1, R * 0.035); c.stroke();
-      /* 傘の放射状の筋 */
-      c.strokeStyle = S.mixc(4, 1, fog, 0.42 * al); c.lineWidth = Math.max(0.8, R * 0.04);
-      c.beginPath();
-      for (i = 1; i < n; i++) { var rx = -w + i * 2 * w / n; c.moveTo(0, -h * 0.93); c.quadraticCurveTo(rx * 1.12, -h * 0.62, rx, 0); }
-      c.stroke();
-      /* 中の明るい部分と、上からの照り返し */
-      c.fillStyle = S.mixc(3, 1, fog * 0.5, 0.34 * al);
-      c.beginPath(); c.ellipse(0, -h * 0.42, w * 0.42, h * 0.24, 0, 0, TAU); c.fill();
-      c.fillStyle = 'rgba(255,255,255,' + (0.2 * al) + ')';
-      c.beginPath(); c.ellipse(-w * 0.3, -h * 0.72, w * 0.22, h * 0.1, -0.5, 0, TAU); c.fill();
+      c.fillStyle = col(4 + m * 3, 0.35 + fog * 0.5, 0.55); c.beginPath(); c.ellipse(0, 0, w * 0.97, e, 0, 0, TAU); c.fill();
+      function dome() {
+        c.beginPath(); c.moveTo(-w, 0);
+        c.bezierCurveTo(-w * 1.12, -h * 0.72, -w * 0.6, -h, 0, -h); c.bezierCurveTo(w * 0.6, -h, w * 1.12, -h * 0.72, w, 0);
+        for (i = 0; i < n; i++) {
+          var a0 = (i + 0.5) / n * PI, a1 = (i + 1) / n * PI, f = 1.45 + 0.12 * Math.sin(S.t * 1.7 + i * 1.3 + J.sd);
+          c.quadraticCurveTo(Math.cos(a0) * w * 1.05, Math.sin(a0) * e * f + R * 0.07, Math.cos(a1) * w, Math.sin(a1) * e);
+        }
+      }
+      var gr = c.createRadialGradient(-w * 0.12, -h * 0.55, R * 0.05, 0, -h * 0.35, R * 1.15);
+      gr.addColorStop(0, col(3, fog * 0.6, 0.62 + 0.3 * gl)); gr.addColorStop(0.42, col(2 + m * 5, fog, 0.42 + 0.3 * gl)); gr.addColorStop(0.8, col(4 + m * 3, fog + 0.12 * m, 0.6)); gr.addColorStop(1, col(2 + m * 5, fog, 0.85));
+      dome(); c.fillStyle = gr; c.fill();
+      c.strokeStyle = col(3, fog, 0.75); c.lineWidth = Math.max(1, R * 0.028); c.stroke();
+      /* 丸みに沿った筋。太い帯と細い線 */
+      for (var ps = 0; ps < 2; ps++) {
+        c.strokeStyle = ps ? col(3, fog, 0.34) : col(4 + m * 3, fog * 0.8, 0.4); c.lineWidth = R * (ps ? 0.018 : 0.075);
+        c.beginPath();
+        for (i = 1; i < n; i++) { a = i / n * PI; x = Math.cos(a) * w; c.moveTo(x * 0.16, -h * 0.94); c.bezierCurveTo(x * 0.85, -h * 0.85, x * 1.1, -h * 0.4, x, Math.sin(a) * e); }
+        c.stroke();
+      }
+      /* 内側にもう 1 枚、灯りのともる小さな丸み */
+      var iw = w * 0.52, ih = h * 0.6;
+      gr = c.createLinearGradient(0, -h * 0.84, 0, -h * 0.16);
+      gr.addColorStop(0, col(3, fog * 0.6, 0.5 + 0.4 * gl)); gr.addColorStop(1, col(2 + m * 5, fog, 0.04 + 0.3 * gl));
+      c.fillStyle = gr; c.beginPath(); c.moveTo(-iw, -h * 0.2);
+      c.bezierCurveTo(-iw * 1.1, -h * 0.2 - ih * 0.8, -iw * 0.5, -h * 0.2 - ih, 0, -h * 0.2 - ih); c.bezierCurveTo(iw * 0.5, -h * 0.2 - ih, iw * 1.1, -h * 0.2 - ih * 0.8, iw, -h * 0.2);
+      for (i = 0; i < 5; i++) c.quadraticCurveTo(iw * (1 - (i + 0.5) * 0.4), -h * 0.02, iw * (1 - (i + 1) * 0.4), -h * 0.2);
+      c.fill();
+      /* 縁の光る点と、上からの照り */
+      c.fillStyle = col(6, fog * 0.7, 0.75);
+      c.beginPath(); for (i = 0; i <= n; i++) { a = i / n * PI; x = Math.cos(a) * w; c.moveTo(x + R * 0.03, Math.sin(a) * e); c.arc(x, Math.sin(a) * e, R * 0.03, 0, TAU); } c.fill();
+      c.strokeStyle = col(6, fog, 0.42); c.lineCap = 'round'; c.lineWidth = R * 0.075;
+      c.beginPath(); c.moveTo(-w * 0.74, -h * 0.5); c.quadraticCurveTo(-w * 0.6, -h * 0.8, -w * 0.28, -h * 0.9); c.stroke();
       c.restore();
     }
+    /* 口腕: 縁の波打つ帯 */
     function arms(J, al, fog) {
-      var P = J.A, R = J.R, t = S.t;
-      for (var pass = 0; pass < 2; pass++) {
-        c.strokeStyle = pass ? S.mixc(3, 1, fog, 0.4 * al) : S.mixc(2, 1, fog, 0.3 * al);
-        c.lineWidth = pass ? R * 0.06 : R * 0.2;
-        c.beginPath();
-        for (var a = 0; a < 4; a++) {
-          var o = a * NA * 2, lx = P[o], ly = P[o + 1];
-          c.moveTo(lx, ly);
-          for (var k = 1; k < NA; k++) {
-            var fr = Math.sin(k * 1.9 + t * 1.6 + J.sd + a * 2) * R * 0.09 * (pass ? 1.6 : 1);
-            var x = P[o + k * 2] + fr, y = P[o + k * 2 + 1] + fr * 0.4;
-            c.quadraticCurveTo(lx, ly, (lx + x) / 2, (ly + y) / 2); lx = x; ly = y;
-          }
+      var P = J.A, R = J.R, t = S.t, m = J.kind, side, k, o, a, ex = [], ey = [];
+      for (a = 0; a < 4; a++) {
+        o = a * NA * 2; var q = 0;
+        for (side = -1; side < 2; side += 2) for (var j = 0; j <= (NA - 1) * 3; j++) {
+          var jj = side < 0 ? j : (NA - 1) * 3 - j, u = jj / 3; k = Math.min(NA - 2, Math.floor(u)); var f = u - k, i0 = o + k * 2;
+          var dx = P[i0 + 2] - P[i0], dy = P[i0 + 3] - P[i0 + 1], d = Math.sqrt(dx * dx + dy * dy) || 1, tp = 1 - u / (NA - 1);
+          var wd = R * (0.05 + 0.15 * tp) * (1 + 0.55 * Math.sin(jj * 1.7 + side * 1.1 - t * 1.8 + J.sd + a * 2)) * side;
+          ex[q] = P[i0] + dx * f - dy / d * wd; ey[q++] = P[i0 + 1] + dy * f + dx / d * wd;
         }
-        c.stroke();
+        c.beginPath(); c.moveTo(ex[0], ey[0]);
+        for (k = 1; k < q - 1; k++) c.quadraticCurveTo(ex[k], ey[k], (ex[k] + ex[k + 1]) / 2, (ey[k] + ey[k + 1]) / 2);
+        c.fillStyle = S.mixc(2 + m * 5, 1, fog, 0.36 * al); c.fill();
+        c.strokeStyle = S.mixc(3, 1, fog, 0.5 * al); c.lineWidth = Math.max(0.8, R * 0.022); c.stroke();
       }
     }
 
@@ -147,8 +162,10 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         else if (have > want) for (i = 0; i < jel.length; i++) if (!jel[i].baby) { jel.splice(i, 1); break; }
 
         for (q = puffs.length - 1; q >= 0; q--) {
-          var f = puffs[q]; f.life -= dt * 0.7; f.x += f.vx * dt * 0.5; f.y += f.vy * dt * 0.5;
-          if (f.life <= 0) puffs.splice(q, 1);
+          var f = puffs[q]; f.life -= dt * 0.55; f.x += f.vx * dt * 0.5; f.y += f.vy * dt * 0.5;
+          if (f.life <= 0) { puffs.splice(q, 1); continue; }
+          /* なぞった跡の水が青白く光って残る */
+          g.dot(f.x, f.y, (46 + 60 * (1 - f.life)) * unit, cyan, 0.13 * f.life); g.dot(f.x, f.y, 17 * unit, white, 0.1 * f.life * f.life);
         }
         c.lineCap = 'round'; c.lineJoin = 'round';
 
@@ -158,9 +175,9 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           var dph = 0, dax = 0, day = 0;
           for (j = 0; j < jel.length; j++) {
             if (j === i) continue;
-            O = jel[j]; var ex = O.x - J.x, ey = O.y - J.y, lim = 260 * unit;
+            O = jel[j]; var ex = O.x - J.x, ey = O.y - J.y, lim = 330 * unit;
             var e2 = ex * ex + ey * ey, near = (O.R + J.R) * 1.15;
-            if (e2 < lim * lim) { dph += Math.sin((O.ph - J.ph) * TAU); dax += Math.cos(O.a); day += Math.sin(O.a); }
+            if (e2 < lim * lim) { if (O.glow > 0.35 && J.glow < O.glow * 0.62) J.glow += dt * 1.6; dph += Math.sin((O.ph - J.ph) * TAU); dax += Math.cos(O.a); day += Math.sin(O.a); }
             /* 重なりそうなら、少し横へよける */
             if (e2 < near * near && e2 > 0.01) { var ed = Math.sqrt(e2); J.x -= ex / ed * (near - ed) * dt * 0.6; J.y -= ey / ed * (near - ed) * dt * 0.3; }
           }
@@ -175,6 +192,8 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           var da = tg - J.a; da = Math.atan2(Math.sin(da), Math.cos(da));
           J.a += da * dt * 0.35;
           flow(J.x, J.y);
+          var fl = Math.sqrt(FX * FX + FY * FY); if (fl > 25) J.glow = Math.max(J.glow, Math.min(1, fl / 130));
+          J.glow = Math.max(0, J.glow - dt * 0.42);
           J.x += (Math.cos(J.a) * J.sp + FX * 0.3) * dt; J.y += (Math.sin(J.a) * J.sp + FY * 0.3) * dt;
           var out = J.R * 2 + J.seg * NK;
           if (J.y < -out || J.x < -out * 1.5 || J.x > W + out * 1.5) {
@@ -192,14 +211,14 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           }
           arms(J, al, fog);
           bell(J, al, fog);
-          tcol[0] = S.pal[2][0] * (1 - fog) + S.pal[1][0] * fog; tcol[1] = S.pal[2][1] * (1 - fog) + S.pal[1][1] * fog; tcol[2] = S.pal[2][2] * (1 - fog) + S.pal[1][2] * fog;
-          var tw = Math.max(1, J.R * 0.035), ta = 0.5 * al * (0.75 + 0.5 * J.sq);
+          for (k = 0; k < 3; k++) tcol[k] = S.pal[2 + J.kind * 5][k] * (1 - fog) + S.pal[1][k] * fog;
+          var tw = Math.max(1, J.R * 0.026), ta = al * (0.36 + 0.2 * J.sq + 0.5 * J.glow);
           for (k = 0; k < J.nt; k++) {
             var o = k * NK * 2;
             for (n = 1; n < NK; n++) g.seg(P[o + n * 2 - 2], P[o + n * 2 - 1], P[o + n * 2], P[o + n * 2 + 1], tw, tcol, ta * (1 - n / NK * 0.85), 0.4);
           }
           /* 縮んだときに、傘の縁がほのかに光る */
-          g.dot(J.x, J.y, J.R * 1.7, tcol, 0.05 * al * J.sq);
+          g.dot(J.x + Math.cos(J.a) * J.R * 0.4, J.y + Math.sin(J.a) * J.R * 0.4, J.R * 2, tcol, al * (0.05 * J.sq + 0.34 * J.glow));
         }
 
         /* 水の粒: ゆっくり沈み、水が動いたところは青白く光る */
@@ -210,7 +229,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
           PX[i] += (FX * 0.7 + Math.sin(t * 0.3 + i) * 3) * dt; PY[i] += (FY * 0.7 + 4 + 9 * z) * dt;
           if (PY[i] > H + 5) { PY[i] = -5; PX[i] = S.rand(0, W); } else if (PY[i] < -8) PY[i] = H + 4;
           if (PX[i] < -5) PX[i] = W + 4; else if (PX[i] > W + 5) PX[i] = -4;
-          var l = PL[i]; if (l > 0) PL[i] = Math.max(0, l - dt * 0.6);
+          var l = PL[i]; if (l > 0) PL[i] = Math.max(0, l - dt * 0.4);
           g.dot(PX[i], PY[i], (0.9 + 1.5 * z) * unit + l * 2, l > 0.05 ? white : cyan, 0.1 + 0.2 * z + l * 0.7, 0.6);
           if (l > 0.05) g.dot(PX[i], PY[i], 14 * unit, cyan, l * 0.22);
         }
@@ -221,7 +240,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         var nb = 0, first = -1;
         for (var i = 0; i < jel.length; i++) if (jel[i].baby) { nb++; if (first < 0) first = i; }
         if (nb >= 6) jel.splice(first, 1);
-        mk(0.95, p.x, p.y, true).ph = 0;
+        mk(0.99, p.x, p.y, true).ph = 0;
       },
       drag: function (p) {
         var v = Math.hypot(p.vx, p.vy), k = v > 520 ? 520 / v : 1;
