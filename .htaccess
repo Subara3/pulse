@@ -298,6 +298,8 @@ Redirect 301 /halo.php /moonpath.php
 # ---- ここまで ----
 
 # ---- 廃止した作品（scripts/retire.py が足す） ----
+# 同じ「つられて揃う」はホタルが見せている。画面の中で小さくぼやけた輪のままで、見どころが少ない
+Redirect 301 /swarmalator.php /firefly.php
 # 動きが小さく、灰色の壁に板が数枚下がるだけで寂しい。風で揺れるものは FURIN が引き継ぐ
 Redirect 301 /mobile.php /furin.php
 # 2026-12-29 の見直しで廃止（なぞると縞が曲がる手ざわりが MARBLING と同じ）

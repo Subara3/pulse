@@ -1,10 +1,9 @@
-/* SPIROGRAPH — 歯のついた輪の内側を歯車が転がり、穴に差したペンが色の線を描く。線は光の層、輪と歯車は 2D キャンバス、下敷きはシェーダー */
+/* SPIROGRAPH — 歯のついた輪の内側を歯車が転がり、穴に差したペンが色の線を描く。線は光の層、線に囲まれた色の面と輪と歯車は 2D キャンバス、下敷きはシェーダー */
 PULSE.piece('spirograph', {
-  pal: ['#06070b', '#161a24', '#8d97ab', '#ffd447', '#ff5fa2', '#3fe0c5', '#f6f3ec'],
+  pal: ['#07060f', '#1c1840', '#9aa3d6', '#ffd447', '#ff5fa2', '#3fe0c5', '#f6f3ec'],
   look: { bloom: 0.8, thr: 0.5, grain: 0.04, vig: 0.34 },
   music: { mood: 'glass', touch: 'pluck' },
   ink: true,
-  order: 'frag glow ink',   // 歯車は線の上に載る
   ctl: [
     { k: 'speed', label: 'SPEED', v: 0.4 },
     { k: 'ring', opts: ['OVAL', 'ROUND'] },
@@ -101,7 +100,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     function begin(s0) {
       var lp = wheelT / gcd(T, wheelT), total = lp * P;
       var ds = Math.max(2.8, total / 7000), n = Math.ceil(total / ds) + 3, i;
-      cur = { r: r, holes: HOLES[phase], s0: s0, ds: ds, total: total, n: 0, pts: [], cols: [], al: 0, to: 1, dead: false, wheel: wheelId };
+      cur = { r: r, holes: HOLES[phase], s0: s0, ds: ds, total: total, n: 0, pts: [], cols: [], al: 0, to: 1, dead: false, wheel: wheelId, fill: null, lit: 0 };
       for (i = 0; i < 3; i++) { cur.pts.push(new Float32Array(n * 2)); cur.cols.push(PENS[(i + phase + wheelId) % 3]); }
       groups.push(cur); sNow = s0; goal = s0;
       /* 前の歯車で描いた線は薄く残し、その次で消す */
@@ -133,14 +132,45 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
       begin(sNow - Math.floor(sNow / P) * P);
     }
 
+    /* 描き終えた線に囲まれたところを、1 つおきに塗る。重なりが色ガラスのような花びらになる */
+    function drawFill(gr, dt) {
+      var h, i, n = gr.n, st, last = gp.length ? gp[gp.length - 1] : null;
+      var done = gr.n * gr.ds >= gr.total - gr.ds * 2;
+      gr.lit += ((done ? 1 : 0) - gr.lit) * Math.min(1, dt * 1.1);
+      if (done && !gr.fill) {
+        gr.fill = []; st = Math.max(1, Math.round(9 / gr.ds));
+        for (h = 0; h < 3; h++) {
+          var p = new Path2D(), q = gr.pts[h];
+          p.moveTo(q[0], q[1]);
+          for (i = st; i < n; i += st) p.lineTo(q[2 * i], q[2 * i + 1]);
+          p.closePath(); gr.fill.push(p);
+        }
+      }
+      var a = gr.al * gr.lit;
+      if (!gr.fill || a < 0.01) return;
+      var e = L / 2 + rho;
+      for (h = 0; h < 3; h++) {
+        var k = gr.cols[h], lg = c.createRadialGradient(cx, cy, rho * 0.1, cx, cy, e);
+        lg.addColorStop(0, S.mixc(k, 1, 0.1, 0.62 * a)); lg.addColorStop(0.55, S.mixc(k, 1, 0.42, 0.5 * a)); lg.addColorStop(1, S.mixc(k, 1, 0.15, 0.66 * a));
+        c.fillStyle = lg; c.fill(gr.fill[h], 'evenodd');
+        if (last) {
+          /* 指のまわりの面に灯りがともる */
+          var t = c.createRadialGradient(last.x, last.y, 0, last.x, last.y, rho * 0.85);
+          t.addColorStop(0, S.mixc(k, 6, 0.15, 0.45 * last.a * a)); t.addColorStop(1, S.col(k, 0));
+          c.fillStyle = t; c.fill(gr.fill[h], 'evenodd');
+        }
+      }
+    }
+
     function drawGroup(gr) {
-      var n = gr.n, a0 = 0.62 * gr.al, ng = gp.length, hot = gr === cur ? 110 : 0, i, k, h;
+      /* 何周もする歯車ほど線が重なるので、1 本を薄くする */
+      var thin = Math.min(1, 4.5 * P / gr.total), n = gr.n, a0 = 0.62 * gr.al * (0.35 + 0.65 * thin), ng = gp.length, hot = gr === cur ? 110 : 0, i, k, h;
       if (a0 < 0.004) return;
       var lift = Math.max(gr.al, 0.45);
       for (h = 0; h < 3; h++) {
         var p = gr.pts[h], col = S.pal[gr.cols[h]];
         for (i = 1; i < n; i++) {
-          var x0 = p[2 * i - 2], y0 = p[2 * i - 1], x1 = p[2 * i], y1 = p[2 * i + 1], a = a0, w = 2, b = 0;
+          var x0 = p[2 * i - 2], y0 = p[2 * i - 1], x1 = p[2 * i], y1 = p[2 * i + 1], a = a0, w = 2.4, b = 0;
           if (hot && i > n - hot) { var f = 1 - (n - i) / hot; a += f * 0.4; w += f * 1.2; }
           for (k = 0; k < ng; k++) {
             var dx = x1 - gp[k].x, dy = y1 - gp[k].y, d2 = dx * dx + dy * dy;
@@ -151,7 +181,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
             if (b > 1) b = 1;
             var m = b * 0.2;
             tmp[0] = col[0] + (white[0] - col[0]) * m; tmp[1] = col[1] + (white[1] - col[1]) * m; tmp[2] = col[2] + (white[2] - col[2]) * m;
-            g.seg(x0, y0, x1, y1, w + b * 1.9, tmp, a + b * 0.32 * lift);
+            g.seg(x0, y0, x1, y1, w + b * 1.6 * thin, tmp, a + b * 0.3 * lift * thin);
           } else g.seg(x0, y0, x1, y1, w, col, a);
         }
         if (gr === cur && n > 0) {
@@ -207,7 +237,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
     shape(); pickWheel();
     begin(0); sNow = cur.s0 + cur.total; sync();
     phase = 1; begin(sNow); sNow = cur.s0 + cur.total * 0.22; sync(); goal = sNow;
-    for (var i0 = 0; i0 < groups.length; i0++) groups[i0].al = groups[i0].to;
+    for (var i0 = 0; i0 < groups.length; i0++) { groups[i0].al = groups[i0].to; groups[i0].lit = i0 ? 0 : 1; }
 
     function aim(p, first) {
       var m = sNow - Math.floor(sNow / P) * P, d = sOf(p.x, p.y) - m;
@@ -246,6 +276,7 @@ vec4 pix(vec2 xy, vec2 uv, vec2 p) {
         var to = swap && pause > 0 ? 0 : 1;
         rigA += (to - rigA) * Math.min(1, dt * (to ? 3 : 5));
 
+        for (i = 0; i < groups.length; i++) drawFill(groups[i], dt);
         drawRig();
         for (i = groups.length - 1; i >= 0; i--) {
           var gr = groups[i];

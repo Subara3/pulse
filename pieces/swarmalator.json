@@ -1,9 +1,0 @@
-{
-  "title": "SWARMALATOR",
-  "ja": "群れながら同期する粒",
-  "group": "swarm",
-  "desc": "同じ向きの粒は集まり、集まった粒は向きを合わせる。輪になり、渦になり、散って、また輪になる。",
-  "desc_en": "Glowing needles gather with the ones pointing the same way and settle into a ring whose colour follows their direction, slowly turning. After a while the needles start to stream around the ring, fall into a single colour, scatter, and form the ring again. Press to tint the needles near your finger one colour and draw them in; drag to pull the ring out of shape.",
-  "added": "2026-06-25",
-  "updated": "2026-12-29"
-}
