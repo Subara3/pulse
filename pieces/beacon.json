@@ -2,8 +2,8 @@
   "title": "BEACON",
   "ja": "霧の海を照らす灯台",
   "group": "light",
-  "desc": "霧の海を、灯台の光がゆっくりなでていく。光に入ったところだけ、小舟と波が見える。",
-  "desc_en": "Fog drifts over a night sea as a lighthouse beam turns slowly, lighting the mist, small boats and waves. Press to turn the beam toward you; drag to stir the fog and steer the light.",
+  "desc": "日の沈んだ海で、灯台が回りはじめる。光の帯が通ったところだけ、波が金色になり、小舟が白く浮かぶ。",
+  "desc_en": "The last red of the sunset hangs behind a striped lighthouse as its beam turns through drifting fog, gilding the waves and picking out small boats. Press to swing the beam toward you; drag to stir the fog and steer the light.",
   "added": "2026-12-11",
-  "updated": "2026-12-29"
+  "updated": "2027-01-01"
 }
